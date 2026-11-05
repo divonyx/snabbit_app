@@ -1,0 +1,35 @@
+part of 'app_pages.dart';
+
+abstract class Routes {
+  Routes._();
+
+  static const LOGIN = _Paths.LOGIN;
+  static const VERIFY_OTP = _Paths.OTP;
+  static const HOME = _Paths.HOME;
+  static const REGISTER = _Paths.REGISTER;
+  static const REGISTER_SUCCESS = _Paths.REGISTER_SUCCESS;
+  static const LOCATION = _Paths.LOCATION;
+  static const DASHBOARD = _Paths.DASHBOARD;
+  static const REFER_AND_EARN = _Paths.REFER_AND_EARN;
+  static const GIFT_HISTORY = _Paths.GIFT_HISTORY;
+  static const LOCATION_MAP = _Paths.LOCATION_MAP;
+  static const ADDRESS_DETAILS = _Paths.ADDRESS_DETAILS;
+  static const HOME_DETAILS = _Paths.HOME_DETAILS;
+}
+
+abstract class _Paths {
+  _Paths._();
+
+  static const LOGIN = '/login';
+  static const OTP = '/otp';
+  static const HOME = '/home';
+  static const REGISTER = '/register';
+  static const REGISTER_SUCCESS = '/register-success';
+  static const LOCATION = '/location';
+  static const DASHBOARD = '/dashboard';
+  static const REFER_AND_EARN = '/refer-and-earn';
+  static const GIFT_HISTORY = '/gift-history';
+  static const LOCATION_MAP = '/location-map';
+  static const ADDRESS_DETAILS = '/address-details';
+  static const HOME_DETAILS = '/home-details';
+}
