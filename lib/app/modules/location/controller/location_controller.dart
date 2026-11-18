@@ -301,7 +301,6 @@ class LocationController extends GetxController {
       return;
     }
 
-    // Serviceable: next -> flat / building / save as.
     Get.toNamed(
       Routes.ADDRESS_DETAILS,
       arguments: {

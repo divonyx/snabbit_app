@@ -4,6 +4,7 @@ import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
 import '../controller/home_controller.dart';
 import 'serviceable_home_view.dart';
+import 'what_is_included_sheet.dart';
 
 /// Home tab. It lives inside DashboardView (which owns the bottom nav bar),
 /// so it has no Scaffold of its own.
@@ -832,7 +833,13 @@ class _ExpertsSection extends StatelessWidget {
                     for (int c = 0; c < 3; c++) ...[
                       if (c > 0) const SizedBox(width: 24),
                       Expanded(
-                        child: _ServiceCell(item: _services[row * 3 + c]),
+                        child: _ServiceCell(
+                          item: _services[row * 3 + c],
+                          onTap: () => showWhatIsIncludedSheet(
+                            context,
+                            initialIndex: row * 3 + c,
+                          ),
+                        ),
                       ),
                     ],
                   ],
@@ -848,54 +855,59 @@ class _ExpertsSection extends StatelessWidget {
 
 class _ServiceCell extends StatelessWidget {
   final _Service item;
+  final VoidCallback? onTap;
 
-  const _ServiceCell({required this.item});
+  const _ServiceCell({required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AspectRatio(
-          aspectRatio: 1,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: item.colors,
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: item.colors,
+                      ),
+                    ),
+                    child: Icon(
+                      item.icon,
+                      size: 40,
+                      color: Colors.white.withValues(alpha: 0.6),
                     ),
                   ),
-                  child: Icon(
-                    item.icon,
-                    size: 40,
-                    color: Colors.white.withValues(alpha: 0.6),
+                  Image.asset(
+                    item.asset,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                   ),
-                ),
-                Image.asset(
-                  item.asset,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          item.title,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          style: AppTextStyle.size16MediumAppBlackText.copyWith(
-            fontWeight: FontWeight.w400,
-            height: 1.3,
+          const SizedBox(height: 12),
+          Text(
+            item.title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: AppTextStyle.size16MediumAppBlackText.copyWith(
+              fontWeight: FontWeight.w400,
+              height: 1.3,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

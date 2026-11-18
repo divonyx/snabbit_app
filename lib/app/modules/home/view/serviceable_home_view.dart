@@ -2,9 +2,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
+import '../../../../reusability/utils/utils.dart';
 import '../controller/home_controller.dart';
+import 'favorite_view.dart';
+import 'instant_sheet.dart';
+import 'many_more_sheet.dart';
+import 'one_time_offer_sheet.dart';
+import 'schedule_sheet.dart';
 
 /// Home for a serviceable location: rotating hero photo, white sheet with
 /// "Book a House Help", promo cards, services and "Experts vetted".
@@ -19,6 +26,12 @@ class ServiceableHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.mounted) {
+        controller.checkAndShowOneTimeOffer(context);
+      }
+    });
+
     final topPad = MediaQuery.of(context).padding.top;
     final viewportTop = topPad + _headerH;
     final spacer = (_sheetTop - viewportTop).clamp(0.0, 400.0);
@@ -250,8 +263,16 @@ class _HeroCarousel extends StatefulWidget {
 
 class _HeroCarouselState extends State<_HeroCarousel> {
   static const _slides = [
-    _HeroSlide('assets/images/home_hero_1.png'),
-    _HeroSlide('assets/images/home_hero_2.png', 'one_expert_does_all'),
+    _HeroSlide('assets/images/kitchen.png', 'One Expert that does it all'),
+    _HeroSlide(
+      'assets/images/service_laundry.png',
+      'One Expert that does it all',
+    ),
+    _HeroSlide(
+      'assets/images/service_dishes.png',
+      'One Expert that does it all',
+    ),
+    _HeroSlide('assets/images/dusting.png', 'One Expert that does it all'),
   ];
 
   int _index = 0;
@@ -311,12 +332,12 @@ class _HeroCarouselState extends State<_HeroCarousel> {
           Align(
             alignment: const Alignment(0, -0.35),
             child: Text(
-              slide.caption!.tr,
+              slide.caption!,
               textAlign: TextAlign.center,
-              style: AppTextStyle.size24BoldAppBlackText.copyWith(
+              style: GoogleFonts.plusJakartaSans(
                 color: Colors.white,
-                fontSize: 28,
-                fontWeight: FontWeight.w500,
+                fontSize: 26,
+                fontWeight: FontWeight.w600,
                 shadows: const [Shadow(blurRadius: 12, color: Colors.black45)],
               ),
             ),
@@ -326,9 +347,6 @@ class _HeroCarouselState extends State<_HeroCarousel> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "Book a House Help": Schedule + Instant
-// ---------------------------------------------------------------------------
 class _BookSection extends StatelessWidget {
   final HomeController controller;
 
@@ -349,12 +367,12 @@ class _BookSection extends StatelessWidget {
               children: [
                 Expanded(
                   flex: 10,
-                  child: _ScheduleCard(onTap: controller.onScheduleTap),
+                  child: _ScheduleCard(onTap: () => showScheduleSheet(context)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   flex: 19,
-                  child: _InstantCard(onTap: controller.onInstantTap),
+                  child: _InstantCard(onTap: () => showInstantSheet(context)),
                 ),
               ],
             ),
@@ -388,9 +406,9 @@ class _ScheduleCard extends StatelessWidget {
           border: Border.all(color: const Color(0xFFEFEFEF)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -399,16 +417,16 @@ class _ScheduleCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 42,
+              height: 42,
               decoration: const BoxDecoration(
-                color: AppColors.appPrimarySoft,
+                color: Color(0xFFFFF0F6),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.access_time_filled_rounded,
                 color: AppColors.appPrimaryColor,
-                size: 26,
+                size: 22,
               ),
             ),
             const SizedBox(height: 14),
@@ -419,8 +437,10 @@ class _ScheduleCard extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       'schedule'.tr,
-                      style: AppTextStyle.size18MediumAppBlackText.copyWith(
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
+                        color: const Color(0xFF1E1E1E),
                       ),
                     ),
                   ),
@@ -428,17 +448,18 @@ class _ScheduleCard extends StatelessWidget {
                 const Icon(
                   Icons.chevron_right_rounded,
                   size: 20,
-                  color: AppColors.iconGrey,
+                  color: Color(0xFF71717A),
                 ),
               ],
             ),
             const SizedBox(height: 2),
             Text(
-              'pick_your_time'.tr,
+              'from 2:45 PM',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                color: AppColors.textMuted,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 13,
+                color: const Color(0xFF71717A),
               ),
             ),
           ],
@@ -463,11 +484,18 @@ class _InstantCard extends StatelessWidget {
           color: AppColors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: const Color(0xFFFFC4DC)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
-            // faint map with 3 experts around a pin
+            // faint realistic street map with beacon & riders
             const Positioned.fill(child: _MiniMap()),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 14, 10, 12),
@@ -477,12 +505,12 @@ class _InstantCard extends StatelessWidget {
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
+                      horizontal: 10,
+                      vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(20),
+                      color: const Color(0xFFFFF0F6),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: AppColors.appPrimaryColor,
                         width: 1.5,
@@ -493,15 +521,16 @@ class _InstantCard extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.bolt_rounded,
-                          size: 20,
+                          size: 18,
                           color: AppColors.appPrimaryColor,
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '11 min', // TODO: ETA from API
-                          style: AppTextStyle.size16MediumAppBlackText.copyWith(
+                          '8 min',
+                          style: GoogleFonts.plusJakartaSans(
                             color: AppColors.appPrimaryColor,
                             fontWeight: FontWeight.w700,
+                            fontSize: 13.5,
                           ),
                         ),
                       ],
@@ -513,22 +542,25 @@ class _InstantCard extends StatelessWidget {
                     children: [
                       Text(
                         'instant'.tr,
-                        style: AppTextStyle.size18MediumAppBlackText.copyWith(
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 16,
                           fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1E1E1E),
                         ),
                       ),
                       const Icon(
                         Icons.chevron_right_rounded,
                         size: 20,
-                        color: AppColors.iconGrey,
+                        color: Color(0xFF71717A),
                       ),
                     ],
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'from ₹59', // TODO: price from API
-                    style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                      color: AppColors.textMuted,
+                    'from ₹99/h',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13,
+                      color: const Color(0xFF71717A),
                     ),
                   ),
                 ],
@@ -548,81 +580,132 @@ class _MiniMap extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final w = c.maxWidth;
-        final h = c.maxHeight;
-        return Stack(
-          children: [
-            Positioned.fill(child: CustomPaint(painter: _GridPainter())),
-            // centre pin
-            Positioned(
-              left: w * 0.70 - 14,
-              top: h * 0.45 - 14,
-              child: Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.appPrimaryColor.withValues(alpha: 0.18),
-                ),
-                child: Center(
-                  child: Container(
-                    width: 12,
-                    height: 12,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.appPrimaryColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            for (final p in const [
-              Offset(0.84, 0.16),
-              Offset(0.62, 0.74),
-              Offset(0.92, 0.66),
-            ])
-              Positioned(
-                left: w * p.dx - 10,
-                top: h * p.dy - 10,
-                child: const Icon(
-                  Icons.person_pin_circle_rounded,
-                  size: 22,
-                  color: AppColors.pinGradientStart,
-                ),
-              ),
-          ],
+        return CustomPaint(
+          size: Size(c.maxWidth, c.maxHeight),
+          painter: _CityStreetPainter(),
         );
       },
     );
   }
 }
 
-class _GridPainter extends CustomPainter {
+class _CityStreetPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = const Color(0xFFEDEDED)
-      ..strokeWidth = 5;
-    for (double x = size.width * 0.45; x < size.width; x += 38) {
-      canvas.drawLine(Offset(x, 0), Offset(x - 22, size.height), p);
+    final w = size.width;
+    final h = size.height;
+
+    // Road paint
+    final roadPaint = Paint()
+      ..color = const Color(0xFFF1F3F5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 14
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final roadBorderPaint = Paint()
+      ..color = const Color(0xFFE5E7EB)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 16
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    // Diagonal street paths across the card
+    final path1 = Path()
+      ..moveTo(w * 0.42, -10)
+      ..lineTo(w * 0.76, h + 10);
+
+    final path2 = Path()
+      ..moveTo(w * 0.68, -10)
+      ..lineTo(w * 1.05, h * 0.85);
+
+    final crossPath1 = Path()
+      ..moveTo(w * 0.35, h * 0.45)
+      ..lineTo(w + 10, h * 0.12);
+
+    final crossPath2 = Path()
+      ..moveTo(w * 0.48, h * 0.88)
+      ..lineTo(w + 10, h * 0.52);
+
+    for (final p in [path1, path2, crossPath1, crossPath2]) {
+      canvas.drawPath(p, roadBorderPaint);
     }
-    for (double y = 18; y < size.height; y += 34) {
-      canvas.drawLine(
-        Offset(size.width * 0.4, y),
-        Offset(size.width, y + 8),
-        p,
-      );
+    for (final p in [path1, path2, crossPath1, crossPath2]) {
+      canvas.drawPath(p, roadPaint);
     }
+
+    // Centre pin (User location beacon)
+    final centerPin = Offset(w * 0.72, h * 0.46);
+    final haloPaint = Paint()
+      ..color = AppColors.appPrimaryColor.withOpacity(0.18)
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(centerPin, 13, haloPaint);
+
+    final innerHaloPaint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(centerPin, 7, innerHaloPaint);
+
+    final centerDotPaint = Paint()
+      ..color = AppColors.appPrimaryColor
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(centerPin, 4.5, centerDotPaint);
+
+    // 3 pink scooter riders navigating on streets
+    _drawScooterRider(canvas, Offset(w * 0.84, h * 0.18), -0.3);
+    _drawScooterRider(canvas, Offset(w * 0.62, h * 0.76), 0.4);
+    _drawScooterRider(canvas, Offset(w * 0.92, h * 0.66), -0.6);
+  }
+
+  void _drawScooterRider(Canvas canvas, Offset pos, double angle) {
+    canvas.save();
+    canvas.translate(pos.dx, pos.dy);
+    canvas.rotate(angle);
+
+    final pinkPaint = Paint()
+      ..color = AppColors.appPrimaryColor
+      ..style = PaintingStyle.fill;
+
+    final darkPaint = Paint()
+      ..color = const Color(0xFF1E293B)
+      ..style = PaintingStyle.fill;
+
+    // Scooter wheels (2 small dark circles)
+    canvas.drawCircle(const Offset(-6, 4), 2.2, darkPaint);
+    canvas.drawCircle(const Offset(6, 4), 2.2, darkPaint);
+
+    // Scooter footboard & front chassis
+    final chassisPath = Path()
+      ..moveTo(-6, 3)
+      ..lineTo(2, 3)
+      ..lineTo(5, -1)
+      ..lineTo(4, -4);
+    final chassisPaint = Paint()
+      ..color = AppColors.appPrimaryColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(chassisPath, chassisPaint);
+
+    // Rider torso (pink)
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: const Offset(-1, -1), width: 5.5, height: 6),
+        const Radius.circular(2),
+      ),
+      pinkPaint,
+    );
+
+    // Rider helmet/head (pink circle)
+    canvas.drawCircle(const Offset(-1, -6), 3.2, pinkPaint);
+
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ---------------------------------------------------------------------------
-// Promo banners (swipe): "Introducing favorite" + "Starter Pack"
-// All texts / prices are sample content. TODO: from API.
-// ---------------------------------------------------------------------------
 class _Banners extends StatefulWidget {
   const _Banners();
 
@@ -646,11 +729,11 @@ class _BannersState extends State<_Banners> {
       children: [
         const SizedBox(height: 24),
         SizedBox(
-          height: 118,
+          height: 138,
           child: PageView(
             controller: _page,
             onPageChanged: (i) => setState(() => _index = i),
-            children: const [_FavoriteCard(), _StarterPackCard()],
+            children: const [_StarterPackCard(), _FavoriteCard()],
           ),
         ),
         const SizedBox(height: 14),
@@ -680,274 +763,402 @@ class _BannersState extends State<_Banners> {
 class _FavoriteCard extends StatelessWidget {
   const _FavoriteCard();
 
-  static const _brown = Color(0xFF9A5B13);
+  static const _brown = Color(0xFF8A5C28);
+
+  void _openFavoriteView(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const FavoriteView()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFFBE8BE)),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFF0CF), Color(0xFFFFF7E6)],
+    return GestureDetector(
+      onTap: () => _openFavoriteView(context),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          // border: Border.all(color: const Color(0xFFFBE8CD)),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFFFF9ED), Color(0xFFFFFCF8)],
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Introducing ',
-                            style: AppTextStyle.size18MediumAppBlackText
-                                .copyWith(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                          TextSpan(
-                            text: 'favorite',
-                            style: AppTextStyle.size18MediumAppBlackText
-                                .copyWith(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                  fontStyle: FontStyle.italic,
-                                  color: _brown,
-                                ),
-                          ),
-                        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Introducing ',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF1E1E1E),
+                              ),
+                            ),
+                            TextSpan(
+                              text: 'favorite',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                fontStyle: FontStyle.italic,
+                                color: _brown,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Add 2 more experts to get started',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12.5,
+                          color: const Color(0xFF78716C),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => _openFavoriteView(context),
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0x10000000),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.chevron_right_rounded,
+                      color: _brown,
+                      size: 22,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (int i = 0; i < 2; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFE2E8F0),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.person_rounded,
+                        size: 19,
+                        color: Color(0xFF475569),
                       ),
                     ),
-                    const SizedBox(height: 2),
+                  ),
+                const Spacer(),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
                     Text(
-                      'Add 2 more experts to get started',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                        color: AppColors.textMuted,
+                      '0 of 2 added',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: _brown,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
                       ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        for (int i = 0; i < 2; i++)
+                          Container(
+                            width: 18,
+                            height: 3.5,
+                            margin: const EdgeInsets.only(left: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE7D8C0),
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                      ],
                     ),
                   ],
                 ),
-              ),
-              Container(
-                width: 36,
-                height: 36,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.chevron_right_rounded,
-                  color: _brown,
-                  size: 24,
-                ),
-              ),
-            ],
-          ),
-          const Spacer(),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (int i = 0; i < 2; i++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFD9D9D9),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.person_rounded,
-                      size: 20,
-                      color: Color(0xFF555555),
-                    ),
-                  ),
-                ),
-              const Spacer(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    '0 of 2 added',
-                    style: AppTextStyle.size16MediumAppBlackText.copyWith(
-                      color: _brown,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      for (int i = 0; i < 2; i++)
-                        Container(
-                          width: 22,
-                          height: 4,
-                          margin: const EdgeInsets.only(left: 4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE5D5B5),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _StarterPackCard extends StatelessWidget {
+class _StarterPackCard extends StatefulWidget {
   const _StarterPackCard();
 
   @override
+  State<_StarterPackCard> createState() => _StarterPackCardState();
+}
+
+class _StarterPackCardState extends State<_StarterPackCard> {
+  Timer? _timer;
+  String _timeLeft = 'Ends in 24 : 00 : 00';
+  late final int _expiryMs;
+
+  @override
+  void initState() {
+    super.initState();
+    _initExpiry();
+    _updateRemainingTime();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) {
+        _updateRemainingTime();
+      }
+    });
+  }
+
+  void _initExpiry() {
+    final storedExpiry = Utils().getBox('starter_pack_expiry');
+    if (storedExpiry is int && storedExpiry > 0) {
+      _expiryMs = storedExpiry;
+    } else if (storedExpiry != null &&
+        int.tryParse(storedExpiry.toString()) != null) {
+      _expiryMs = int.parse(storedExpiry.toString());
+    } else {
+      // First time app installation/open: start 24 hour countdown
+      final newExpiry = DateTime.now()
+          .add(const Duration(hours: 24))
+          .millisecondsSinceEpoch;
+      Utils().setBox('starter_pack_expiry', newExpiry);
+      _expiryMs = newExpiry;
+    }
+  }
+
+  void _updateRemainingTime() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final remainingMs = _expiryMs - now;
+
+    if (remainingMs <= 0) {
+      if (_timeLeft != 'Ends in 00 : 00 : 00') {
+        setState(() => _timeLeft = 'Ends in 00 : 00 : 00');
+      }
+      return;
+    }
+
+    final duration = Duration(milliseconds: remainingMs);
+    final hours = duration.inHours.toString().padLeft(2, '0');
+    final minutes = (duration.inMinutes % 60).toString().padLeft(2, '0');
+    final seconds = (duration.inSeconds % 60).toString().padLeft(2, '0');
+    final formatted = 'Ends in $hours : $minutes : $seconds';
+
+    if (_timeLeft != formatted) {
+      setState(() => _timeLeft = formatted);
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.fromLTRB(18, 12, 12, 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFFFD3E6)),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE0EE), Color(0xFFFFF0F6)],
+    return GestureDetector(
+      onTap: () => showOneTimeOfferSheet(context),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF0F5),
+          borderRadius: BorderRadius.circular(18),
         ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Starter Pack',
-                  style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.appPrimaryColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Buy for ₹199 ',
-                          style: AppTextStyle.size16SemiBoldWhiteText.copyWith(
-                            fontWeight: FontWeight.w600,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: Stack(
+            children: [
+              // Content Row
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 25, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Starter Pack',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF1E1E1E),
+                            ),
                           ),
-                        ),
-                        TextSpan(
-                          text: '₹897',
-                          style: AppTextStyle.size14MediumAppBlackText.copyWith(
-                            color: Colors.white70,
-                            decoration: TextDecoration.lineThrough,
-                            decorationColor: Colors.white70,
+                          const SizedBox(height: 5),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 5.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.appPrimaryColor,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Buy for ₹99 ',
+                                    style: AppTextStyle.size16SemiBoldWhiteText
+                                        .copyWith(fontWeight: FontWeight.w600),
+                                  ),
+                                  TextSpan(
+                                    text: '₹598',
+                                    style: AppTextStyle.size14MediumAppBlackText
+                                        .copyWith(
+                                          color: Colors.white70,
+                                          decoration:
+                                              TextDecoration.lineThrough,
+                                          decorationColor: Colors.white70,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 5),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '60 min x 2 visits at ',
+                                  style: AppTextStyle.size14RegularAppBlackText
+                                      .copyWith(
+                                        color: AppColors.textMuted,
+                                        fontSize: 12,
+                                      ),
+                                ),
+                                TextSpan(
+                                  text: '₹50/visit',
+                                  style: AppTextStyle.size14MediumAppBlackText
+                                      .copyWith(
+                                        color: AppColors.successStrong,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                      ),
+                                ),
+                              ],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '60 min x 3 visits at ',
-                        style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                          color: AppColors.textMuted,
+                    const SizedBox(width: 4),
+                    SizedBox(
+                      width: 142,
+                      height: 98,
+                      child: Image.asset(
+                        'assets/images/starter_pack_offer.png',
+                        fit: BoxFit.contain,
+                        alignment: Alignment.centerRight,
+                        errorBuilder: (_, __, ___) => Container(
+                          margin: const EdgeInsets.symmetric(vertical: 6),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.appPrimaryColor,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            'STARTER\nPACK',
+                            textAlign: TextAlign.center,
+                            style: AppTextStyle.size12RegularAppBlackText
+                                .copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                          ),
                         ),
                       ),
-                      TextSpan(
-                        text: '₹67/visit',
-                        style: AppTextStyle.size14MediumAppBlackText.copyWith(
-                          color: AppColors.successStrong,
+                    ),
+                  ],
+                ),
+              ),
+
+              Positioned(
+                top: 0,
+                left: 18,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 3,
+                  ),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(8),
+                      bottomRight: Radius.circular(8),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 14,
+                        height: 14,
+                        decoration: const BoxDecoration(
+                          color: AppColors.appPrimaryColor,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.access_time_filled_rounded,
+                          size: 9.5,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        _timeLeft,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
                           fontWeight: FontWeight.w700,
+                          color: AppColors.appPrimaryColor,
                         ),
                       ),
                     ],
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 112,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Image.asset(
-                    'assets/images/starter_pack.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Container(
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AppColors.appPrimaryColor,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        'STARTER\nPACK',
-                        textAlign: TextAlign.center,
-                        style: AppTextStyle.size12RegularAppBlackText.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFE3E3E3)),
-                  ),
-                  child: Text(
-                    'For 15 days',
-                    style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                      color: AppColors.textMuted,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -998,23 +1209,38 @@ class _ServicesSection extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.only(top: 32),
       padding: const EdgeInsets.only(top: 30, bottom: 34),
-      color: const Color(0xFFEAF5F4),
+      color: const Color(0xFFF4FAF9),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 26),
-            child: Text('one_help'.tr, style: _title),
+            child: Text(
+              'one_help'.tr,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF1E1E1E),
+              ),
+            ),
           ),
           const SizedBox(height: 24),
           SizedBox(
-            height: 128,
+            height: 150,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 22),
-              itemCount: _items.length,
+              itemCount: _items.length + 1,
               separatorBuilder: (_, __) => const SizedBox(width: 18),
-              itemBuilder: (_, i) => _ServicePhotoCard(item: _items[i]),
+              itemBuilder: (context, i) {
+                if (i < _items.length) {
+                  return _ServicePhotoCard(
+                    item: _items[i],
+                    onTap: () => showManyMoreSheet(context),
+                  );
+                }
+                return _ManyMoreCard(onTap: () => showManyMoreSheet(context));
+              },
             ),
           ),
         ],
@@ -1023,67 +1249,106 @@ class _ServicesSection extends StatelessWidget {
   }
 }
 
-class _ServicePhotoCard extends StatelessWidget {
-  final _ServiceItem item;
+class _ManyMoreCard extends StatelessWidget {
+  final VoidCallback onTap;
 
-  const _ServicePhotoCard({required this.item});
+  const _ManyMoreCard({required this.onTap});
+
+  static const _tiles = [
+    'assets/images/dusting.png',
+    'assets/images/kitchen.png',
+    'assets/images/home_care.png',
+    'assets/images/laundry.png',
+  ];
+
+  Widget _tile(String asset) {
+    return Expanded(
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.asset(
+          asset,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
+          errorBuilder: (_, __, ___) =>
+              const ColoredBox(color: Color(0xFFF1F3F5)),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: SizedBox(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
         width: 207,
-        child: Stack(
-          fit: StackFit.expand,
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
           children: [
-            ColoredBox(color: item.color),
-            Image.asset(
-              item.asset,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-            ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0x99000000)],
-                  stops: [0.35, 1],
-                ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _tile(_tiles[0]),
+                        const SizedBox(width: 6),
+                        _tile(_tiles[1]),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _tile(_tiles[2]),
+                        const SizedBox(width: 6),
+                        _tile(_tiles[3]),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            Positioned(
-              left: 16,
-              right: 52,
-              bottom: 14,
-              child: Text(
-                item.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Many More',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.appPrimaryColor,
+                  ),
                 ),
-              ),
-            ),
-            Positioned(
-              right: 12,
-              bottom: 12,
-              child: Container(
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.3),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
+                const SizedBox(width: 2),
+                const Icon(
                   Icons.chevron_right_rounded,
-                  size: 22,
-                  color: Colors.white,
+                  size: 18,
+                  color: AppColors.appPrimaryColor,
                 ),
-              ),
+              ],
             ),
           ],
         ),
@@ -1092,53 +1357,181 @@ class _ServicePhotoCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "Snabbit Expert vetted for quality": numbered steps (swipe sideways)
-// Step texts are sample content. TODO: from API / design.
-// ---------------------------------------------------------------------------
-class _Step {
-  final String number;
-  final String accent;
-  final String rest;
-  final String asset;
-  final IconData icon;
+class _ServicePhotoCard extends StatelessWidget {
+  final _ServiceItem item;
+  final VoidCallback onTap;
 
-  const _Step(this.number, this.accent, this.rest, this.asset, this.icon);
+  const _ServicePhotoCard({required this.item, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(
+          width: 215,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(color: item.color),
+              Image.asset(
+                item.asset,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x00000000),
+                      Color(0x33000000),
+                      Color(0xB3000000),
+                    ],
+                    stops: [0.3, 0.65, 1],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 14,
+                right: 14,
+                bottom: 12,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        item.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.plusJakartaSans(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.35),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _VettedSection extends StatelessWidget {
+// ---------------------------------------------------------------------------
+// "Snabbit Expert vetted for quality": numbered steps (auto-scrolling)
+// ---------------------------------------------------------------------------
+class _StepModel {
+  final String number;
+  final String line1;
+  final String line2;
+  final String line3;
+  final bool isPinkLine3;
+  final Widget graphic;
+
+  const _StepModel({
+    required this.number,
+    required this.line1,
+    required this.line2,
+    required this.line3,
+    required this.isPinkLine3,
+    required this.graphic,
+  });
+}
+
+class _VettedSection extends StatefulWidget {
   const _VettedSection();
 
+  @override
+  State<_VettedSection> createState() => _VettedSectionState();
+}
+
+class _VettedSectionState extends State<_VettedSection> {
+  late final ScrollController _scrollController;
+  Timer? _timer;
+  int _currentIndex = 0;
+
   static const _steps = [
-    _Step(
-      '1',
-      'Identity',
-      'checked and verified',
-      'assets/images/vetted_1.png',
-      Icons.verified_user_rounded,
+    _StepModel(
+      number: '1',
+      line1: '100% verified',
+      line2: 'during',
+      line3: 'onboarding',
+      isPinkLine3: false,
+      graphic: _IdVerificationGraphic(),
     ),
-    _Step(
-      '2',
-      'Trained',
-      'by Snabbit experts',
-      'assets/images/vetted_2.png',
-      Icons.school_rounded,
+    _StepModel(
+      number: '2',
+      line1: 'Trained and',
+      line2: 'groomed by',
+      line3: 'professionals',
+      isPinkLine3: true,
+      graphic: _TrainedExpertsGraphic(),
     ),
-    _Step(
-      '3',
-      'Certified',
-      'through an assessment',
-      'assets/images/vetted_certificate.png',
-      Icons.workspace_premium_rounded,
+    _StepModel(
+      number: '3',
+      line1: 'Certified',
+      line2: 'through an',
+      line3: 'assessment',
+      isPinkLine3: false,
+      graphic: _CertificateGraphic(),
     ),
-    _Step(
-      '4',
-      'Ready',
-      'to go live on Snabbit',
-      'assets/images/vetted_4.png',
-      Icons.rocket_launch_rounded,
+    _StepModel(
+      number: '4',
+      line1: 'Ready to',
+      line2: 'go live on',
+      line3: 'Snabbit',
+      isPinkLine3: true,
+      graphic: _NamastePartnerGraphic(),
     ),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _startAutoScroll();
+  }
+
+  void _startAutoScroll() {
+    _timer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
+      if (!mounted || !_scrollController.hasClients) return;
+      _currentIndex = (_currentIndex + 1) % _steps.length;
+      const double itemExtent = 286.0;
+      final double target = _currentIndex * itemExtent;
+      _scrollController.animateTo(
+        target.clamp(0.0, _scrollController.position.maxScrollExtent),
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeInOutCubic,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1151,20 +1544,22 @@ class _VettedSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(
               'expert_vetted'.tr,
-              style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                fontSize: 21,
-                fontWeight: FontWeight.w600,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF1E1E1E),
               ),
             ),
           ),
           const SizedBox(height: 24),
           SizedBox(
-            height: 116,
+            height: 118,
             child: ListView.separated(
+              controller: _scrollController,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: _steps.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (_, __) => const SizedBox(width: 14),
               itemBuilder: (_, i) => _StepCard(step: _steps[i]),
             ),
           ),
@@ -1175,45 +1570,48 @@ class _VettedSection extends StatelessWidget {
 }
 
 class _StepCard extends StatelessWidget {
-  final _Step step;
+  final _StepModel step;
 
   const _StepCard({required this.step});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 245,
+      width: 272,
       child: Stack(
+        alignment: Alignment.centerLeft,
         children: [
+          // Big number touching / tucked slightly under the card
           Positioned(
-            left: 0,
-            bottom: -6,
+            left: step.number == '1' ? 12 : 2,
+            bottom: 4,
             child: Text(
               step.number,
-              style: AppTextStyle.size28BoldAppBlackText.copyWith(
-                fontSize: 120,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 78,
                 height: 1,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFFEFEFF4),
+                color: const Color(0xFFE2E8F0),
               ),
             ),
           ),
+          // White card touching the number
           Positioned(
-            left: 52,
+            left: 36,
             top: 0,
-            bottom: 12,
+            bottom: 4,
             right: 0,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
+              padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: const Color(0xFFEAEAF0)),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.03),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
+                    color: Color(0x0A000000),
+                    blurRadius: 8,
+                    offset: Offset(0, 2),
                   ),
                 ],
               ),
@@ -1222,41 +1620,525 @@ class _StepCard extends StatelessWidget {
                   Expanded(
                     child: Text.rich(
                       TextSpan(
-                        children: [
-                          TextSpan(
-                            text: '${step.accent}\n',
-                            style: AppTextStyle.size18MediumAppBlackText
-                                .copyWith(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.appPrimaryColor,
+                        children: step.isPinkLine3
+                            ? [
+                                TextSpan(
+                                  text: '${step.line1}\n${step.line2}\n',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF1E1E1E),
+                                    height: 1.25,
+                                  ),
                                 ),
-                          ),
-                          TextSpan(
-                            text: step.rest,
-                            style: AppTextStyle.size18MediumAppBlackText
-                                .copyWith(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1.25,
+                                TextSpan(
+                                  text: step.line3,
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.appPrimaryColor,
+                                    height: 1.25,
+                                  ),
                                 ),
-                          ),
-                        ],
+                              ]
+                            : [
+                                TextSpan(
+                                  text: '${step.line1}\n',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.appPrimaryColor,
+                                    height: 1.25,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '${step.line2}\n${step.line3}',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF1E1E1E),
+                                    height: 1.25,
+                                  ),
+                                ),
+                              ],
                       ),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 6),
-                  SizedBox(
-                    width: 64,
-                    child: Image.asset(
-                      step.asset,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Icon(
-                        step.icon,
-                        size: 40,
-                        color: AppColors.pinGradientEnd,
+                  SizedBox(width: 90, height: 82, child: step.graphic),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Graphics for the 4 Vetted Steps
+// ---------------------------------------------------------------------------
+
+/// Card 1 Graphic: Govt ID + Snabbit badge + Police Verified stamp
+class _IdVerificationGraphic extends StatelessWidget {
+  const _IdVerificationGraphic();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 90,
+      height: 82,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // Background: Blue Govt / Aadhaar card
+          Positioned(
+            top: 2,
+            left: 0,
+            right: 12,
+            height: 48,
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF5BA4E6), Color(0xFF3888D8)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x18000000),
+                    blurRadius: 4,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 14,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.9),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                    child: const Icon(
+                      Icons.account_balance_rounded,
+                      size: 10,
+                      color: Color(0xFF1E5BB0),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 2.5,
+                          width: 28,
+                          color: Colors.white70,
+                        ),
+                        const SizedBox(height: 3),
+                        Container(height: 2, width: 36, color: Colors.white54),
+                        const SizedBox(height: 2.5),
+                        Container(height: 2, width: 22, color: Colors.white54),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(1.5),
+                    ),
+                    child: const Icon(
+                      Icons.qr_code_2_rounded,
+                      size: 11,
+                      color: Color(0xFF1E5BB0),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Foreground: White Snabbit Expert ID card
+          Positioned(
+            bottom: 4,
+            right: 0,
+            left: 14,
+            height: 52,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x20000000),
+                    blurRadius: 6,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    height: 9,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF0F766E),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(5),
+                      ),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'SNABBIT ID',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 5,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                        Container(
+                          width: 4,
+                          height: 4,
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 22,
+                            height: 26,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFD5E2),
+                              borderRadius: BorderRadius.circular(3),
+                              border: Border.all(
+                                color: const Color(0xFFCBD5E1),
+                                width: 0.5,
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.face_rounded,
+                              size: 17,
+                              color: Color(0xFF9D174D),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Snabbit Expert',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 6,
+                                    fontWeight: FontWeight.w700,
+                                    color: const Color(0xFF1E293B),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Container(
+                                  height: 2,
+                                  width: 34,
+                                  color: const Color(0xFF94A3B8),
+                                ),
+                                const SizedBox(height: 2),
+                                Container(
+                                  height: 2,
+                                  width: 24,
+                                  color: const Color(0xFFCBD5E1),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Round POLICE VERIFIED stamp
+          Positioned(
+            bottom: 0,
+            left: 2,
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withOpacity(0.92),
+                border: Border.all(color: const Color(0xFF64748B), width: 1.5),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x15000000),
+                    blurRadius: 4,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
+              child: Container(
+                margin: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFF94A3B8),
+                    width: 0.8,
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'POLICE',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 5,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF475569),
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                    const Icon(
+                      Icons.check_rounded,
+                      size: 10,
+                      color: Color(0xFF16A34A),
+                    ),
+                    Text(
+                      'VERIFIED',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 4.5,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF475569),
+                        letterSpacing: 0.2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Card 2 Graphic: Trained and groomed by professionals
+class _TrainedExpertsGraphic extends StatelessWidget {
+  const _TrainedExpertsGraphic();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.asset(
+        'assets/images/home_experts.jpeg',
+        fit: BoxFit.cover,
+        width: 90,
+        height: 82,
+        errorBuilder: (_, __, ___) => const Center(
+          child: Icon(
+            Icons.school_rounded,
+            size: 38,
+            color: AppColors.appPrimaryColor,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Card 3 Graphic: Certified through an assessment
+class _CertificateGraphic extends StatelessWidget {
+  const _CertificateGraphic();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 90,
+      height: 82,
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          // Certificate parchment
+          Container(
+            width: 82,
+            height: 72,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFDF9),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: const Color(0xFFE2D6C0), width: 1.2),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x10000000),
+                  blurRadius: 5,
+                  offset: Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                border: Border.all(color: const Color(0xFFEFE6D4), width: 0.8),
+                borderRadius: BorderRadius.circular(3),
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 8,
+                        color: Color(0xFFD97706),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        'CERTIFICATE',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 5.5,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF78350F),
+                          letterSpacing: 0.4,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 8,
+                        color: Color(0xFFD97706),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    height: 2,
+                    width: 50,
+                    color: const Color(0xFFCBD5E1),
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    height: 2,
+                    width: 40,
+                    color: const Color(0xFFE2E8F0),
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    height: 2,
+                    width: 44,
+                    color: const Color(0xFFE2E8F0),
+                  ),
+                  const Spacer(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        height: 1.5,
+                        width: 18,
+                        color: const Color(0xFF94A3B8),
+                      ),
+                      Container(
+                        height: 1.5,
+                        width: 18,
+                        color: const Color(0xFF94A3B8),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Ribbon rosette badge at bottom right
+          Positioned(
+            right: 4,
+            bottom: 2,
+            child: SizedBox(
+              width: 32,
+              height: 36,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned(
+                    bottom: 0,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Transform.rotate(
+                          angle: -0.25,
+                          child: Container(
+                            width: 6,
+                            height: 14,
+                            color: AppColors.appPrimaryColor,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Transform.rotate(
+                          angle: 0.25,
+                          child: Container(
+                            width: 6,
+                            height: 14,
+                            color: AppColors.appPrimaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    top: 2,
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.appPrimaryColor,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0x25000000),
+                            blurRadius: 3,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: Container(
+                          width: 17,
+                          height: 17,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xFFFFD700),
+                          ),
+                          child: const Icon(
+                            Icons.check_rounded,
+                            size: 12,
+                            color: Color(0xFF78350F),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -1270,20 +2152,117 @@ class _StepCard extends StatelessWidget {
   }
 }
 
+/// Card 4 Graphic: Female Snabbit expert in pink polo with Namaste greeting
+class _NamastePartnerGraphic extends StatelessWidget {
+  const _NamastePartnerGraphic();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 90,
+      height: 82,
+      child: Center(
+        child: Container(
+          width: 74,
+          height: 74,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: Color(0xFFFFF0F5),
+          ),
+          child: const CustomPaint(painter: _NamastePartnerPainter()),
+        ),
+      ),
+    );
+  }
+}
+
+class _NamastePartnerPainter extends CustomPainter {
+  const _NamastePartnerPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    // Head
+    final skinPaint = Paint()..color = const Color(0xFFD4A373);
+    canvas.drawCircle(Offset(cx, cy - 14), 11, skinPaint);
+
+    // Hair
+    final hairPaint = Paint()..color = const Color(0xFF262626);
+    final hairPath = Path()
+      ..addArc(
+        Rect.fromCircle(center: Offset(cx, cy - 16), radius: 12),
+        3.14,
+        3.14,
+      )
+      ..lineTo(cx + 12, cy - 14)
+      ..arcToPoint(
+        Offset(cx - 12, cy - 14),
+        radius: const Radius.circular(12),
+        clockwise: false,
+      )
+      ..close();
+    canvas.drawPath(hairPath, hairPaint);
+
+    // Red Bindi
+    final bindiPaint = Paint()..color = const Color(0xFFDC2626);
+    canvas.drawCircle(Offset(cx, cy - 16), 1.2, bindiPaint);
+
+    // Pink Uniform Polo Shirt
+    final pinkPaint = Paint()..color = const Color(0xFFDE3163);
+    final bodyPath = Path()
+      ..moveTo(cx - 14, cy + 28)
+      ..lineTo(cx - 16, cy + 5)
+      ..quadraticBezierTo(cx - 9, cy - 2, cx, cy - 1)
+      ..quadraticBezierTo(cx + 9, cy - 2, cx + 16, cy + 5)
+      ..lineTo(cx + 14, cy + 28)
+      ..close();
+    canvas.drawPath(bodyPath, pinkPaint);
+
+    // Collar
+    final collarPaint = Paint()
+      ..color = const Color(0xFFBE185D)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(Offset(cx - 6, cy - 1), Offset(cx, cy + 6), collarPaint);
+    canvas.drawLine(Offset(cx + 6, cy - 1), Offset(cx, cy + 6), collarPaint);
+
+    // Folded Namaste Hands
+    final handPaint = Paint()..color = const Color(0xFFD4A373);
+    final handPath = Path()
+      ..moveTo(cx, cy + 3)
+      ..lineTo(cx - 4, cy + 11)
+      ..quadraticBezierTo(cx, cy + 14, cx + 4, cy + 11)
+      ..close();
+    canvas.drawPath(handPath, handPaint);
+
+    // Hands detail outline
+    final detailPaint = Paint()
+      ..color = const Color(0xFFB88258)
+      ..strokeWidth = 0.8
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(Offset(cx, cy + 4), Offset(cx, cy + 12), detailPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class _Footer extends StatelessWidget {
   const _Footer();
 
   @override
   Widget build(BuildContext context) {
-    const faded = Color(0xFFECECF1);
+    const faded = Color(0xFFCBD5E1);
     return Padding(
-      padding: const EdgeInsets.only(top: 64),
+      padding: const EdgeInsets.only(top: 48, bottom: 24),
       child: Center(
         child: Column(
           children: [
             Text(
               'Snabbit',
-              style: AppTextStyle.brandLogo(size: 72).copyWith(color: faded),
+              style: AppTextStyle.brandLogo(size: 34).copyWith(color: faded),
             ),
             const SizedBox(height: 6),
             Row(
@@ -1291,14 +2270,15 @@ class _Footer extends StatelessWidget {
               children: [
                 Text(
                   'made_in_india'.tr,
-                  style: AppTextStyle.size16MediumAppBlackText.copyWith(
-                    color: faded,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
+                    letterSpacing: 1.0,
+                    color: faded,
                   ),
                 ),
-                const SizedBox(width: 6),
-                const Icon(Icons.favorite_rounded, size: 18, color: faded),
+                const SizedBox(width: 4),
+                const Icon(Icons.favorite_rounded, size: 14, color: faded),
               ],
             ),
           ],

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
 import '../../../../reusability/widgets/service_cards_header.dart';
@@ -12,6 +13,9 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final isKeyboardOpen = bottomInset > 0;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -20,47 +24,96 @@ class LoginView extends GetView<LoginController> {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: Colors.white,
+        resizeToAvoidBottomInset: true,
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           behavior: HitTestBehavior.opaque,
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Column(
-              children: [
-                const ServiceCardsHeader(),
-                const SizedBox(height: 36),
-                Text('Snabbit', style: AppTextStyle.brandLogo(size: 60)),
-                const SizedBox(height: 8),
-                Text(
-                  'tagline'.tr,
-                  style: AppTextStyle.size24BoldAppBlackText.copyWith(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 22,
-                  ),
-                ),
-                const SizedBox(height: 56),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      Row(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final availableH = constraints.maxHeight;
+              final screenW = MediaQuery.of(context).size.width;
+
+              // Header height matching ServiceCardsHeader calculation
+              final cardW = screenW * 0.565;
+              final cardH = cardW * 0.94;
+              final gap = screenW * 0.048;
+              final centerTop = -cardH * 0.16;
+              final headerH = (cardH * 2) + gap + centerTop;
+
+              // Fixed heights of bottom elements
+              const logoAndTaglineH = 50.0 + 6.0 + 24.0; // Snabbit + gap + Tagline
+              const inputsAndButtonH = 54.0 + 16.0 + 54.0; // Phone box + gap + Proceed button
+              const termsH = 38.0;
+              final bottomPad = MediaQuery.of(context).padding.bottom + 10.0;
+              final fixedTotal = headerH + logoAndTaglineH + inputsAndButtonH + termsH + bottomPad;
+
+              // Calculate proportional gaps when keyboard is closed
+              final extra = availableH - fixedTotal;
+              final double gap1; // between header and Snabbit
+              final double gap2; // between Tagline and Phone Field
+              final double gap3; // between Proceed button and Terms
+
+              if (extra > 0 && !isKeyboardOpen) {
+                gap1 = (extra * 0.28).clamp(16.0, 36.0);
+                gap2 = (extra * 0.38).clamp(20.0, 56.0);
+                gap3 = (extra * 0.34).clamp(18.0, 52.0);
+              } else {
+                gap1 = 20.0;
+                gap2 = 24.0;
+                gap3 = 20.0;
+              }
+
+              // Always maintain the EXACT SAME SingleChildScrollView tree
+              // so the TextField is NEVER unmounted, keeping the keyboard open!
+              return SingleChildScrollView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                physics: isKeyboardOpen
+                    ? const ClampingScrollPhysics()
+                    : const ClampingScrollPhysics(),
+                child: Column(
+                  children: [
+                    const ServiceCardsHeader(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
                         children: [
-                          _CountryPicker(controller: controller),
-                          const SizedBox(width: 12),
-                          Expanded(child: _PhoneField(controller: controller)),
+                          SizedBox(height: gap1),
+                          Text(
+                            'Snabbit',
+                            style: AppTextStyle.brandLogo(size: 52),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'tagline'.tr,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF222222),
+                            ),
+                          ),
+                          SizedBox(height: gap2),
+                          Row(
+                            children: [
+                              _CountryPicker(controller: controller),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _PhoneField(controller: controller),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          _ProceedButton(controller: controller),
+                          SizedBox(height: gap3),
+                          const _TermsText(),
+                          SizedBox(height: bottomPad),
                         ],
                       ),
-                      const SizedBox(height: 20),
-                      _ProceedButton(controller: controller),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 56),
-                const _TermsText(),
-                SizedBox(height: MediaQuery.of(context).padding.bottom + 16),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -80,15 +133,15 @@ class _CountryPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton<Country>(
       padding: EdgeInsets.zero,
-      offset: const Offset(0, 62),
-      color: AppColors.white,
+      offset: const Offset(0, 58),
+      color: Colors.white,
       surfaceTintColor: Colors.transparent,
       elevation: 6,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.borderColor, width: 1),
+        side: const BorderSide(color: Color(0xFFE5E7EB), width: 1.2),
       ),
-      constraints: const BoxConstraints(minWidth: 200, maxHeight: 300),
+      constraints: const BoxConstraints(minWidth: 220, maxHeight: 320),
       onOpened: () => FocusManager.instance.primaryFocus?.unfocus(),
       onSelected: controller.selectCountry,
       itemBuilder: (context) {
@@ -105,17 +158,23 @@ class _CountryPicker extends StatelessWidget {
                   child: Text(
                     country.name,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyle.size14MediumAppBlackText.copyWith(
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 14,
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.w400,
                       color: isSelected
                           ? AppColors.appPrimaryColor
-                          : AppColors.appTextDark,
+                          : const Color(0xFF1E1E1E),
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   country.dialCode,
-                  style: AppTextStyle.size14RegularAppBlackText,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14,
+                    color: const Color(0xFF757575),
+                  ),
                 ),
               ],
             ),
@@ -123,13 +182,13 @@ class _CountryPicker extends StatelessWidget {
         }).toList();
       },
       child: Container(
-        height: 56,
-        width: 72,
+        height: 54,
+        width: 74,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.borderColor, width: 1.5),
+          border: Border.all(color: const Color(0xFFE5E7EB), width: 1.5),
         ),
         child: Obx(
           () => Row(
@@ -144,7 +203,7 @@ class _CountryPicker extends StatelessWidget {
               const Icon(
                 Icons.arrow_drop_down_rounded,
                 size: 20,
-                color: AppColors.appTextDark,
+                color: Color(0xFF616161),
               ),
             ],
           ),
@@ -165,22 +224,26 @@ class _PhoneField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56,
-      padding: const EdgeInsets.only(left: 18, right: 10),
+      height: 54,
+      padding: const EdgeInsets.only(left: 16, right: 10),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderColor, width: 1.5),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.5),
       ),
       child: Row(
         children: [
           Obx(
             () => Text(
               controller.selectedCountry.value.dialCode,
-              style: AppTextStyle.size18MediumAppBlackText,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF222222),
+              ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: TextField(
               controller: controller.phoneController,
@@ -191,13 +254,20 @@ class _PhoneField extends StatelessWidget {
               onSubmitted: (_) => controller.onProceed(),
               cursorColor: AppColors.appPrimaryColor,
               inputFormatters: controller.phoneInputFormatters,
-              style: AppTextStyle.size18MediumAppBlackText,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: const Color(0xFF222222),
+              ),
               decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
                 hintText: 'enter_mobile_number'.tr,
-                hintStyle: AppTextStyle.size18MediumAppBlackText.copyWith(
-                  color: AppColors.hintColor,
+                hintStyle: GoogleFonts.plusJakartaSans(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  color: const Color(0xFFB0B0B0),
                 ),
               ),
             ),
@@ -208,16 +278,16 @@ class _PhoneField extends StatelessWidget {
                 : GestureDetector(
                     onTap: controller.clearPhone,
                     child: Container(
-                      width: 26,
-                      height: 26,
+                      width: 24,
+                      height: 24,
                       decoration: const BoxDecoration(
-                        color: AppColors.clearBg,
+                        color: Color(0xFFEDEDED),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.close_rounded,
-                        size: 16,
-                        color: AppColors.iconGrey,
+                        size: 14,
+                        color: Color(0xFF757575),
                       ),
                     ),
                   ),
@@ -229,7 +299,7 @@ class _PhoneField extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Proceed button (light pink when disabled, solid pink when 10 digits)
+// Proceed button (light pink when disabled, solid primary pink when valid)
 // ---------------------------------------------------------------------------
 class _ProceedButton extends StatelessWidget {
   final LoginController controller;
@@ -244,19 +314,21 @@ class _ProceedButton extends StatelessWidget {
         onTap: enabled ? controller.onProceed : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          height: 56,
+          height: 54,
           width: double.infinity,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: enabled
                 ? AppColors.appPrimaryColor
-                : AppColors.appPrimaryLight,
+                : const Color(0xFFFFC4DC),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Text(
             'proceed'.tr,
-            style: AppTextStyle.size16SemiBoldWhiteText.copyWith(
-              fontWeight: FontWeight.w500,
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
             ),
           ),
         ),
@@ -273,38 +345,53 @@ class _TermsText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final linkStyle = AppTextStyle.size14MediumAppBlackText.copyWith(
-      decoration: TextDecoration.underline,
-      fontWeight: FontWeight.w400,
-    );
-
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text('terms_prefix'.tr, style: AppTextStyle.size14RegularAppBlackText),
-        const SizedBox(height: 4),
+        Text(
+          'terms_prefix'.tr,
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+            color: const Color(0xFF8A8A8A),
+          ),
+        ),
+        const SizedBox(height: 3),
         Text.rich(
           TextSpan(
             children: [
               TextSpan(
                 text: 'terms_of_use'.tr,
-                style: linkStyle,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF222222),
+                  decoration: TextDecoration.underline,
+                ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () {
-                    // TODO: open terms page
+                    // Open terms page
                   },
               ),
               TextSpan(
                 text: ' & ',
-                style: AppTextStyle.size14MediumAppBlackText.copyWith(
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
+                  color: const Color(0xFF8A8A8A),
                 ),
               ),
               TextSpan(
                 text: 'privacy_policy'.tr,
-                style: linkStyle,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF222222),
+                  decoration: TextDecoration.underline,
+                ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () {
-                    // TODO: open privacy page
+                    // Open privacy policy
                   },
               ),
             ],

@@ -4,6 +4,9 @@ import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
+import '../view/instant_sheet.dart';
+import '../view/one_time_offer_sheet.dart';
+import '../view/schedule_sheet.dart';
 
 /// A city in the "We are live in" row + the areas shown below it.
 ///
@@ -290,11 +293,9 @@ class HomeController extends GetxController {
     savedAddresses.assignAll(Utils().getSavedAddresses());
     selectedAddressId.value = Utils().getSelectedAddressId();
     addressSubtitle.value = lines.subtitle;
-    // Set by the location flow (ServiceArea check). TODO: from API.
+    // Set by the location flow (ServiceArea check).
     isServiceable.value = Utils().getBox('is_serviceable') == true;
-    // New home only after "Continue" on Home details (Skip keeps the old one).
-    showServiceable.value =
-        isServiceable.value && Utils().getBox('home_details_done') == true;
+    showServiceable.value = isServiceable.value;
     isNotified.value = Utils().getBox('notify_address') == _notifyKey;
   }
 
@@ -337,7 +338,22 @@ class HomeController extends GetxController {
     );
   }
 
-  void onScheduleTap() => AppSnackbar.info('coming_soon'.tr);
+  void onScheduleTap() {
+    final ctx = Get.context;
+    if (ctx != null) showScheduleSheet(ctx);
+  }
 
-  void onInstantTap() => AppSnackbar.info('coming_soon'.tr);
+  void onInstantTap() {
+    final ctx = Get.context;
+    if (ctx != null) showInstantSheet(ctx);
+  }
+
+  bool hasShownOneTimeOffer = false;
+
+  void checkAndShowOneTimeOffer(BuildContext context) {
+    if (hasShownOneTimeOffer) return;
+    if (Utils().getBox('starter_pack_purchased') == true) return;
+    hasShownOneTimeOffer = true;
+    showOneTimeOfferSheet(context);
+  }
 }

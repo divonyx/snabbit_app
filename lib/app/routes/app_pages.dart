@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import '../modules/splash/binding/splash_binding.dart';
+import '../modules/splash/view/splash_view.dart';
 import '../modules/login/binding/login_binding.dart';
 import '../modules/login/view/login_view.dart';
 import '../modules/otp/binding/otp_binding.dart';
@@ -28,13 +30,22 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = _Paths.LOGIN;
+  static const INITIAL = _Paths.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: _Paths.SPLASH,
+      page: () => const SplashView(),
+      binding: SplashBinding(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 350),
+    ),
     GetPage(
       name: _Paths.LOGIN,
       page: () => const LoginView(),
       binding: LoginBinding(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 400),
     ),
     GetPage(
       name: _Paths.OTP,

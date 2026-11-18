@@ -3,16 +3,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 class _ServiceItem {
   final String title;
-  final String
-  image; // assets/images/<name>.png (optional, falls back to gradient)
+  final String image;
   final IconData icon;
   final List<Color> colors;
 
   const _ServiceItem(this.title, this.image, this.icon, this.colors);
 }
 
-/// Top banner of the login screen: 3 columns of rounded service cards,
-/// centre column fully visible, side columns peeking in from the edges.
+/// Top banner of the login screen matching Image:
+/// 3-column staggered collage of rounded service cards with titles,
+/// centre column fully visible and side columns peeking in.
 class ServiceCardsHeader extends StatelessWidget {
   const ServiceCardsHeader({super.key});
 
@@ -64,24 +64,29 @@ class ServiceCardsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
-    final cardW = w * 0.575;
+    final cardW = w * 0.565;
     final cardH = cardW * 0.94;
-    final gap = w * 0.057;
+    final gap = w * 0.048;
     final centerLeft = (w - cardW) / 2;
     final leftColX = w * 0.12 - cardW;
     final rightColX = w * 0.86;
-    // Side columns are shifted down so their 2nd card starts at ~28% of width
+
+    // Top card starts slightly above top so "Dusting" is visible and card 2 is fully visible
+    final centerTop = -cardH * 0.16;
+    final totalH = (cardH * 2) + gap + centerTop;
+
+    // Side columns are shifted down so their 2nd card aligns nicely
     final sideSecondTop = w * 0.283;
     final sideFirstTop = sideSecondTop - cardH - gap;
 
     return SizedBox(
       width: w,
-      height: cardH * 2 + gap,
+      height: totalH,
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
           _column(_left, leftColX, sideFirstTop, cardW, cardH, gap),
-          _column(_center, centerLeft, 0, cardW, cardH, gap),
+          _column(_center, centerLeft, centerTop, cardW, cardH, gap),
           _column(_right, rightColX, sideFirstTop, cardW, cardH, gap),
         ],
       ),
@@ -149,7 +154,7 @@ class _ServiceCard extends StatelessWidget {
                 ),
               ),
             ),
-            // Real photo (drop images in assets/images/). Falls back to gradient.
+            // Real photo
             Image.asset(
               item.image,
               fit: BoxFit.cover,
