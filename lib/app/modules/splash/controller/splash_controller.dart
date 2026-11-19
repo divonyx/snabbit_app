@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
 class SplashController extends GetxController {
@@ -13,7 +14,11 @@ class SplashController extends GetxController {
 
   void _startTimer() {
     _timer = Timer(const Duration(milliseconds: 2400), () {
-      Get.offNamed(Routes.LOGIN);
+      // Check if user is already logged in:
+      // If logged in & location added -> goes directly to Home (DASHBOARD)
+      // If not logged in (or logged out) -> goes to LOGIN
+      final next = Utils().nextRoute();
+      Get.offAllNamed(next);
     });
   }
 

@@ -297,7 +297,11 @@ class LocationController extends GetxController {
       );
       Utils().setBox('is_serviceable', false);
       AppSnackbar.info('not_serviceable_here'.tr);
-      Get.offAllNamed(Routes.DASHBOARD);
+      if (fromHome) {
+        Get.offAllNamed(Routes.DASHBOARD);
+      } else {
+        Get.offAllNamed(Routes.REGISTER_SUCCESS);
+      }
       return;
     }
 

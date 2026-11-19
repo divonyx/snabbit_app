@@ -7,6 +7,7 @@ import '../../../../reusability/shared/common_luxury_background.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
 import '../controller/register_controller.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class RegisterView extends GetView<RegisterController> {
   const RegisterView({super.key});
@@ -57,8 +58,50 @@ class RegisterView extends GetView<RegisterController> {
                         ),
                         const SizedBox(height: 36),
                         _NameField(controller: controller),
+                        Obx(
+                          () => controller.nameError.value.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 6,
+                                    left: 4,
+                                  ),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      controller.nameError.value,
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: const Color(0xFFE11D48),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
                         const SizedBox(height: 16),
                         _GenderRow(controller: controller),
+                        Obx(
+                          () => controller.genderError.value.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 6,
+                                    left: 4,
+                                  ),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      controller.genderError.value,
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: const Color(0xFFE11D48),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
                       ],
                     ),
                   ),
@@ -72,7 +115,10 @@ class RegisterView extends GetView<RegisterController> {
                     Obx(
                       () => AppButton(
                         text: 'continue_text'.tr,
-                        isDisabled: !controller.isValid,
+                        isDisabled: false,
+                        backgroundColor: controller.isValid
+                            ? AppColors.appPrimaryColor
+                            : const Color(0xFFFFC4DC),
                         isLoading: controller.isLoading.value,
                         onPressed: controller.onContinue,
                       ),
@@ -90,9 +136,6 @@ class RegisterView extends GetView<RegisterController> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Pink user icon inside a soft circle
-// ---------------------------------------------------------------------------
 class _UserIcon extends StatelessWidget {
   const _UserIcon();
 
@@ -116,9 +159,6 @@ class _UserIcon extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Name field (pink border on focus, round "x" to clear)
-// ---------------------------------------------------------------------------
 class _NameField extends StatelessWidget {
   final RegisterController controller;
 
@@ -138,7 +178,9 @@ class _NameField extends StatelessWidget {
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: focused ? AppColors.appPrimaryColor : AppColors.borderColor,
+            color: controller.nameError.value.isNotEmpty
+                ? const Color(0xFFE11D48)
+                : (focused ? AppColors.appPrimaryColor : AppColors.borderColor),
             width: 1.5,
           ),
         ),
@@ -192,9 +234,6 @@ class _NameField extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Male / Female / Other (shown after a name is typed)
-// ---------------------------------------------------------------------------
 class _GenderRow extends StatelessWidget {
   final RegisterController controller;
 
@@ -269,9 +308,6 @@ class _GenderChip extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Footer: "By continuing, you agree to Snabbit's Privacy policy, ..."
-// ---------------------------------------------------------------------------
 class _TermsText extends StatelessWidget {
   const _TermsText();
 

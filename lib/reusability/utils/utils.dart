@@ -55,10 +55,20 @@ class Utils {
   String getGender() => _str('gender');
   String getPhoneNo() => _str('phone_no');
   String getCountryCode() => _str('country_code');
+  String getEmail() => _str('email');
 
-  void saveProfile({required String name, required String gender}) {
+  void saveProfile({
+    required String name,
+    required String gender,
+    String? email,
+    String? phoneNo,
+    String? countryCode,
+  }) {
     setBox('name', name);
     setBox('gender', gender);
+    if (email != null) setBox('email', email);
+    if (phoneNo != null) setBox('phone_no', phoneNo);
+    if (countryCode != null) setBox('country_code', countryCode);
   }
 
   // ---------------------------------------------------------------------------
@@ -191,14 +201,12 @@ class Utils {
 
   // ---------------------------------------------------------------------------
   // Where should the user go next? (use after OTP and on splash)
-  // login -> register (name/gender) -> location -> home
+  // login -> location -> register_success -> home
   // ---------------------------------------------------------------------------
-  bool get hasProfile => getName().isNotEmpty;
   bool get hasLocation => getAddress().isNotEmpty;
 
   String nextRoute() {
     if (!getLogin()) return Routes.LOGIN;
-    if (!hasProfile) return Routes.REGISTER;
     if (!hasLocation) return Routes.LOCATION;
     return Routes.DASHBOARD;
   }
@@ -215,10 +223,19 @@ class Utils {
       'address',
       'latitude',
       'longitude',
+      'saved_addresses',
+      'selected_address_id',
+      'flat_no',
+      'building_name',
+      'address_label',
+      'home_details',
+      'home_details_done',
+      'is_serviceable',
     ];
     for (final k in keys) {
       _storage.remove(k);
     }
+    setLogin(false);
     Get.offAllNamed(Routes.LOGIN);
   }
 

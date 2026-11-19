@@ -16,6 +16,10 @@ abstract class Routes {
   static const LOCATION_MAP = _Paths.LOCATION_MAP;
   static const ADDRESS_DETAILS = _Paths.ADDRESS_DETAILS;
   static const HOME_DETAILS = _Paths.HOME_DETAILS;
+  static const WALLET = _Paths.WALLET;
+  static const HELP_AND_SUPPORT = _Paths.HELP_AND_SUPPORT;
+  static const MANAGE_ACCOUNT = _Paths.MANAGE_ACCOUNT;
+  static const ALL_OFFERS = _Paths.ALL_OFFERS;
 }
 
 abstract class _Paths {
@@ -34,4 +38,8 @@ abstract class _Paths {
   static const LOCATION_MAP = '/location-map';
   static const ADDRESS_DETAILS = '/address-details';
   static const HOME_DETAILS = '/home-details';
+  static const WALLET = '/wallet';
+  static const HELP_AND_SUPPORT = '/help-and-support';
+  static const MANAGE_ACCOUNT = '/manage-account';
+  static const ALL_OFFERS = '/all-offers';
 }

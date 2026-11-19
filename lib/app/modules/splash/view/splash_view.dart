@@ -52,6 +52,23 @@ class _SplashViewState extends State<SplashView>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Pre-cache login screen service images so they load instantly without blinking/flashing
+    const images = [
+      'assets/images/kitchen.png',
+      'assets/images/home_care.png',
+      'assets/images/dusting.png',
+      'assets/images/everyday_cleaning.png',
+      'assets/images/gardening.png',
+      'assets/images/laundry.png',
+    ];
+    for (final img in images) {
+      precacheImage(AssetImage(img), context);
+    }
+  }
+
+  @override
   void dispose() {
     _animController.dispose();
     super.dispose();

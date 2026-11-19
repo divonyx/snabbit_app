@@ -10,11 +10,31 @@ class _ServiceItem {
   const _ServiceItem(this.title, this.image, this.icon, this.colors);
 }
 
-/// Top banner of the login screen matching Image:
+/// Top banner of the login screen matching Image & Video:
 /// 3-column staggered collage of rounded service cards with titles,
 /// centre column fully visible and side columns peeking in.
-class ServiceCardsHeader extends StatelessWidget {
-  const ServiceCardsHeader({super.key});
+/// Features a smooth upward staggered entrance animation on load.
+class ServiceCardsHeader extends StatefulWidget {
+  final AnimationController? animController;
+
+  const ServiceCardsHeader({
+    super.key,
+    this.animController,
+  });
+
+  @override
+  State<ServiceCardsHeader> createState() => _ServiceCardsHeaderState();
+}
+
+class _ServiceCardsHeaderState extends State<ServiceCardsHeader>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _internalController;
+  AnimationController get _effectiveController =>
+      widget.animController ?? _internalController!;
+
+  late Animation<double> _centerSlide;
+  late Animation<double> _leftSlide;
+  late Animation<double> _rightSlide;
 
   static const _left = [
     _ServiceItem(
@@ -62,6 +82,75 @@ class ServiceCardsHeader extends StatelessWidget {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.animController == null) {
+      _internalController = AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 1000),
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _internalController?.forward(from: 0.0);
+      });
+    }
+    _setupAnimations();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Pre-cache all header card images for immediate zero-latency rendering
+    for (final item in [..._left, ..._center, ..._right]) {
+      precacheImage(AssetImage(item.image), context);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant ServiceCardsHeader oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.animController != widget.animController) {
+      _setupAnimations();
+    }
+  }
+
+  void _setupAnimations() {
+    final controller = _effectiveController;
+    // Visibly starts lower down (+140px, +100px, +120px) and smoothly slides up into resting position
+    _centerSlide = Tween<double>(begin: 140.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: controller,
+        curve: const Interval(0.0, 0.90, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _leftSlide = Tween<double>(begin: 100.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: controller,
+        curve: const Interval(0.04, 0.95, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _rightSlide = Tween<double>(begin: 120.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: controller,
+        curve: const Interval(0.08, 1.0, curve: Curves.easeOutCubic),
+      ),
+    );
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    _internalController?.forward(from: 0.0);
+  }
+
+  @override
+  void dispose() {
+    _internalController?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final cardW = w * 0.565;
@@ -82,13 +171,18 @@ class ServiceCardsHeader extends StatelessWidget {
     return SizedBox(
       width: w,
       height: totalH,
-      child: Stack(
-        clipBehavior: Clip.hardEdge,
-        children: [
-          _column(_left, leftColX, sideFirstTop, cardW, cardH, gap),
-          _column(_center, centerLeft, centerTop, cardW, cardH, gap),
-          _column(_right, rightColX, sideFirstTop, cardW, cardH, gap),
-        ],
+      child: AnimatedBuilder(
+        animation: _effectiveController,
+        builder: (context, _) {
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              _column(_left, leftColX, sideFirstTop + _leftSlide.value, cardW, cardH, gap),
+              _column(_center, centerLeft, centerTop + _centerSlide.value, cardW, cardH, gap),
+              _column(_right, rightColX, sideFirstTop + _rightSlide.value, cardW, cardH, gap),
+            ],
+          );
+        },
       ),
     );
   }
@@ -138,27 +232,26 @@ class _ServiceCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            DecoratedBox(
+            // Soft neutral background so there is zero icon/gradient flicker
+            const DecoratedBox(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: item.colors,
-                ),
-              ),
-              child: Center(
-                child: Icon(
-                  item.icon,
-                  size: width * 0.35,
-                  color: Colors.white.withOpacity(0.55),
-                ),
+                color: Color(0xFFF0F0F2),
               ),
             ),
-            // Real photo
+            // Real photo (pre-cached, loads directly with zero blink)
             Image.asset(
               item.image,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              gaplessPlayback: true,
+              errorBuilder: (_, __, ___) => DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: item.colors,
+                  ),
+                ),
+              ),
             ),
             // Bottom shade so the white label stays readable
             const DecoratedBox(

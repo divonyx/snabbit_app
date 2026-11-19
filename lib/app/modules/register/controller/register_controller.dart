@@ -13,11 +13,13 @@ class RegisterController extends GetxController {
 
   final name = ''.obs;
   final gender = ''.obs;
+  final nameError = ''.obs;
+  final genderError = ''.obs;
   final isFocused = false.obs;
   final isLoading = false.obs;
 
   /// Gender chips appear once the user starts typing a name.
-  bool get showGender => name.value.trim().isNotEmpty;
+  bool get showGender => name.value.trim().isNotEmpty || genderError.value.isNotEmpty;
 
   bool get isValid => name.value.trim().length >= 2 && gender.value.isNotEmpty;
 
@@ -27,20 +29,58 @@ class RegisterController extends GetxController {
     nameFocus.addListener(() => isFocused.value = nameFocus.hasFocus);
   }
 
-  void onNameChanged(String value) => name.value = value;
+  void onNameChanged(String value) {
+    name.value = value;
+    if (nameError.value.isNotEmpty) {
+      nameError.value = '';
+    }
+  }
 
   void clearName() {
     nameController.clear();
     name.value = '';
+    nameError.value = '';
   }
 
   void selectGender(String value) {
     FocusManager.instance.primaryFocus?.unfocus();
     gender.value = value;
+    if (genderError.value.isNotEmpty) {
+      genderError.value = '';
+    }
+  }
+
+  bool validate() {
+    final trimmedName = name.value.trim();
+
+    if (trimmedName.isEmpty) {
+      nameError.value = 'Please enter your name';
+      nameFocus.requestFocus();
+      return false;
+    } else if (trimmedName.length < 2) {
+      nameError.value = 'Name must be at least 2 characters';
+      nameFocus.requestFocus();
+      return false;
+    } else if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(trimmedName)) {
+      nameError.value = 'Name should only contain letters';
+      nameFocus.requestFocus();
+      return false;
+    } else {
+      nameError.value = '';
+    }
+
+    if (gender.value.isEmpty) {
+      genderError.value = 'Please select your gender';
+      return false;
+    } else {
+      genderError.value = '';
+    }
+
+    return true;
   }
 
   Future<void> onContinue() async {
-    if (!isValid || isLoading.value) return;
+    if (!validate() || isLoading.value) return;
     FocusManager.instance.primaryFocus?.unfocus();
     isLoading.value = true;
 

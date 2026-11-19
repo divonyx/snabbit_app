@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../reusability/theme/app_colors.dart';
-import '../../../../reusability/theme/app_textstyle.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../controller/profile_controller.dart';
 
-const _pageBg = Color(0xFFFAFAFA);
+const _pageBg = Color(0xFFF8F9FA);
 
-/// Profile tab (lives inside DashboardView, no Scaffold of its own).
+/// Profile tab (lives inside DashboardView as the 3rd tab).
 class ProfileView extends GetView<ProfileController> {
   const ProfileView({super.key});
 
@@ -17,152 +16,487 @@ class ProfileView extends GetView<ProfileController> {
       child: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 140),
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 120),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _Avatar(),
+              // Top Bar: Help button on top right
+              _buildTopBar(),
+
+              const SizedBox(height: 12),
+
+              // Centered Avatar & Name
+              _buildHeaderSection(),
+
+              const SizedBox(height: 28),
+
+              // Card 1: My Bookings, Wallet & Manage Experts
+              _buildFirstCard(),
+
+              const SizedBox(height: 14),
+
+              // Standalone Card: Favorite Experts
+              _buildFavoriteExpertsCard(),
+
               const SizedBox(height: 22),
-              GestureDetector(
-                onTap: controller.onEditProfile,
-                behavior: HitTestBehavior.opaque,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Obx(
-                        () => Text(
-                          controller.name.value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.size28BoldAppBlackText.copyWith(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.iconGrey,
-                      size: 26,
-                    ),
-                  ],
-                ),
-              ),
+
+              // Section: Account Preferences
+              _buildSectionTitle('Account Preferences'),
+              const SizedBox(height: 8),
+              _buildAccountPreferencesCard(),
+
+              const SizedBox(height: 22),
+
+              // Section: Others
+              _buildSectionTitle('Others'),
+              const SizedBox(height: 8),
+              _buildOthersCard(),
+
               const SizedBox(height: 36),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: _QuickCard(
-                        icon: Icons.event_note_rounded,
-                        title: 'my_bookings'.tr,
-                        subtitle: 'view_all_bookings'.tr,
-                        onTap: controller.onMyBookings,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Obx(
-                        () => _QuickCard(
-                          icon: Icons.account_balance_wallet_rounded,
-                          title: 'my_wallet'.tr,
-                          subtitle: '₹${controller.walletBalance.value}',
-                          onTap: controller.onWallet,
-                        ),
-                      ),
-                    ),
-                  ],
+
+              // Footer: App version 5.5.1
+              _buildAppVersionFooter(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Top Bar with "Help" button on the right
+  Widget _buildTopBar() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        InkWell(
+          onTap: controller.onHelp,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.headset_mic_outlined,
+                  size: 20,
+                  color: Color(0xFF52525B),
                 ),
-              ),
-              const SizedBox(height: 14),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: Obx(
-                        () => _QuickCard(
-                          icon: Icons.local_offer_rounded,
-                          title: 'all_offers'.tr,
-                          subtitle:
-                              (controller.hasActiveOffers.value
-                                      ? 'view_offers'
-                                      : 'no_active_offers')
-                                  .tr,
-                          onTap: controller.onOffers,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: _QuickCard(
-                        icon: Icons.help_rounded,
-                        title: 'help_support'.tr,
-                        subtitle: 'get_quick_help'.tr,
-                        onTap: controller.onHelp,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 44),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'manage_account'.tr,
-                  style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                    color: AppColors.textMuted,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Column(
-                  children: [
-                    _ListRow(
-                      icon: Icons.add_home_work_outlined,
-                      title: 'saved_addresses'.tr,
-                      onTap: controller.onSavedAddresses,
-                    ),
-                    const Divider(height: 1, color: Color(0xFFF0F0F0)),
-                    _ListRow(
-                      icon: Icons.manage_accounts_outlined,
-                      title: 'manage_account'.tr,
-                      onTap: controller.onManageAccount,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 46),
-              Text(
-                '${'app_version'.tr} ${ProfileController.appVersion}',
-                style: AppTextStyle.size16MediumAppBlackText.copyWith(
-                  color: AppColors.textLight,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: 18),
-              // Not in the design; kept so the login flow can be re-tested.
-              TextButton(
-                onPressed: controller.onLogout,
-                child: Text(
-                  'logout'.tr,
-                  style: AppTextStyle.size16MediumAppBlackText.copyWith(
-                    color: AppColors.appPrimaryColor,
+                const SizedBox(width: 6),
+                Text(
+                  'Help',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14.5,
                     fontWeight: FontWeight.w600,
+                    color: const Color(0xFF52525B),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Centered round Avatar and User Name with Edit Icon
+  Widget _buildHeaderSection() {
+    return Center(
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: controller.onEditProfile,
+            behavior: HitTestBehavior.opaque,
+            child: Container(
+              width: 86,
+              height: 86,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.04),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: const Icon(
+                Icons.person_rounded,
+                size: 48,
+                color: Color(0xFF71717A),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          GestureDetector(
+            onTap: controller.onEditProfile,
+            behavior: HitTestBehavior.opaque,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Obx(
+                  () => Text(
+                    controller.name.value.isEmpty
+                        ? 'Saloni'
+                        : controller.name.value,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF18181B),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Icon(
+                  Icons.edit_outlined,
+                  size: 18,
+                  color: Color(0xFF27272A),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// First Card: My Bookings, Wallet & Manage Experts
+  Widget _buildFirstCard() {
+    return _SettingsCard(
+      children: [
+        _SettingsRow(
+          icon: Icons.calendar_today_outlined,
+          title: 'My Bookings',
+          onTap: controller.onMyBookings,
+        ),
+        const _RowDivider(),
+        _SettingsRow(
+          icon: Icons.account_balance_wallet_outlined,
+          title: 'Wallet',
+          trailing: Obx(
+            () => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '₹${controller.walletBalance.value}',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF64748B),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 22,
+                  color: Color(0xFF94A3B8),
+                ),
+              ],
+            ),
+          ),
+          onTap: controller.onWallet,
+        ),
+        const _RowDivider(),
+        _SettingsRow(
+          leading: SizedBox(
+            width: 24,
+            height: 24,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: const [
+                Positioned(
+                  left: 3,
+                  top: 0,
+                  child: Icon(
+                    Icons.person_outline_rounded,
+                    size: 22,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  bottom: 0,
+                  child: Icon(
+                    Icons.star_border_rounded,
+                    size: 13,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          title: 'Manage Experts',
+          onTap: controller.onManageExperts,
+        ),
+      ],
+    );
+  }
+
+  /// Standalone card: Favorite Experts with golden "fav" badge
+  Widget _buildFavoriteExpertsCard() {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFDF7),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFFDE8C4).withOpacity(0.7),
+          width: 1.2,
+        ),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFFFFFDF8),
+            Color(0xFFFFF8EC),
+            Color(0xFFFFF3DE),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFEADBBE).withOpacity(0.2),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: controller.onFavoriteExperts,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            child: Row(
+              children: [
+                // Golden "fav" pill badge
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 4.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: const Color(0xFFD4A352),
+                      width: 1.3,
+                    ),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFFFFF6DF),
+                        Color(0xFFFFE6A8),
+                      ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFD4A352).withOpacity(0.18),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1.5),
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    'fav',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      fontStyle: FontStyle.italic,
+                      color: const Color(0xFF996515),
+                      letterSpacing: 0.4,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                // Title & Subtitle
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Favorite Experts',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF18181B),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Add 2 Experts',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: const Color(0xFF8A8A8A),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 22,
+                  color: Color(0xFF94A3B8),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Second Card: Account Preferences (Saved Addresses, Claim coupon, Manage Account)
+  Widget _buildAccountPreferencesCard() {
+    return _SettingsCard(
+      children: [
+        _SettingsRow(
+          icon: Icons.location_on_outlined,
+          title: 'Saved Addresses',
+          onTap: controller.onSavedAddresses,
+        ),
+        const _RowDivider(),
+        _SettingsRow(
+          icon: Icons.confirmation_number_outlined,
+          title: 'Claim coupon',
+          onTap: controller.onOffers,
+        ),
+        const _RowDivider(),
+        _SettingsRow(
+          icon: Icons.manage_accounts_outlined,
+          title: 'Manage Account',
+          onTap: controller.onManageAccount,
+        ),
+      ],
+    );
+  }
+
+  /// Third Card: Others (Refer & Earn)
+  Widget _buildOthersCard() {
+    return _SettingsCard(
+      children: [
+        _SettingsRow(
+          icon: Icons.card_giftcard_outlined,
+          title: 'Refer & Earn',
+          onTap: controller.onReferAndEarn,
+        ),
+      ],
+    );
+  }
+
+  /// Section Header Title
+  Widget _buildSectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(
+        title,
+        style: GoogleFonts.plusJakartaSans(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: const Color(0xFF71717A),
+        ),
+      ),
+    );
+  }
+
+  /// Footer: Dynamic App version
+  Widget _buildAppVersionFooter() {
+    return Center(
+      child: Obx(
+        () => Text(
+          controller.appVersion.value.isEmpty
+              ? ''
+              : 'App version ${controller.appVersion.value}',
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w400,
+            color: const Color(0xFF94A3B8),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Common Card container for group items
+class _SettingsCard extends StatelessWidget {
+  final List<Widget> children;
+
+  const _SettingsCard({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFF1F5F9), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.025),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: children,
+      ),
+    );
+  }
+}
+
+/// Row item inside cards
+class _SettingsRow extends StatelessWidget {
+  final IconData? icon;
+  final Widget? leading;
+  final String title;
+  final Widget? trailing;
+  final VoidCallback onTap;
+
+  const _SettingsRow({
+    this.icon,
+    this.leading,
+    required this.title,
+    this.trailing,
+    required this.onTap,
+  }) : assert(icon != null || leading != null);
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Row(
+            children: [
+              leading ?? Icon(icon!, size: 22, color: const Color(0xFF64748B)),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF18181B),
                   ),
                 ),
               ),
+              trailing ??
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 22,
+                    color: Color(0xFF94A3B8),
+                  ),
             ],
           ),
         ),
@@ -171,168 +505,18 @@ class ProfileView extends GetView<ProfileController> {
   }
 }
 
-class _Avatar extends StatelessWidget {
-  const _Avatar();
+/// Thin divider between rows inside a card
+class _RowDivider extends StatelessWidget {
+  const _RowDivider();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 104,
-      height: 104,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFFEAEAEA), width: 3),
-      ),
-      child: ShaderMask(
-        shaderCallback: (r) => const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF8C8C8C), Color(0xFF3A3A3A)],
-        ).createShader(r),
-        child: const Icon(Icons.person_rounded, size: 56, color: Colors.white),
-      ),
-    );
-  }
-}
-
-class _IconBubble extends StatelessWidget {
-  final IconData icon;
-  final double size;
-
-  const _IconBubble({required this.icon, this.size = 44});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(
-        color: AppColors.appPrimarySoft,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, size: size * 0.48, color: AppColors.pinGradientEnd),
-    );
-  }
-}
-
-class _QuickCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  const _QuickCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 118),
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _IconBubble(icon: icon),
-            const SizedBox(height: 14),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyle.size14RegularAppBlackText.copyWith(
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      size: 20,
-                      color: AppColors.iconGrey,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ListRow extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final VoidCallback onTap;
-
-  const _ListRow({
-    required this.icon,
-    required this.title,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        child: Row(
-          children: [
-            Icon(icon, size: 28, color: AppColors.iconGrey),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: AppTextStyle.size18MediumAppBlackText.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              size: 22,
-              color: AppColors.iconGrey,
-            ),
-          ],
-        ),
-      ),
+    return const Divider(
+      height: 1,
+      thickness: 1,
+      indent: 16,
+      endIndent: 16,
+      color: Color(0xFFF1F5F9),
     );
   }
 }

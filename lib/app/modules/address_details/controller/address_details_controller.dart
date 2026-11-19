@@ -73,12 +73,13 @@ class AddressDetailsController extends GetxController {
     utils.setBox('is_serviceable', true);
     // TODO: send the address to the API here.
 
-    // Extra address added from Home: no need to ask home details again.
-    if (addAddress) {
+    // Extra address added from Home: no need to show registered success again.
+    if (addAddress || fromHome) {
       Get.offAllNamed(Routes.DASHBOARD);
       return;
     }
-    Get.toNamed(Routes.HOME_DETAILS);
+    // Location added -> "You're registered!" success screen
+    Get.offAllNamed(Routes.REGISTER_SUCCESS);
   }
 
   @override

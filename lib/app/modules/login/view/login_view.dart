@@ -8,8 +8,69 @@ import '../../../../reusability/theme/app_textstyle.dart';
 import '../../../../reusability/widgets/service_cards_header.dart';
 import '../controller/login_controller.dart';
 
-class LoginView extends GetView<LoginController> {
+class LoginView extends StatefulWidget {
   const LoginView({super.key});
+
+  @override
+  State<LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<LoginView>
+    with SingleTickerProviderStateMixin {
+  late final LoginController controller;
+  late final AnimationController _animController;
+  late final Animation<Offset> _bottomSlideAnim;
+  late final Animation<double> _bottomFadeAnim;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.isRegistered<LoginController>()
+        ? Get.find<LoginController>()
+        : Get.put(LoginController());
+
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1000),
+    );
+
+    _bottomSlideAnim = Tween<Offset>(
+      begin: const Offset(0, 0.16),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _animController,
+        curve: const Interval(0.10, 1.0, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _bottomFadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _animController,
+        curve: const Interval(0.10, 0.65, curve: Curves.easeIn),
+      ),
+    );
+
+    // Start smoothly right after first frame renders with pre-cached images
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _animController.forward(from: 0.0);
+      }
+    });
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    // Replay animation whenever developer presses Hot Reload ('r')!
+    _animController.forward(from: 0.0);
+  }
+
+  @override
+  void dispose() {
+    _animController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,41 +134,68 @@ class LoginView extends GetView<LoginController> {
                     : const ClampingScrollPhysics(),
                 child: Column(
                   children: [
-                    const ServiceCardsHeader(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        children: [
-                          SizedBox(height: gap1),
-                          Text(
-                            'Snabbit',
-                            style: AppTextStyle.brandLogo(size: 52),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'tagline'.tr,
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              color: const Color(0xFF222222),
-                            ),
-                          ),
-                          SizedBox(height: gap2),
-                          Row(
+                    ServiceCardsHeader(animController: _animController),
+                    SlideTransition(
+                      position: _bottomSlideAnim,
+                      child: FadeTransition(
+                        opacity: _bottomFadeAnim,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Column(
                             children: [
-                              _CountryPicker(controller: controller),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _PhoneField(controller: controller),
+                              SizedBox(height: gap1),
+                              Text(
+                                'Snabbit',
+                                style: AppTextStyle.brandLogo(size: 52),
                               ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'tagline'.tr,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w500,
+                                  color: const Color(0xFF222222),
+                                ),
+                              ),
+                              SizedBox(height: gap2),
+                              Row(
+                                children: [
+                                  _CountryPicker(controller: controller),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: _PhoneField(controller: controller),
+                                  ),
+                                ],
+                              ),
+                              Obx(
+                                () => controller.phoneError.value.isNotEmpty
+                                    ? Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 6,
+                                          left: 4,
+                                        ),
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            controller.phoneError.value,
+                                            style: GoogleFonts.plusJakartaSans(
+                                              fontSize: 12.5,
+                                              fontWeight: FontWeight.w500,
+                                              color: const Color(0xFFE11D48),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                              const SizedBox(height: 16),
+                              _ProceedButton(controller: controller),
+                              SizedBox(height: gap3),
+                              const _TermsText(),
+                              SizedBox(height: bottomPad),
                             ],
                           ),
-                          const SizedBox(height: 16),
-                          _ProceedButton(controller: controller),
-                          SizedBox(height: gap3),
-                          const _TermsText(),
-                          SizedBox(height: bottomPad),
-                        ],
+                        ),
                       ),
                     ),
                   ],
@@ -223,18 +311,23 @@ class _PhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 54,
-      padding: const EdgeInsets.only(left: 16, right: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.5),
-      ),
-      child: Row(
-        children: [
-          Obx(
-            () => Text(
+    return Obx(
+      () => Container(
+        height: 54,
+        padding: const EdgeInsets.only(left: 16, right: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: controller.phoneError.value.isNotEmpty
+                ? const Color(0xFFE11D48)
+                : const Color(0xFFE5E7EB),
+            width: 1.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(
               controller.selectedCountry.value.dialCode,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
@@ -242,64 +335,63 @@ class _PhoneField extends StatelessWidget {
                 color: const Color(0xFF222222),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: controller.phoneController,
-              focusNode: controller.focusNode,
-              onChanged: controller.onPhoneChanged,
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => controller.onProceed(),
-              cursorColor: AppColors.appPrimaryColor,
-              inputFormatters: controller.phoneInputFormatters,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFF222222),
-              ),
-              decoration: InputDecoration(
-                isDense: true,
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                hintText: 'enter_mobile_number'.tr,
-                hintStyle: GoogleFonts.plusJakartaSans(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  color: const Color(0xFFB0B0B0),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: controller.phoneController,
+                focusNode: controller.focusNode,
+                onChanged: controller.onPhoneChanged,
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => controller.onProceed(),
+                cursorColor: AppColors.appPrimaryColor,
+                inputFormatters: controller.phoneInputFormatters,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF222222),
+                ),
+                decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                  hintText: 'enter_mobile_number'.tr,
+                  hintStyle: GoogleFonts.plusJakartaSans(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFFB0B0B0),
+                  ),
                 ),
               ),
             ),
-          ),
-          Obx(
-            () => controller.phone.value.isEmpty
-                ? const SizedBox(width: 4)
-                : GestureDetector(
-                    onTap: controller.clearPhone,
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFEDEDED),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.close_rounded,
-                        size: 14,
-                        color: Color(0xFF757575),
-                      ),
-                    ),
+            if (controller.phone.value.isNotEmpty)
+              GestureDetector(
+                onTap: controller.clearPhone,
+                child: Container(
+                  width: 24,
+                  height: 24,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFEDEDED),
+                    shape: BoxShape.circle,
                   ),
-          ),
-        ],
+                  child: const Icon(
+                    Icons.close_rounded,
+                    size: 14,
+                    color: Color(0xFF757575),
+                  ),
+                ),
+              )
+            else
+              const SizedBox(width: 4),
+          ],
+        ),
       ),
     );
   }
 }
 
 // ---------------------------------------------------------------------------
-// Proceed button (light pink when disabled, solid primary pink when valid)
+// Proceed button (always clickable so taps trigger validation)
 // ---------------------------------------------------------------------------
 class _ProceedButton extends StatelessWidget {
   final LoginController controller;
@@ -311,7 +403,7 @@ class _ProceedButton extends StatelessWidget {
     return Obx(() {
       final enabled = controller.isValid;
       return GestureDetector(
-        onTap: enabled ? controller.onProceed : null,
+        onTap: controller.onProceed,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: 54,

@@ -37,23 +37,10 @@ void main() async {
 class SnabbitApp extends StatelessWidget {
   const SnabbitApp({super.key});
 
-  /// Restore persisted locale from GetStorage.
   Locale _savedLocale() {
     final box = GetStorage();
     final code = box.read<String>('selected_language_code') ?? 'en';
-    const localeMap = {
-      'en': 'en_US',
-      'hi': 'hi_IN',
-      'gu': 'gu_IN',
-      'mr': 'mr_IN',
-      'bn': 'bn_IN',
-      'ta': 'ta_IN',
-      'te': 'te_IN',
-      'kn': 'kn_IN',
-      'ml': 'ml_IN',
-      'pa': 'pa_IN',
-      'ur': 'ur_PK',
-    };
+    const localeMap = {'en': 'en_US'};
     final localeStr = localeMap[code] ?? 'en_US';
     final parts = localeStr.split('_');
     return Locale(parts[0], parts.length > 1 ? parts[1] : '');

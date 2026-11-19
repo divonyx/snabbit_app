@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../routes/app_pages.dart';
 
 class Country {
@@ -119,11 +120,15 @@ class LoginController extends GetxController {
   final focusNode = FocusNode();
 
   final phone = ''.obs;
+  final phoneError = ''.obs;
   final selectedCountry = countries.first.obs;
 
   String get countryCode => selectedCountry.value.dialCode;
   int get requiredPhoneLength => selectedCountry.value.length;
-  bool get isValid => phone.value.length == requiredPhoneLength;
+  bool get isValid =>
+      phone.value.length == requiredPhoneLength &&
+      (selectedCountry.value.code != 'IN' ||
+          RegExp(r'^[6-9]').hasMatch(phone.value));
 
   /// Digits only + max length of the selected country
   late final List<TextInputFormatter> phoneInputFormatters = [
@@ -135,6 +140,7 @@ class LoginController extends GetxController {
 
   void selectCountry(Country country) {
     selectedCountry.value = country;
+    phoneError.value = '';
     if (phone.value.length > country.length) {
       final trimmed = phone.value.substring(0, country.length);
       phoneController.value = TextEditingValue(
@@ -145,17 +151,44 @@ class LoginController extends GetxController {
     }
   }
 
-  void onPhoneChanged(String value) => phone.value = value;
+  void onPhoneChanged(String value) {
+    phone.value = value;
+    if (phoneError.value.isNotEmpty) {
+      phoneError.value = '';
+    }
+  }
 
   void clearPhone() {
     phoneController.clear();
     phone.value = '';
+    phoneError.value = '';
+  }
+
+  bool validate() {
+    final val = phone.value.trim();
+    if (val.isEmpty) {
+      phoneError.value = 'Please enter mobile number';
+      focusNode.requestFocus();
+      return false;
+    }
+    if (val.length != requiredPhoneLength) {
+      phoneError.value =
+          'Please enter valid $requiredPhoneLength-digit mobile number';
+      focusNode.requestFocus();
+      return false;
+    }
+    if (selectedCountry.value.code == 'IN' && !RegExp(r'^[6-9]').hasMatch(val)) {
+      phoneError.value = 'Mobile number must start with 6, 7, 8 or 9';
+      focusNode.requestFocus();
+      return false;
+    }
+    phoneError.value = '';
+    return true;
   }
 
   void onProceed() {
-    if (!isValid) return;
+    if (!validate()) return;
     FocusManager.instance.primaryFocus?.unfocus();
-    // TODO: call send-OTP API here, then navigate.
     Get.toNamed(
       Routes.VERIFY_OTP,
       arguments: {'dialCode': countryCode, 'phone': phone.value},

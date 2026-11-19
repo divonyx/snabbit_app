@@ -25,6 +25,14 @@ import '../modules/address_details/binding/address_details_binding.dart';
 import '../modules/address_details/view/address_details_view.dart';
 import '../modules/home_details/binding/home_details_binding.dart';
 import '../modules/home_details/view/home_details_view.dart';
+import '../modules/wallet/binding/wallet_binding.dart';
+import '../modules/wallet/view/wallet_view.dart';
+import '../modules/help_and_support/binding/help_and_support_binding.dart';
+import '../modules/help_and_support/view/help_and_support_view.dart';
+import '../modules/manage_account/binding/manage_account_binding.dart';
+import '../modules/manage_account/view/manage_account_view.dart';
+import '../modules/all_offers/binding/all_offers_binding.dart';
+import '../modules/all_offers/view/all_offers_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -103,6 +111,26 @@ class AppPages {
       name: _Paths.GIFT_HISTORY,
       page: () => const GiftHistoryView(),
       binding: GiftHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.WALLET,
+      page: () => const WalletView(),
+      binding: WalletBinding(),
+    ),
+    GetPage(
+      name: _Paths.HELP_AND_SUPPORT,
+      page: () => const HelpAndSupportView(),
+      binding: HelpAndSupportBinding(),
+    ),
+    GetPage(
+      name: _Paths.MANAGE_ACCOUNT,
+      page: () => const ManageAccountView(),
+      binding: ManageAccountBinding(),
+    ),
+    GetPage(
+      name: _Paths.ALL_OFFERS,
+      page: () => const AllOffersView(),
+      binding: AllOffersBinding(),
     ),
   ];
 }

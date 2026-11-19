@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../reusability/utils/utils.dart';
+import '../../../routes/app_pages.dart';
 
 enum OtpStatus { idle, verifying, verified, error }
 
@@ -73,9 +74,8 @@ class OtpController extends GetxController {
 
       await Future.delayed(const Duration(milliseconds: 900));
 
-      // New user  -> REGISTER (name + gender) -> SUCCESS -> LOCATION -> HOME
-      // Existing  -> straight to the first incomplete step (or HOME)
-      Get.offAllNamed(utils.nextRoute());
+      // New user or login -> LOCATION -> REGISTER_SUCCESS -> HOME
+      Get.offAllNamed(Routes.LOCATION);
     } else {
       status.value = OtpStatus.error;
       otpTextController.clear();
