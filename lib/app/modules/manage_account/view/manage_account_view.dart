@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
+import '../../../routes/app_pages.dart';
 import '../../logout/view/logout_bottom_sheet.dart';
+import '../../manage_data/view/manage_data_bottom_sheet.dart';
 import '../controller/manage_account_controller.dart';
 
 const _pageBg = Color(0xFFF8F9FA);
@@ -27,7 +29,7 @@ class ManageAccountView extends GetView<ManageAccountController> {
         ),
         titleSpacing: 0,
         title: Text(
-          'Manage Account',
+          'manage_account'.tr,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -43,14 +45,14 @@ class ManageAccountView extends GetView<ManageAccountController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Section 1: Actions
-            _buildSectionTitle('Actions'),
+            _buildSectionTitle('actions'.tr),
             const SizedBox(height: 8),
             _buildActionsCard(context),
 
             const SizedBox(height: 24),
 
             // Section 2: Policies and Others
-            _buildSectionTitle('Policies and Others'),
+            _buildSectionTitle('policies_and_others'.tr),
             const SizedBox(height: 8),
             _buildPoliciesCard(context),
 
@@ -80,7 +82,7 @@ class ManageAccountView extends GetView<ManageAccountController> {
       children: [
         _AccountRow(
           icon: Icons.logout_rounded,
-          title: 'Log out',
+          title: 'logout'.tr,
           onTap: () => LogoutBottomSheet.show(context),
         ),
       ],
@@ -92,26 +94,26 @@ class ManageAccountView extends GetView<ManageAccountController> {
       children: [
         _AccountRow(
           icon: Icons.description_outlined,
-          title: 'Terms of Use',
-          onTap: () => AppSnackbar.info('Terms of Use coming soon'),
+          title: 'terms_of_use'.tr,
+          onTap: () => Get.toNamed(Routes.TERMS_OF_USE),
         ),
         const _AccountDivider(),
         _AccountRow(
           icon: Icons.shield_outlined,
-          title: 'Privacy Policy',
-          onTap: () => AppSnackbar.info('Privacy Policy coming soon'),
+          title: 'privacy_policy'.tr,
+          onTap: () => Get.toNamed(Routes.PRIVACY_POLICY),
         ),
         const _AccountDivider(),
         _AccountRow(
           icon: Icons.receipt_long_outlined,
-          title: 'Refund and Cancellation Policy',
-          onTap: () => AppSnackbar.info('Refund Policy coming soon'),
+          title: 'refund_and_cancellation_policy'.tr,
+          onTap: () => Get.toNamed(Routes.REFUND_POLICY),
         ),
         const _AccountDivider(),
         _AccountRow(
           icon: Icons.dns_outlined,
-          title: 'Manage Data',
-          onTap: () => AppSnackbar.info('Manage Data coming soon'),
+          title: 'manage_data'.tr,
+          onTap: () => ManageDataBottomSheet.show(context),
         ),
       ],
     );

@@ -85,7 +85,7 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Saved Address',
+                    'saved_address'.tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
@@ -109,7 +109,7 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                         ),
                       ),
                       child: Text(
-                        '+ Add address',
+                        '+ ${'add_address'.tr}',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -133,7 +133,7 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                       const _FoldedMapIllustration(),
                       const SizedBox(height: 24),
                       Text(
-                        'No saved addresses',
+                        'no_saved_addresses'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
@@ -144,7 +144,7 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
-                          'Add an address to make your booking experience faster and easier.',
+                          'add_address_desc'.tr,
                           textAlign: TextAlign.center,
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13.5,
@@ -255,7 +255,7 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                     ),
                   ),
                   child: Text(
-                    'Add address',
+                    'add_address'.tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,

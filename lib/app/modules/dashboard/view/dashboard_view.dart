@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
@@ -13,33 +14,45 @@ class DashboardView extends GetView<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => PopScope(
-        // Back on Bookings/Profile goes to Home first, then exits.
-        canPop: controller.currentIndex.value == 0,
-        onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) controller.changeTab(0);
-        },
-        child: Scaffold(
-          backgroundColor: AppColors.white,
-          body: Stack(
-            children: [
-              Positioned.fill(
-                child: IndexedStack(
-                  index: controller.currentIndex.value,
-                  children: const [HomeView(), MyBookingsView(), ProfileView()],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarDividerColor: Colors.transparent,
+      ),
+      child: Obx(
+        () => PopScope(
+          canPop: controller.currentIndex.value == 0,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) controller.changeTab(0);
+          },
+          child: Scaffold(
+            backgroundColor: AppColors.white,
+            body: Stack(
+              children: [
+                Positioned.fill(
+                  child: IndexedStack(
+                    index: controller.currentIndex.value,
+                    children: const [
+                      HomeView(),
+                      MyBookingsView(),
+                      ProfileView(),
+                    ],
+                  ),
                 ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: _BottomNavArea(
-                  currentIndex: controller.currentIndex.value,
-                  onTap: controller.changeTab,
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: _BottomNavArea(
+                    currentIndex: controller.currentIndex.value,
+                    onTap: controller.changeTab,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -47,9 +60,6 @@ class DashboardView extends GetView<DashboardController> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Blurred strip at the bottom + floating pill nav bar
-// ---------------------------------------------------------------------------
 class _BottomNavArea extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -166,7 +176,7 @@ class _NavItem extends StatelessWidget {
             height: 42,
             decoration: BoxDecoration(
               color: selected ? const Color(0xFF262626) : Colors.transparent,
-              borderRadius: BorderRadius.circular(21), // full pill
+              borderRadius: BorderRadius.circular(21),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

@@ -4,7 +4,6 @@ import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
-/// "Complete Details": flat / building / save as. Opened after Confirm Location.
 class AddressDetailsController extends GetxController {
   final flatController = TextEditingController();
   final buildingController = TextEditingController();
@@ -14,7 +13,6 @@ class AddressDetailsController extends GetxController {
   final building = ''.obs;
   final label = ''.obs;
 
-  /// 'home' | 'friends' | 'other'
   final saveAs = 'home'.obs;
 
   String address = '';
@@ -48,7 +46,6 @@ class AddressDetailsController extends GetxController {
 
   void onBack() => Get.back();
 
-  /// Pencil on the Area field: go back to the map to move the pin.
   void onEditArea() => Get.back();
 
   void selectSaveAs(String type) => saveAs.value = type;
@@ -73,12 +70,11 @@ class AddressDetailsController extends GetxController {
     utils.setBox('is_serviceable', true);
     // TODO: send the address to the API here.
 
-    // Extra address added from Home: no need to show registered success again.
     if (addAddress || fromHome) {
       Get.offAllNamed(Routes.DASHBOARD);
       return;
     }
-    // Location added -> "You're registered!" success screen
+
     Get.offAllNamed(Routes.REGISTER_SUCCESS);
   }
 

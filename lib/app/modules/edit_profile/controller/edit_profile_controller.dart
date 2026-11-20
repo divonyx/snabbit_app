@@ -13,7 +13,6 @@ class EditProfileController extends GetxController {
   final selectedGender = 'Female'.obs;
   final isLoading = false.obs;
 
-  // Validation error messages
   final nameError = ''.obs;
   final emailError = ''.obs;
   final phoneError = ''.obs;
@@ -28,14 +27,11 @@ class EditProfileController extends GetxController {
   void loadUserData() {
     final utils = Utils();
 
-    // Name
     final savedName = utils.getName();
-    nameController.text = savedName.isNotEmpty ? savedName : 'Saloni';
+    nameController.text = savedName.isNotEmpty ? savedName : 'Abcd';
 
-    // Email
     emailController.text = utils.getEmail();
 
-    // Phone
     final savedPhone = utils.getPhoneNo();
     final dialCode = utils.getCountryCode();
     if (savedPhone.isNotEmpty) {
@@ -46,11 +42,9 @@ class EditProfileController extends GetxController {
       phoneController.text = '+91 9988776655';
     }
 
-    // Gender
     final savedGender = utils.getGender();
     selectedGender.value = savedGender.isNotEmpty ? savedGender : 'Female';
 
-    // Clear any previous errors
     clearErrors();
   }
 
@@ -90,41 +84,37 @@ class EditProfileController extends GetxController {
     clearErrors();
     bool isValid = true;
 
-    // 1. Validate Name
     final name = nameController.text.trim();
     if (name.isEmpty) {
-      nameError.value = 'Please enter your name';
+      nameError.value = 'please_enter_name'.tr;
       isValid = false;
     } else if (name.length < 2) {
-      nameError.value = 'Name must be at least 2 characters';
+      nameError.value = 'name_min_length'.tr;
       isValid = false;
     } else if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(name)) {
-      nameError.value = 'Name should only contain letters';
+      nameError.value = 'name_letters_only'.tr;
       isValid = false;
     }
 
-    // 2. Validate Email (Optional, but if entered must be valid)
     final email = emailController.text.trim();
     if (email.isNotEmpty && !GetUtils.isEmail(email)) {
-      emailError.value = 'Please enter a valid email address';
+      emailError.value = 'please_enter_valid_email'.tr;
       isValid = false;
     }
 
-    // 3. Validate Phone Number
     final phone = phoneController.text.trim();
     final digitsOnly = phone.replaceAll(RegExp(r'\D'), '');
     if (phone.isEmpty) {
-      phoneError.value = 'Please enter your phone number';
+      phoneError.value = 'please_enter_phone_number'.tr;
       isValid = false;
     } else if (digitsOnly.length < 10) {
-      phoneError.value = 'Please enter a valid 10-digit phone number';
+      phoneError.value = 'please_enter_valid_10_phone'.tr;
       isValid = false;
     }
 
-    // 4. Validate Gender
     final gender = selectedGender.value;
     if (gender.isEmpty) {
-      genderError.value = 'Please select gender';
+      genderError.value = 'please_select_gender'.tr;
       isValid = false;
     }
 
@@ -162,27 +152,23 @@ class EditProfileController extends GetxController {
       countryCode: dialCode,
     );
 
-    // Keyboard band karo
     FocusManager.instance.primaryFocus?.unfocus();
 
-    // Bottom sheet close
     Get.back();
 
-    // Profile screen update
     if (Get.isRegistered<ProfileController>()) {
       final pc = Get.find<ProfileController>();
       pc.name.value = name;
       pc.loadProfile();
     }
 
-    // Manage Account screen update (jo open hoy to)
     if (Get.isRegistered<ManageAccountController>()) {
       final mc = Get.find<ManageAccountController>();
       mc.name.value = name;
       mc.phoneNo.value = cleanPhone;
     }
 
-    AppSnackbar.success('Profile updated successfully');
+    AppSnackbar.success('profile_updated_successfully'.tr);
   }
 
   @override

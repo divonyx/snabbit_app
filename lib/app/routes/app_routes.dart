@@ -20,6 +20,12 @@ abstract class Routes {
   static const HELP_AND_SUPPORT = _Paths.HELP_AND_SUPPORT;
   static const MANAGE_ACCOUNT = _Paths.MANAGE_ACCOUNT;
   static const ALL_OFFERS = _Paths.ALL_OFFERS;
+  static const TERMS_OF_USE = _Paths.TERMS_OF_USE;
+  static const PRIVACY_POLICY = _Paths.PRIVACY_POLICY;
+  static const REFUND_POLICY = _Paths.REFUND_POLICY;
+  static const REFUND_STATUS = _Paths.REFUND_STATUS;
+  static const SCHEDULE = _Paths.SCHEDULE;
+  static const FAQ_SEARCH = _Paths.FAQ_SEARCH;
 }
 
 abstract class _Paths {
@@ -42,4 +48,10 @@ abstract class _Paths {
   static const HELP_AND_SUPPORT = '/help-and-support';
   static const MANAGE_ACCOUNT = '/manage-account';
   static const ALL_OFFERS = '/all-offers';
+  static const TERMS_OF_USE = '/terms-of-use';
+  static const PRIVACY_POLICY = '/privacy-policy';
+  static const REFUND_POLICY = '/refund-policy';
+  static const REFUND_STATUS = '/refund-status';
+  static const SCHEDULE = '/schedule';
+  static const FAQ_SEARCH = '/faq-search';
 }

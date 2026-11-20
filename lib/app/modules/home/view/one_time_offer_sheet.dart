@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/theme/app_colors.dart';
@@ -24,7 +25,6 @@ class OneTimeOfferSheet extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        // Pink bottom sheet card
         Container(
           margin: const EdgeInsets.only(top: 55),
           decoration: const BoxDecoration(
@@ -43,7 +43,6 @@ class OneTimeOfferSheet extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Top close button row
                   Align(
                     alignment: Alignment.topRight,
                     child: GestureDetector(
@@ -71,17 +70,19 @@ class OneTimeOfferSheet extends StatelessWidget {
                     ),
                   ),
 
-                  // Spacing to clear the overlapping ticket
                   const SizedBox(height: 38),
 
-                  // ✦ ONE TIME OFFER ✦
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.auto_awesome, size: 14, color: AppColors.appPrimaryColor),
+                      const Icon(
+                        Icons.auto_awesome,
+                        size: 14,
+                        color: AppColors.appPrimaryColor,
+                      ),
                       const SizedBox(width: 6),
                       Text(
-                        'ONE TIME OFFER',
+                        'one_time_offer'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
@@ -90,17 +91,20 @@ class OneTimeOfferSheet extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      const Icon(Icons.auto_awesome, size: 14, color: AppColors.appPrimaryColor),
+                      const Icon(
+                        Icons.auto_awesome,
+                        size: 14,
+                        color: AppColors.appPrimaryColor,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
 
-                  // 2 VISITS FOR ₹598 ₹99
                   Text.rich(
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: '2 VISITS FOR ',
+                          text: '${'visits_for_prefix'.tr} ',
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 23,
                             fontWeight: FontWeight.w800,
@@ -133,9 +137,11 @@ class OneTimeOfferSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // White detail pill card
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
@@ -149,7 +155,6 @@ class OneTimeOfferSheet extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        // Left: 2 x 60 mins visits
                         Expanded(
                           child: Row(
                             children: [
@@ -172,7 +177,7 @@ class OneTimeOfferSheet extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '2 x 60 mins visits',
+                                      'two_visits_detail'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
@@ -181,7 +186,7 @@ class OneTimeOfferSheet extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      'at ₹50 each',
+                                      'at_price_each'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
@@ -195,7 +200,6 @@ class OneTimeOfferSheet extends StatelessWidget {
                           ),
                         ),
 
-                        // Divider
                         Container(
                           height: 30,
                           width: 1,
@@ -203,7 +207,6 @@ class OneTimeOfferSheet extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(horizontal: 12),
                         ),
 
-                        // Right: Valid for 10 days
                         Row(
                           children: [
                             const Icon(
@@ -213,7 +216,7 @@ class OneTimeOfferSheet extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Valid for 10 days',
+                              'valid_days'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
@@ -227,14 +230,11 @@ class OneTimeOfferSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // Buy for ₹99 button
                   GestureDetector(
                     onTap: () {
                       Utils().setBox('starter_pack_purchased', true);
                       Navigator.pop(context);
-                      AppSnackbar.success(
-                        'Starter Pack activated! Enjoy 2 visits at ₹50 each.',
-                      );
+                      AppSnackbar.success('starter_pack_activated_msg'.tr);
                     },
                     child: Container(
                       height: 52,
@@ -255,7 +255,7 @@ class OneTimeOfferSheet extends StatelessWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Buy for ₹99 ',
+                              text: '${'buy_for_prefix'.tr} ₹99 ',
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -282,23 +282,17 @@ class OneTimeOfferSheet extends StatelessWidget {
           ),
         ),
 
-        // Starter Pack Tickets Graphic (centered horizontally, protrudes above sheet top)
         Positioned(
           top: 0,
           left: 0,
           right: 0,
-          child: Center(
-            child: const _StarterPackTicketsGraphic(),
-          ),
+          child: Center(child: const _StarterPackTicketsGraphic()),
         ),
       ],
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// 2 Overlapping Starter Pack Tickets Graphic (matches user image 1)
-// ---------------------------------------------------------------------------
 class _StarterPackTicketsGraphic extends StatelessWidget {
   const _StarterPackTicketsGraphic();
 
@@ -325,10 +319,7 @@ class _SingleTicket extends StatelessWidget {
   final Color color;
   final double opacity;
 
-  const _SingleTicket({
-    required this.color,
-    this.opacity = 1.0,
-  });
+  const _SingleTicket({required this.color, this.opacity = 1.0});
 
   @override
   Widget build(BuildContext context) {
@@ -343,7 +334,6 @@ class _SingleTicket extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Pink sparkle star watermark in centre
             Positioned(
               left: 90,
               top: 10,
@@ -358,7 +348,6 @@ class _SingleTicket extends StatelessWidget {
 
             Row(
               children: [
-                // Left stub with "Snabbit" rotated
                 Container(
                   width: 50,
                   alignment: Alignment.center,
@@ -376,13 +365,11 @@ class _SingleTicket extends StatelessWidget {
                   ),
                 ),
 
-                // Dashed vertical separator line
                 CustomPaint(
                   size: const Size(1, 114),
                   painter: _DashedLinePainter(),
                 ),
 
-                // Right main ticket section
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(14, 10, 16, 10),
@@ -390,7 +377,6 @@ class _SingleTicket extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Top row: ₹299 ₹50, 60 mins visit
                         Align(
                           alignment: Alignment.topRight,
                           child: Column(
@@ -429,7 +415,6 @@ class _SingleTicket extends StatelessWidget {
                           ),
                         ),
 
-                        // Bottom: STARTER PACK
                         Text(
                           'STARTER PACK',
                           style: GoogleFonts.plusJakartaSans(
@@ -453,9 +438,6 @@ class _SingleTicket extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Dashed Line Painter
-// ---------------------------------------------------------------------------
 class _DashedLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -476,9 +458,6 @@ class _DashedLinePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ---------------------------------------------------------------------------
-// Ticket Clipper with right-side semi-circle notches
-// ---------------------------------------------------------------------------
 class _TicketClipper extends CustomClipper<Path> {
   final double notchRadius;
   final int notchCount;
@@ -494,8 +473,8 @@ class _TicketClipper extends CustomClipper<Path> {
     path.lineTo(size.width - r, 0);
     path.quadraticBezierTo(size.width, 0, size.width, r);
 
-    // Right edge with 4 circular notches
-    final spacing = (size.height - (notchRadius * 2 * notchCount)) / (notchCount + 1);
+    final spacing =
+        (size.height - (notchRadius * 2 * notchCount)) / (notchCount + 1);
     double currentY = 0;
     for (int i = 0; i < notchCount; i++) {
       currentY += spacing;
@@ -509,7 +488,12 @@ class _TicketClipper extends CustomClipper<Path> {
     }
 
     path.lineTo(size.width, size.height - r);
-    path.quadraticBezierTo(size.width, size.height, size.width - r, size.height);
+    path.quadraticBezierTo(
+      size.width,
+      size.height,
+      size.width - r,
+      size.height,
+    );
     path.lineTo(r, size.height);
     path.quadraticBezierTo(0, size.height, 0, size.height - r);
     path.lineTo(0, r);

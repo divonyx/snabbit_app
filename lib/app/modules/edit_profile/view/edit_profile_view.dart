@@ -31,7 +31,6 @@ class EditProfileView extends StatelessWidget {
         ? 0.0
         : MediaQuery.viewPaddingOf(context).bottom;
 
-    // Sheet kyarey status bar / "Help" sudhi upar na jay
     final topMargin = screenHeight * 0.15;
 
     return Padding(
@@ -46,10 +45,8 @@ class EditProfileView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Pinned header
               _buildHeader(),
 
-              // Scrollable content
               Flexible(
                 child: SingleChildScrollView(
                   keyboardDismissBehavior:
@@ -62,12 +59,12 @@ class EditProfileView extends StatelessWidget {
                     children: [
                       _buildAvatar(),
                       const SizedBox(height: 18),
-                      _buildFieldLabel('Name'),
+                      _buildFieldLabel('name'.tr),
                       const SizedBox(height: 8),
                       Obx(
                         () => _buildTextField(
                           controller: controller.nameController,
-                          hintText: 'Enter your name',
+                          hintText: 'enter_your_name'.tr,
                           errorText: controller.nameError.value,
                           onChanged: controller.onNameChanged,
                           textInputAction: TextInputAction.next,
@@ -75,12 +72,12 @@ class EditProfileView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      _buildFieldLabel('E-mail (Optional)'),
+                      _buildFieldLabel('email_optional'.tr),
                       const SizedBox(height: 8),
                       Obx(
                         () => _buildTextField(
                           controller: controller.emailController,
-                          hintText: 'Enter your email',
+                          hintText: 'enter_your_email'.tr,
                           errorText: controller.emailError.value,
                           onChanged: controller.onEmailChanged,
                           keyboardType: TextInputType.emailAddress,
@@ -88,7 +85,7 @@ class EditProfileView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      _buildFieldLabel('Phone number'),
+                      _buildFieldLabel('phone_number'.tr),
                       const SizedBox(height: 8),
                       Obx(
                         () => _buildTextField(
@@ -103,7 +100,7 @@ class EditProfileView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      _buildFieldLabel('Gender'),
+                      _buildFieldLabel('gender'.tr),
                       const SizedBox(height: 8),
                       _buildGenderSelector(controller),
                       Obx(
@@ -142,7 +139,7 @@ class EditProfileView extends StatelessWidget {
         children: [
           Center(
             child: Text(
-              'Edit profile',
+              'edit_profile'.tr,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -189,7 +186,7 @@ class EditProfileView extends StatelessWidget {
           border: Border.all(color: const Color(0xFFE2E8F0), width: 2),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x0A000000), // black ~4% opacity
+              color: Color(0x0A000000),
               blurRadius: 10,
               offset: Offset(0, 3),
             ),
@@ -326,8 +323,8 @@ class EditProfileView extends StatelessWidget {
                       color: controller.selectedGender.value == options[i]
                           ? AppColors.appPrimaryColor
                           : (controller.genderError.value.isNotEmpty
-                              ? const Color(0xFFE11D48)
-                              : const Color(0xFFE2E8F0)),
+                                ? const Color(0xFFE11D48)
+                                : const Color(0xFFE2E8F0)),
                       width: controller.selectedGender.value == options[i]
                           ? 1.8
                           : 1.2,
@@ -335,7 +332,7 @@ class EditProfileView extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    options[i],
+                    options[i].toLowerCase().tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w600,
@@ -365,7 +362,7 @@ class EditProfileView extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Update',
+          'update'.tr,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w700,

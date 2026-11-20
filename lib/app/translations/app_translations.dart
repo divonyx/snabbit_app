@@ -14,6 +14,9 @@ class AppTranslations extends Translations {
       'terms_prefix': 'By proceeding, I accept the',
       'terms_of_use': 'Terms of use',
       'privacy_policy': 'Privacy policy',
+      'please_enter_mobile_number': 'Please enter mobile number',
+      'please_enter_valid_mobile': 'Please enter valid @digits-digit mobile number',
+      'mobile_number_start_digits': 'Mobile number must start with 6, 7, 8 or 9',
 
       // =============================================================
       // OTP / VERIFY
@@ -31,7 +34,9 @@ class AppTranslations extends Translations {
       // =============================================================
       'whats_your_name': "What's your name?",
       'enter_your_name': 'Enter your name',
-      'male': 'Male', 'female': 'Female', 'other': 'Other',
+      'male': 'Male',
+      'female': 'Female',
+      'other': 'Other',
       'continue_text': 'Continue',
       'register_terms_prefix': "By continuing, you agree to Snabbit's",
       'expert_safety': 'Including expert safety features using audio.',
@@ -49,6 +54,10 @@ class AppTranslations extends Translations {
       'location_fetch_failed': 'Could not get your location',
       'something_went_wrong': 'Something went wrong, please try again',
       'no_data_found': 'No data found',
+      'please_enter_name': 'Please enter your name',
+      'name_min_length': 'Name must be at least 2 characters',
+      'name_letters_only': 'Name should only contain letters',
+      'please_select_gender': 'Please select your gender',
 
       // =============================================================
       // HOME SCREEN
@@ -70,9 +79,12 @@ class AppTranslations extends Translations {
       'top_rated_experts': 'Top Rated Experts',
       'professionally_trained': 'Professionally Trained',
       'background_verified': 'Background Verified',
-      'coming_soon': 'Coming soon', 'logout': 'Log out',
-      'book_house_help': 'Book a House Help', 'schedule': 'Schedule',
-      'pick_your_time': 'Pick your time', 'instant': 'Instant',
+      'coming_soon': 'Coming soon',
+      'logout': 'Log out',
+      'book_house_help': 'Book a House Help',
+      'schedule': 'Schedule',
+      'pick_your_time': 'Pick your time',
+      'instant': 'Instant',
       'one_expert_does_all': 'One Expert that does it all',
       'one_help': 'One help who can do it all',
       'expert_vetted': 'Snabbit Expert vetted for quality',
@@ -80,24 +92,48 @@ class AppTranslations extends Translations {
       'saved_address': 'Saved Address',
       'add_address': 'Add address',
       'selected': 'Selected',
+      'many_more': 'Many More',
+      'introducing': 'Introducing ',
+      'add_experts_started': 'Add 2 more experts to get started',
+      'starter_pack': 'Starter Pack',
+      'starter_pack_badge': 'STARTER\nPACK',
+      'ends_in': 'Ends in',
+
+      // Services Names
+      'house_cleaning': 'House Cleaning',
+      'dusting_wiping': 'Dusting & Wiping',
+      'bathroom_cleaning': 'Bathroom Cleaning',
+      'wash_fold_arrange': 'Wash, Fold & Arrange',
+      'cleaning_dishes': 'Cleaning Dishes',
+      'and_many_more': 'And many more',
+      'kitchen_cleaning': 'Kitchen Cleaning',
+      'home_care': 'Home Care',
+      'dusting': 'Dusting',
+      'everyday_cleaning': 'Everyday Cleaning',
+      'gardening': 'Gardening',
+      'laundry': 'Laundry',
 
       // =============================================================
       // REFER AND EARN SCREEN
       // =============================================================
       'invite_friends_rewards': 'Invite your friends to get rewards',
       'refer_and_earn': 'Refer & Earn',
-      'you_get': 'You get', 'they_get': 'They get',
+      'you_get': 'You get',
+      'they_get': 'They get',
       'on_successful_referrals': 'on successful referrals',
       'after_first_booking': 'after 1st booking',
-      'how_it_works': 'How it works', 'how_it_works_q': 'How it works?',
+      'how_it_works': 'How it works',
+      'how_it_works_q': 'How it works?',
       'step_share': 'Share your referral link',
       'step_friend_gets': 'Your friend gets ₹50 after their 1st booking',
       'step_you_get': 'You get ₹200 after every successful referral',
       'invite_via_whatsapp': 'Invite via WhatsApp',
       'rewards_note':
           "Note: Rewards don't apply to shared devices or addresses.",
-      'choose_a_friend': 'Choose a friend', 'search': 'Search',
-      'all_contacts': 'All contacts', 'send': 'Send',
+      'choose_a_friend': 'Choose a friend',
+      'search': 'Search',
+      'all_contacts': 'All contacts',
+      'send': 'Send',
       'contacts_permission_needed':
           'Allow contacts access to invite your friends',
       'allow_contacts': 'Allow contacts',
@@ -120,16 +156,196 @@ class AppTranslations extends Translations {
       // =============================================================
       // PROFILE SCREEN
       // =============================================================
-      'my_wallet': 'My Wallet', 'all_offers': 'All Offers',
-      'no_active_offers': 'No active offers', 'view_offers': 'View offers',
-      'help_support': 'Help & Support', 'get_quick_help': 'Get Quick Help',
-      'manage_account': 'Manage Account', 'saved_addresses': 'Saved Addresses',
+      'help': 'Help',
+      'wallet': 'Wallet',
+      'my_wallet': 'My Wallet',
+      'all_offers': 'All Offers',
+      'no_active_offers': 'No active offers',
+      'view_offers': 'View offers',
+      'help_support': 'Help & Support',
+      'get_quick_help': 'Get Quick Help',
+      'manage_account': 'Manage Account',
+      'saved_addresses': 'Saved Addresses',
       'app_version': 'App version',
+      'manage_experts': 'Manage Experts',
+      'favorite_experts': 'Favorite Experts',
+      'add_2_experts': 'Add 2 Experts',
+      'account_preferences': 'Account Preferences',
+      'claim_coupon': 'Claim coupon',
+      'others': 'Others',
+      'fav': 'fav',
+
+      // =============================================================
+      // EDIT PROFILE
+      // =============================================================
+      'edit_profile': 'Edit profile',
+      'name': 'Name',
+      'email_optional': 'E-mail (Optional)',
+      'enter_your_email': 'Enter your email',
+      'phone_number': 'Phone number',
+      'gender': 'Gender',
+      'update': 'Update',
+      'please_enter_valid_email': 'Please enter a valid email address',
+      'please_enter_phone_number': 'Please enter your phone number',
+      'please_enter_valid_10_phone': 'Please enter a valid 10-digit phone number',
+      'profile_updated_successfully': 'Profile updated successfully',
+
+      // =============================================================
+      // SAVED ADDRESS SHEET
+      // =============================================================
+      'no_saved_addresses': 'No saved addresses',
+      'add_address_desc':
+          'Add an address to make your booking experience faster and easier.',
+
+      // =============================================================
+      // WALLET SCREEN
+      // =============================================================
+      'available_balance': 'Available Balance',
+      'cash': 'Cash',
+      'bonus': 'Bonus',
+      'add_money': 'Add money',
+      'add_money_coming_soon': 'Add money coming soon',
+      'transactions': 'Transactions',
+      'no_transactions_yet': 'No transactions yet',
+
+      // =============================================================
+      // HELP AND SUPPORT SCREEN
+      // =============================================================
+      'other_visits': 'Other visits',
+      'no_active_refunds': 'No active refunds',
+      'get_help_other_queries': 'Get help with other queries',
+      'view_more': 'View more',
+      'view_less': 'View less',
+      'all_faqs': 'All FAQs',
+      'no_results_found': 'No results found',
+      'frequently_asked': 'Frequently Asked',
+      'booking': 'Booking',
+      'account': 'Account',
+      'payments': 'Payments',
+      'feedback': 'Feedback',
+      'safety': 'Safety',
+      'home_salon': 'Home Salon',
+
+      // =============================================================
+      // MANAGE ACCOUNT SCREEN
+      // =============================================================
+      'actions': 'Actions',
+      'policies_and_others': 'Policies and Others',
+      'refund_and_cancellation_policy': 'Refund and Cancellation Policy',
+      'manage_data': 'Manage Data',
+
+      // =============================================================
+      // ALL OFFERS SCREEN
+      // =============================================================
+      'all_offers_subtitle':
+          "We'll automatically apply the offer that saves you the most",
+      'add_offer_code': 'Add offer code',
+      'add_offer': 'Add offer',
+      'no_offers_right_now':
+          "No offers right now,\nbut you're getting our best price",
+      'invalid_offer_code': 'Invalid offer code',
+      'enter_offer_code': 'Please enter an offer code',
+      'offer_applied_success': 'Offer "@code" applied successfully!',
+      'offer_removed': 'Offer removed',
+      'applied': 'Applied',
+
+      // =============================================================
+      // LOGOUT BOTTOM SHEET
+      // =============================================================
+      'logout_confirm_title': 'Are you sure you want to\nlog out ?',
+      'yes_logout': 'Yes, Logout',
+
+      // =============================================================
+      // MANAGE DATA BOTTOM SHEET
+      // =============================================================
+      'delete_data_confirm_title':
+          'Are you sure you want to\ndelete user data?',
+      'delete_data_description':
+          'Deleting your account will permanently remove your packs, wallet balance, bookings, and all associated data. This action cannot be undone.',
+      'enter_delete_hint': 'Enter "Delete"',
+      'confirm': 'Confirm',
+
+      // =============================================================
+      // REFUND STATUS SCREEN
+      // =============================================================
+      'refund_status': 'Refund Status',
+      'no_refunds': 'No Refunds',
+      'booking_id': 'Booking ID',
+      'refunded_to': 'Refunded to',
+
+      // =============================================================
+      // SCHEDULE SCREEN & SHEETS
+      // =============================================================
+      'schedule_service': 'Schedule Service',
+      'schedule_service_desc':
+          'Select date, time, and frequency for your booking.',
+      'select_duration': 'Select duration',
+      'total_amount': 'Total amount',
+      'select_date': 'Select Date',
+      'select_start_time': 'Select Start Time',
+      'morning': 'Morning',
+      'afternoon': 'Afternoon',
+      'evening': 'Evening',
+      'sold_out': 'Sold Out',
+      'extra': 'Extra',
+      'remove': 'Remove',
+      'add': 'Add',
+      'added': 'Added',
+      'slots_open_tonight': 'Slots open at 8 PM tonight',
+      'notify_me': 'Notify me',
+      'select_slot_time_notify': 'Select slot time to get notified',
+      'notified_when_slots_open': 'You will be notified when slots open!',
+      'starter_pack_activated': 'Starter Pack activated',
+      'two_visits_offer': '2 visits for just ₹99',
+      'two_visits_sub': '2 x 60 mins visit • ₹50/visit',
+      'starter_pack_added': 'Starter pack added!',
+      'starter_pack_removed': 'Starter pack removed',
+      'saving_prefix': 'Saving',
+      'with_starter_pack': 'with Starter Pack',
+      'redeeming_visits': 'Redeeming 1 of 2 visits',
+      'today': 'Today',
+      'tomorrow': 'Tomorrow',
+      'friday': 'Friday',
+
+      // =============================================================
+      // FAVORITE VIEW
+      // =============================================================
+      'unlock_favourites_desc':
+          'Book your first service to\nunlock favourites',
+      'favorite': 'favorite',
+
+      // =============================================================
+      // ONE TIME OFFER SHEET
+      // =============================================================
+      'one_time_offer': 'ONE TIME OFFER',
+      'visits_for_prefix': '2 VISITS FOR ',
+      'two_visits_detail': '2 x 60 mins visits',
+      'at_price_each': 'at ₹50 each',
+      'valid_days': 'Valid for 10 days',
+      'buy_for_prefix': 'Buy for ₹99 ',
+      'starter_pack_activated_msg':
+          'Starter Pack activated! Enjoy 2 visits at ₹50 each.',
+
+      // =============================================================
+      // WHAT IS INCLUDED / MANY MORE SHEETS
+      // =============================================================
+      'what_is_included_q': 'What is included ?',
+      'whats_included': "What's included",
+      'expert_trained_to': 'The expert is trained to',
+      'what_is_not_included': 'What is not included',
+      'provide_equipments_note':
+          'Please provide all necessary equipments for the expert',
+
+      // =============================================================
+      // POLICIES COMMON
+      // =============================================================
+      'last_updated': 'Last Updated',
 
       // =============================================================
       // LOCATION SCREEN
       // =============================================================
-      'select_location': 'Select location', 'locate_on_map': 'Locate on Map',
+      'select_location': 'Select location',
+      'locate_on_map': 'Locate on Map',
       'search_results': 'Search results',
       'current_location_away': 'Your current location is @dkm away',
       'not_serviceable_here': "Snabbit isn't available at this location yet",
@@ -141,18 +357,396 @@ class AppTranslations extends Translations {
       'area': 'Area',
       'save_as': 'Save as',
       'friends': 'Friends',
-      'other': 'Other',
       'confirm_details': 'Confirm Details',
-      'home_details': 'Home details', 'skip': 'Skip', 'continue': 'Continue',
+      'home_details': 'Home details',
+      'skip': 'Skip',
+      'continue': 'Continue',
       'personalize_title': 'Help us personalize your experience',
       'select_home_size': 'Select home size',
       'more_about_home': 'More about your home',
       'residents': 'Residents',
       'bathrooms': 'Bathrooms',
       'balconies': 'Balconies',
-      'any_pets': 'Do you have any pets?', 'no': 'No', 'yes': 'Yes',
+      'any_pets': 'Do you have any pets?',
+      'no': 'No',
+      'yes': 'Yes',
       'select_your_pet': 'Select your pet',
-      'small_dog': 'Small Dog', 'big_dog': 'Big Dog', 'cat': 'Cat',
+      'small_dog': 'Small Dog',
+      'big_dog': 'Big Dog',
+      'cat': 'Cat',
+    },
+
+    // Gujarati
+    'gu_IN': {
+      // =============================================================
+      // LOGIN
+      // =============================================================
+      'tagline': "ભારતના હોમ એક્સપર્ટ્સ",
+      'enter_mobile_number': 'મોબાઇલ નંબર દાખલ કરો',
+      'proceed': 'આગળ વધો',
+      'terms_prefix': 'આગળ વધીને, હું સ્વીકારું છું',
+      'terms_of_use': 'ઉપયોગની શરતો',
+      'privacy_policy': 'ગોપનીયતા નીતિ',
+      'please_enter_mobile_number': 'કૃપા કરીને મોબાઇલ નંબર દાખલ કરો',
+      'please_enter_valid_mobile': 'કૃપા કરીને માન્ય @digits-અંકનો મોબાઇલ નંબર દાખલ કરો',
+      'mobile_number_start_digits': 'મોબાઇલ નંબર 6, 7, 8 અથવા 9 થી શરૂ થવો જોઈએ',
+
+      // =============================================================
+      // OTP / VERIFY
+      // =============================================================
+      'enter_otp': 'ઓટીપી દાખલ કરો',
+      'sent_to': 'મોકલવામાં આવેલ',
+      'resend_available_in': 'ફરીથી મોકલવા ઉપલબ્ધ',
+      'resend_otp': 'ઓટીપી ફરીથી મોકલો',
+      'verified': 'ચકાસાયેલ',
+      'invalid_otp': 'અમાન્ય ઓટીપી, કૃપા કરીને ફરી પ્રયાસ કરો',
+      'welcome': 'સ્નેબિટમાં આપનું સ્વાગત છે',
+
+      // =============================================================
+      // REGISTRATION
+      // =============================================================
+      'whats_your_name': "તમારું નામ શું છે?",
+      'enter_your_name': 'તમારું નામ દાખલ કરો',
+      'male': 'પુરુષ',
+      'female': 'સ્ત્રી',
+      'other': 'અન્ય',
+      'continue_text': 'ચાલુ રાખો',
+      'register_terms_prefix': "ચાલુ રાખીને, તમે સ્નેબિટના નિયમો સાથે સંમત થાઓ છો",
+      'expert_safety': 'ઑડિયોનો ઉપયોગ કરીને એક્સપર્ટ સુરક્ષા સુવિધાઓ સહિત.',
+      'youre_registered': "તમારી નોંધણી થઈ ગઈ છે!",
+      'search_area_address': 'વિસ્તાર અથવા સરનામું શોધો',
+      'move_pin': 'પિનને તમારા ચોક્કસ સ્થાન પર ખસેડો',
+      'current_location': 'વર્તમાન સ્થાન',
+      'confirm_location': 'સ્થાનની પુષ્ટિ કરો',
+      'fetching_address': 'સરનામું મેળવી રહ્યું છે…',
+      'selected_location': 'પસંદ કરેલ સ્થાન',
+      'location_services_off': 'કૃપા કરીને સ્થાન સેવાઓ ચાલુ કરો',
+      'location_permission_denied': 'સ્થાનની પરવાનગી જરૂરી છે',
+      'location_permission_forever':
+          'એપ્લિકેશન સેટિંગ્સમાંથી સ્થાનની પરવાનગી આપો',
+      'location_fetch_failed': 'તમારું સ્થાન મેળવી શકાયું નથી',
+      'something_went_wrong': 'કંઈક ખોટું થયું, કૃપા કરીને ફરી પ્રયાસ કરો',
+      'no_data_found': 'કોઈ ડેટા મળ્યો નથી',
+      'please_enter_name': 'કૃપા કરીને તમારું નામ દાખલ કરો',
+      'name_min_length': 'નામ ઓછામાં ઓછા 2 અક્ષરોનું હોવું જોઈએ',
+      'name_letters_only': 'નામમાં ફક્ત અક્ષરો હોવા જોઈએ',
+      'please_select_gender': 'કૃપા કરીને તમારું લિંગ પસંદ કરો',
+
+      // =============================================================
+      // HOME SCREEN
+      // =============================================================
+      'location': 'સ્થાન',
+      'home': 'હોમ',
+      'my_bookings': 'મારા બુકિંગ્સ',
+      'profile': 'પ્રોફાઇલ',
+      'fastest_home_service': "ભારતની સૌથી ઝડપી હોમ સર્વિસ એપ",
+      'not_live_title': "અમે હજી તમારા વિસ્તારમાં ઉપલબ્ધ નથી",
+      'notify_on_launch': 'શરૂ થવા પર સૂચિત કરો',
+      'youll_be_notified': "તમને સૂચિત કરવામાં આવશે",
+      'refer_title': 'લાઈવ વિસ્તારમાં મિત્રને રેફર કરો',
+      'refer_sub': 'તેમને તેમના પ્રથમ બુકિંગ પર ₹50 ની છૂટ મળે છે',
+      'refer_now': 'હવે રેફર કરો',
+      'we_are_live_in': 'અમે અહીં ઉપલબ્ધ છીએ',
+      'one_expert': 'એક એક્સપર્ટ જે બધું કરી શકે છે',
+      'experts_vetted': 'ગુણવત્તા માટે ચકાસાયેલ એક્સપર્ટ્સ',
+      'top_rated_experts': 'ટોચના રેટિંગવાળા એક્સપર્ટ્સ',
+      'professionally_trained': 'વ્યવસાયિક રીતે પ્રશિક્ષિત',
+      'background_verified': 'બેકગ્રાઉન્ડ વેરિફાઇડ',
+      'coming_soon': 'ટૂંક સમયમાં આવી રહ્યું છે',
+      'logout': 'લૉગ આઉટ',
+      'book_house_help': 'ઘરકામ સહાયક બુક કરો',
+      'schedule': 'શેડ્યૂલ',
+      'pick_your_time': 'તમારો સમય પસંદ કરો',
+      'instant': 'ઇન્સ્ટન્ટ',
+      'one_expert_does_all': 'એક એક્સપર્ટ જે બધું કરે છે',
+      'one_help': 'એક સહાયક જે બધું કરી શકે છે',
+      'expert_vetted': 'ગુણવત્તા માટે ચકાસાયેલ સ્નેબિટ એક્સપર્ટ',
+      'made_in_india': 'MADE IN INDIA WITH',
+      'saved_address': 'સાચવેલ સરનામું',
+      'add_address': 'સરનામું ઉમેરો',
+      'selected': 'પસંદ કરેલ',
+      'many_more': 'ઘણા વધુ',
+      'introducing': 'પ્રસ્તુત છે ',
+      'add_experts_started': 'શરૂ કરવા માટે વધુ 2 એક્સપર્ટ્સ ઉમેરો',
+      'starter_pack': 'સ્ટાર્ટર પેક',
+      'starter_pack_badge': 'STARTER\nPACK',
+      'ends_in': 'સમાપ્ત થાય છે',
+
+      // Services Names
+      'house_cleaning': 'ઘરની સફાઈ',
+      'dusting_wiping': 'ડસ્ટિંગ અને લૂછવું',
+      'bathroom_cleaning': 'બાથરૂમની સફાઈ',
+      'wash_fold_arrange': 'ધોવા, વાળવા અને ગોઠવવા',
+      'cleaning_dishes': 'વાસણ સાફ કરવા',
+      'and_many_more': 'અને ઘણા વધુ',
+      'kitchen_cleaning': 'રસોડાની સફાઈ',
+      'home_care': 'હોમ કેર',
+      'dusting': 'ડસ્ટિંગ',
+      'everyday_cleaning': 'રોજિંદી સફાઈ',
+      'gardening': 'બગીચાકામ',
+      'laundry': 'લોન્ડ્રી',
+
+      // =============================================================
+      // REFER AND EARN SCREEN
+      // =============================================================
+      'invite_friends_rewards': 'ઇનામો મેળવવા તમારા મિત્રોને આમંત્રિત કરો',
+      'refer_and_earn': 'રેફર કરો અને કમાઓ',
+      'you_get': 'તમને મળે છે',
+      'they_get': 'તેમને મળે છે',
+      'on_successful_referrals': 'સફળ રેફરલ્સ પર',
+      'after_first_booking': 'પ્રથમ બુકિંગ પછી',
+      'how_it_works': 'તે કેવી રીતે કાર્ય કરે છે',
+      'how_it_works_q': 'તે કેવી રીતે કાર્ય કરે છે?',
+      'step_share': 'તમારી રેફરલ લિંક શેર કરો',
+      'step_friend_gets': 'તમારા મિત્રને તેમના પ્રથમ બુકિંગ પછી ₹50 મળે છે',
+      'step_you_get': 'દરેક સફળ રેફરલ પછી તમને ₹200 મળે છે',
+      'invite_via_whatsapp': 'WhatsApp દ્વારા આમંત્રિત કરો',
+      'rewards_note':
+          "નોંધ: વહેંચાયેલ ઉપકરણો અથવા સરનામાઓ પર ઇનામો લાગુ પડતા નથી.",
+      'choose_a_friend': 'મિત્ર પસંદ કરો',
+      'search': 'શોધો',
+      'all_contacts': 'બધા સંપર્કો',
+      'send': 'મોકલો',
+      'contacts_permission_needed':
+          'તમારા મિત્રોને આમંત્રિત કરવા માટે સંપર્કોની ઍક્સેસ આપો',
+      'allow_contacts': 'સંપર્કોની પરવાનગી આપો',
+      'no_contacts_found': 'કોઈ સંપર્કો મળ્યા નથી',
+      'whatsapp_not_found': 'WhatsApp ઇન્સ્ટોલ કરેલ નથી',
+
+      // =============================================================
+      // GIFT HISTORY SCREEN
+      // =============================================================
+      'gift_history': 'ગિફ્ટ હિસ્ટ્રી',
+      'no_invite_claimed': 'કોઈ આમંત્રણ ક્લેમ કરેલ નથી',
+
+      // =============================================================
+      // MY BOOKINGS SCREEN
+      // =============================================================
+      'no_bookings_yet': 'હજી સુધી કોઈ બુકિંગ નથી.\nતમારું પ્રથમ બુકિંગ કરો',
+      'book_now': 'હવે બુક કરો',
+      'view_all_bookings': 'બધા બુકિંગ જુઓ',
+
+      // =============================================================
+      // PROFILE SCREEN
+      // =============================================================
+      'help': 'મદદ',
+      'wallet': 'વૉલેટ',
+      'my_wallet': 'મારું વૉલેટ',
+      'all_offers': 'બધી ઑફર્સ',
+      'no_active_offers': 'કોઈ સક્રિય ઑફર્સ નથી',
+      'view_offers': 'ઑફર્સ જુઓ',
+      'help_support': 'મદદ અને સપોર્ટ',
+      'get_quick_help': 'ઝડપી મદદ મેળવો',
+      'manage_account': 'એકાઉન્ટ મેનેજ કરો',
+      'saved_addresses': 'સાચવેલા સરનામા',
+      'app_version': 'એપ્લિકેશન વર્ઝન',
+      'manage_experts': 'એક્સપર્ટ્સ મેનેજ કરો',
+      'favorite_experts': 'મનપસંદ એક્સપર્ટ્સ',
+      'add_2_experts': '2 એક્સપર્ટ્સ ઉમેરો',
+      'account_preferences': 'એકાઉન્ટ પસંદગીઓ',
+      'claim_coupon': 'કૂપન ક્લેમ કરો',
+      'others': 'અન્ય',
+      'fav': 'મનપસંદ',
+
+      // =============================================================
+      // EDIT PROFILE
+      // =============================================================
+      'edit_profile': 'પ્રોફાઇલ સંપાદિત કરો',
+      'name': 'નામ',
+      'email_optional': 'ઇમેઇલ (વૈકલ્પિક)',
+      'enter_your_email': 'તમારો ઇમેઇલ દાખલ કરો',
+      'phone_number': 'ફોન નંબર',
+      'gender': 'લિંગ',
+      'update': 'અપડેટ કરો',
+      'please_enter_valid_email': 'કૃપા કરીને માન્ય ઇમેઇલ સરનામું દાખલ કરો',
+      'please_enter_phone_number': 'કૃપા કરીને તમારો ફોન નંબર દાખલ કરો',
+      'please_enter_valid_10_phone': 'કૃપા કરીને માન્ય 10-અંકનો ફોન નંબર દાખલ કરો',
+      'profile_updated_successfully': 'પ્રોફાઇલ સફળતાપૂર્વક અપડેટ થઈ',
+
+      // =============================================================
+      // SAVED ADDRESS SHEET
+      // =============================================================
+      'no_saved_addresses': 'કોઈ સાચવેલ સરનામું નથી',
+      'add_address_desc':
+          'તમારા બુકિંગ અનુભવને ઝડપી અને સરળ બનાવવા માટે સરનામું ઉમેરો.',
+
+      // =============================================================
+      // WALLET SCREEN
+      // =============================================================
+      'available_balance': 'ઉપલબ્ધ બેલેન્સ',
+      'cash': 'રોકડ',
+      'bonus': 'બોનસ',
+      'add_money': 'પૈસા ઉમેરો',
+      'add_money_coming_soon': 'પૈસા ઉમેરવાની સુવિધા ટૂંક સમયમાં આવી રહી છે',
+      'transactions': 'વ્યવહારો',
+      'no_transactions_yet': 'હજુ સુધી કોઈ વ્યવહાર નથી',
+
+      // =============================================================
+      // HELP AND SUPPORT SCREEN
+      // =============================================================
+      'other_visits': 'અન્ય મુલાકાતો',
+      'no_active_refunds': 'કોઈ સક્રિય રિફંડ નથી',
+      'get_help_other_queries': 'અન્ય પ્રશ્નો માટે મદદ મેળવો',
+      'view_more': 'વધુ જુઓ',
+      'view_less': 'ઓછું જુઓ',
+      'all_faqs': 'બધા પ્રશ્નો (FAQs)',
+      'no_results_found': 'કોઈ પરિણામ મળ્યું નથી',
+      'frequently_asked': 'વારંવાર પૂછાતા પ્રશ્નો',
+      'booking': 'બુકિંગ',
+      'account': 'એકાઉન્ટ',
+      'payments': 'ચુકવણીઓ',
+      'feedback': 'પ્રતિસાદ',
+      'safety': 'સુરક્ષા',
+      'home_salon': 'હોમ સેલોન',
+
+      // =============================================================
+      // MANAGE ACCOUNT SCREEN
+      // =============================================================
+      'actions': 'ક્રિયાઓ',
+      'policies_and_others': 'નીતિઓ અને અન્ય',
+      'refund_and_cancellation_policy': 'રિફંડ અને રદ્દીકરણ નીતિ',
+      'manage_data': 'ડેટા મેનેજ કરો',
+
+      // =============================================================
+      // ALL OFFERS SCREEN
+      // =============================================================
+      'all_offers_subtitle':
+          "અમે આપમેળે તે ઑફર લાગુ કરીશું જે તમારી સૌથી વધુ બચત કરે છે",
+      'add_offer_code': 'ઑફર કોડ ઉમેરો',
+      'add_offer': 'ઑફર ઉમેરો',
+      'no_offers_right_now':
+          "હાલમાં કોઈ ઑફર્સ નથી,\nપરંતુ તમને અમારી શ્રેષ્ઠ કિંમત મળી રહી છે",
+      'invalid_offer_code': 'અમાન્ય ઑફર કોડ',
+      'enter_offer_code': 'કૃપા કરીને ઑફર કોડ દાખલ કરો',
+      'offer_applied_success': 'ઑફર "@code" સફળતાપૂર્વક લાગુ થઈ!',
+      'offer_removed': 'ઑફર દૂર કરવામાં આવી',
+      'applied': 'લાગુ કરેલ',
+
+      // =============================================================
+      // LOGOUT BOTTOM SHEET
+      // =============================================================
+      'logout_confirm_title': 'શું તમે ખરેખર લૉગ આઉટ\nકરવા માંગો છો?',
+      'yes_logout': 'હા, લૉગ આઉટ કરો',
+
+      // =============================================================
+      // MANAGE DATA BOTTOM SHEET
+      // =============================================================
+      'delete_data_confirm_title':
+          'શું તમે ખરેખર વપરાશકર્તા ડેટા\nકાઢી નાખવા માંગો છો?',
+      'delete_data_description':
+          'તમારું એકાઉન્ટ ડિલીટ કરવાથી તમારા પેક, વૉલેટ બેલેન્સ, બુકિંગ અને તમામ સંબંધિત ડેટા કાયમ માટે દૂર થઈ જશે. આ ક્રિયા પૂર્વવત્ કરી શકાતી નથી.',
+      'enter_delete_hint': '"Delete" દાખલ કરો',
+      'confirm': 'પુષ્ટિ કરો',
+
+      // =============================================================
+      // REFUND STATUS SCREEN
+      // =============================================================
+      'refund_status': 'રિફંડ સ્થિતિ',
+      'no_refunds': 'કોઈ રિફંડ નથી',
+      'booking_id': 'બુકિંગ આઈડી',
+      'refunded_to': 'રિફંડ ખાતું',
+
+      // =============================================================
+      // SCHEDULE SCREEN & SHEETS
+      // =============================================================
+      'schedule_service': 'સેવા શેડ્યૂલ કરો',
+      'schedule_service_desc':
+          'તમારા બુકિંગ માટે તારીખ, સમય અને આવર્તન પસંદ કરો.',
+      'select_duration': 'સમયગાળો પસંદ કરો',
+      'total_amount': 'કુલ રકમ',
+      'select_date': 'તારીખ પસંદ કરો',
+      'select_start_time': 'શરૂઆતનો સમય પસંદ કરો',
+      'morning': 'સવાર',
+      'afternoon': 'બપોર',
+      'evening': 'સાંજ',
+      'sold_out': 'સોલ્ડ આઉટ',
+      'extra': 'વધારાનું',
+      'remove': 'દૂર કરો',
+      'add': 'ઉમેરો',
+      'added': 'ઉમેરાયેલ',
+      'slots_open_tonight': 'સ્લોટ્સ આજે રાત્રે 8 વાગ્યે ખુલશે',
+      'notify_me': 'મને સૂચિત કરો',
+      'select_slot_time_notify': 'સૂચના મેળવવા સ્લોટનો સમય પસંદ કરો',
+      'notified_when_slots_open': 'જ્યારે સ્લોટ્સ ખુલશે ત્યારે તમને સૂચિત કરવામાં આવશે!',
+      'starter_pack_activated': 'સ્ટાર્ટર પેક સક્રિય થયું',
+      'two_visits_offer': 'માત્ર ₹99 માં 2 મુલાકાતો',
+      'two_visits_sub': '2 x 60 મિનિટ મુલાકાત • ₹50/મુલાકાત',
+      'starter_pack_added': 'સ્ટાર્ટર પેક ઉમેરાયું!',
+      'starter_pack_removed': 'સ્ટાર્ટર પેક દૂર કરવામાં આવ્યું',
+      'saving_prefix': 'બચત',
+      'with_starter_pack': 'સ્ટાર્ટર પેક સાથે',
+      'redeeming_visits': '2 માંથી 1 મુલાકાત રિડીમ કરી રહ્યા છીએ',
+      'today': 'આજે',
+      'tomorrow': 'આવતીકાલે',
+      'friday': 'શુક્રવાર',
+
+      // =============================================================
+      // FAVORITE VIEW
+      // =============================================================
+      'unlock_favourites_desc':
+          'મનપસંદ અનલૉક કરવા માટે\nતમારી પ્રથમ સેવા બુક કરો',
+      'favorite': 'મનપસંદ',
+
+      // =============================================================
+      // ONE TIME OFFER SHEET
+      // =============================================================
+      'one_time_offer': 'વન ટાઇમ ઑફર',
+      'visits_for_prefix': '2 મુલાકાતો માત્ર ',
+      'two_visits_detail': '2 x 60 મિનિટ મુલાકાતો',
+      'at_price_each': 'દરેક ₹50 માં',
+      'valid_days': '10 દિવસ માટે માન્ય',
+      'buy_for_prefix': '₹99 માં ખરીદો ',
+      'starter_pack_activated_msg':
+          'સ્ટાર્ટર પેક સક્રિય થયું! દરેક ₹50 માં 2 મુલાકાતોનો આનંદ લો.',
+
+      // =============================================================
+      // WHAT IS INCLUDED / MANY MORE SHEETS
+      // =============================================================
+      'what_is_included_q': 'શું શામેલ છે?',
+      'whats_included': "શું શામેલ છે",
+      'expert_trained_to': 'એક્સપર્ટ આ માટે પ્રશિક્ષિત છે',
+      'what_is_not_included': 'શું શામેલ નથી',
+      'provide_equipments_note':
+          'કૃપા કરીને એક્સપર્ટ માટે તમામ જરૂરી સાધનો પ્રદાન કરો',
+
+      // =============================================================
+      // POLICIES COMMON
+      // =============================================================
+      'last_updated': 'છેલ્લે અપડેટ કરેલ',
+
+      // =============================================================
+      // LOCATION SCREEN
+      // =============================================================
+      'select_location': 'સ્થાન પસંદ કરો',
+      'locate_on_map': 'નકશા પર શોધો',
+      'search_results': 'શોધ પરિણામો',
+      'current_location_away': 'તમારું વર્તમાન સ્થાન @dkm દૂર છે',
+      'not_serviceable_here': "સ્નેબિટ હજી આ સ્થાન પર ઉપલબ્ધ નથી",
+      'complete_details': 'સંપૂર્ણ વિગતો',
+      'fill_address_details': 'નીચે સરનામાંની વિગતો ભરો',
+      'houses_served_in': 'ઘરોમાં સેવા આપી',
+      'flat_floor_no': 'ફ્લેટ નં. / ફ્લોર નં.',
+      'building_tower_name': 'બિલ્ડિંગનું નામ / ટાવરનું નામ',
+      'area': 'વિસ્તાર',
+      'save_as': 'આ તરીકે સાચવો',
+      'friends': 'મિત્રો',
+      'confirm_details': 'વિગતોની પુષ્ટિ કરો',
+      'home_details': 'ઘરની વિગતો',
+      'skip': 'છોડો',
+      'continue': 'ચાલુ રાખો',
+      'personalize_title': 'તમારા અનુભવને વ્યક્તિગત કરવામાં અમારી સહાય કરો',
+      'select_home_size': 'ઘરનું કદ પસંદ કરો',
+      'more_about_home': 'તમારા ઘર વિશે વધુ',
+      'residents': 'રહેવાસીઓ',
+      'bathrooms': 'બાથરૂમ',
+      'balconies': 'બાલ્કનીઓ',
+      'any_pets': 'શું તમારી પાસે કોઈ પાલતુ પ્રાણી છે?',
+      'no': 'ના',
+      'yes': 'હા',
+      'select_your_pet': 'તમારું પાલતુ પસંદ કરો',
+      'small_dog': 'નાનો કૂતરો',
+      'big_dog': 'મોટો કૂતરો',
+      'cat': 'બિલાડી',
     },
   };
 }

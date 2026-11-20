@@ -182,7 +182,6 @@ OutlineInputBorder _border(Color color, [double w = 1.5]) => OutlineInputBorder(
   borderSide: BorderSide(color: color, width: w),
 );
 
-/// Text field whose label sits inside, then floats onto the border on focus.
 class _Field extends StatelessWidget {
   final TextEditingController controller;
   final String label;
@@ -225,7 +224,6 @@ class _Field extends StatelessWidget {
   }
 }
 
-/// Read-only address with a pencil (edit = go back to the map).
 class _AreaField extends StatelessWidget {
   final AddressDetailsController controller;
 

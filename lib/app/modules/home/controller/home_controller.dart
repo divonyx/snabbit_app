@@ -8,14 +8,10 @@ import '../view/instant_sheet.dart';
 import '../view/one_time_offer_sheet.dart';
 import '../view/schedule_sheet.dart';
 
-/// A city in the "We are live in" row + the areas shown below it.
-///
-/// NOTE: the area lists below are SAMPLE data (only Bangalore matches the
-/// design). Replace with API data when the backend is ready.
 class HomeCity {
   final String name;
-  final IconData icon; // fallback when the PNG is missing
-  final String asset; // assets/images/city_<name>.png (pink line-art)
+  final IconData icon;
+  final String asset;
   final List<String> areas;
 
   const HomeCity({
@@ -252,24 +248,17 @@ class HomeController extends GetxController {
     ),
   ];
 
-  /// false -> show "We're not live in your area yet" hero.
   /// TODO: set from API using the saved location.
   final isServiceable = false.obs;
 
-  /// "Notify on launch" pressed for the current location.
   final isNotified = false.obs;
 
-  /// Saved address shown next to "Location v" in the header.
   final address = ''.obs;
 
-  /// Header lines: title (bold) + subtitle (grey, can be empty).
   final addressTitle = ''.obs;
 
-  /// true -> new "Book a House Help" home (serviceable + home details done).
-  /// false -> the "not live / We are live in" home.
   final showServiceable = false.obs;
 
-  /// Saved addresses for the bottom sheet + which one is selected.
   final savedAddresses = <Map<String, dynamic>>[].obs;
   final selectedAddressId = ''.obs;
   final addressSubtitle = ''.obs;
@@ -293,13 +282,12 @@ class HomeController extends GetxController {
     savedAddresses.assignAll(Utils().getSavedAddresses());
     selectedAddressId.value = Utils().getSelectedAddressId();
     addressSubtitle.value = lines.subtitle;
-    // Set by the location flow (ServiceArea check).
+
     isServiceable.value = Utils().getBox('is_serviceable') == true;
     showServiceable.value = isServiceable.value;
     isNotified.value = Utils().getBox('notify_address') == _notifyKey;
   }
 
-  /// Header tap: open the same location screen, refresh when we come back.
   Future<void> openLocation() async {
     await Get.toNamed(Routes.LOCATION, arguments: {'fromHome': true});
     _loadLocation();
@@ -318,7 +306,6 @@ class HomeController extends GetxController {
     Get.toNamed(Routes.REFER_AND_EARN);
   }
 
-  /// Tap on a saved address in the sheet.
   void selectAddress(String id) {
     Utils().selectSavedAddress(id);
     Utils().setBox(
@@ -326,12 +313,11 @@ class HomeController extends GetxController {
       ServiceArea.isServiceable(Utils().getAddress()),
     );
     _loadLocation();
-    Get.back(); // close the sheet
+    Get.back();
   }
 
-  /// "+ Add address": same search -> map -> details flow, then back here.
   void onAddAddress() {
-    Get.back(); // close the sheet
+    Get.back();
     Get.toNamed(
       Routes.LOCATION,
       arguments: {'fromHome': true, 'addAddress': true},

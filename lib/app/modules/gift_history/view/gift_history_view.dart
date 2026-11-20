@@ -78,7 +78,6 @@ class _EmptyState extends StatelessWidget {
             height: 110,
             child: Stack(
               children: [
-                // gift circle (left)
                 Positioned(
                   left: 0,
                   top: 0,
@@ -105,7 +104,7 @@ class _EmptyState extends StatelessWidget {
                     ),
                   ),
                 ),
-                // person circle (right, overlapping)
+
                 Positioned(
                   left: 90,
                   top: 5,

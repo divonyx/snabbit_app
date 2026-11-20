@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -44,10 +45,8 @@ class _InstantSheetState extends State<InstantSheet> {
     InstantDuration('4 hrs', 419, 799),
   ];
 
-  // Default coordinate (Bangalore HSR layout or similar active city)
   final LatLng _center = const LatLng(12.9141, 77.6411);
 
-  // Simulated worker pins around center
   final List<LatLng> _workerPins = const [
     LatLng(12.9170, 77.6430),
     LatLng(12.9120, 77.6390),
@@ -64,13 +63,9 @@ class _InstantSheetState extends State<InstantSheet> {
       backgroundColor: Colors.transparent,
       body: Stack(
         children: [
-          // Background Map
           Positioned.fill(
             child: FlutterMap(
-              options: MapOptions(
-                initialCenter: _center,
-                initialZoom: 15.5,
-              ),
+              options: MapOptions(initialCenter: _center, initialZoom: 15.5),
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -78,7 +73,6 @@ class _InstantSheetState extends State<InstantSheet> {
                 ),
                 MarkerLayer(
                   markers: [
-                    // Center user pin
                     Marker(
                       point: _center,
                       width: 44,
@@ -100,7 +94,7 @@ class _InstantSheetState extends State<InstantSheet> {
                         ),
                       ),
                     ),
-                    // Nearby worker pins
+
                     for (final pin in _workerPins)
                       Marker(
                         point: pin,
@@ -133,7 +127,6 @@ class _InstantSheetState extends State<InstantSheet> {
             ),
           ),
 
-          // Top Action Buttons
           Positioned(
             top: MediaQuery.of(context).padding.top + 12,
             left: 16,
@@ -141,7 +134,6 @@ class _InstantSheetState extends State<InstantSheet> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Back Button
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Container(
@@ -166,9 +158,11 @@ class _InstantSheetState extends State<InstantSheet> {
                   ),
                 ),
 
-                // Giftbox Badge
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
@@ -182,7 +176,11 @@ class _InstantSheetState extends State<InstantSheet> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.card_giftcard_rounded, size: 20, color: AppColors.appPrimaryColor),
+                      const Icon(
+                        Icons.card_giftcard_rounded,
+                        size: 20,
+                        color: AppColors.appPrimaryColor,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '₹200',
@@ -199,7 +197,6 @@ class _InstantSheetState extends State<InstantSheet> {
             ),
           ),
 
-          // Bottom Sheet
           Positioned(
             left: 0,
             right: 0,
@@ -224,10 +221,13 @@ class _InstantSheetState extends State<InstantSheet> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Header: ⚡ 8 min
                       Row(
                         children: [
-                          const Icon(Icons.bolt_rounded, color: AppColors.appPrimaryColor, size: 28),
+                          const Icon(
+                            Icons.bolt_rounded,
+                            color: AppColors.appPrimaryColor,
+                            size: 28,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             '8 min',
@@ -241,9 +241,8 @@ class _InstantSheetState extends State<InstantSheet> {
                       ),
                       const SizedBox(height: 14),
 
-                      // Subtitle
                       Text(
-                        'Select duration',
+                        'select_duration'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -252,31 +251,36 @@ class _InstantSheetState extends State<InstantSheet> {
                       ),
                       const SizedBox(height: 14),
 
-                      // 3-Column Duration Grid
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: _durations.length,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 10,
-                          childAspectRatio: 1.4,
-                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              mainAxisSpacing: 10,
+                              crossAxisSpacing: 10,
+                              childAspectRatio: 1.4,
+                            ),
                         itemBuilder: (context, i) {
                           final item = _durations[i];
                           final isSelected = _selectedDurationIndex == i;
 
                           return GestureDetector(
-                            onTap: () => setState(() => _selectedDurationIndex = i),
+                            onTap: () =>
+                                setState(() => _selectedDurationIndex = i),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: isSelected ? const Color(0xFFFFF0F6) : Colors.white,
+                                color: isSelected
+                                    ? const Color(0xFFFFF0F6)
+                                    : Colors.white,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: isSelected ? AppColors.appPrimaryColor : const Color(0xFFE5E7EB),
+                                  color: isSelected
+                                      ? AppColors.appPrimaryColor
+                                      : const Color(0xFFE5E7EB),
                                   width: isSelected ? 1.5 : 1,
                                 ),
                               ),
@@ -287,7 +291,9 @@ class _InstantSheetState extends State<InstantSheet> {
                                     item.label,
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
-                                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                                      fontWeight: isSelected
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
                                       color: const Color(0xFF1F1F1F),
                                     ),
                                   ),
@@ -309,7 +315,8 @@ class _InstantSheetState extends State<InstantSheet> {
                                         style: GoogleFonts.plusJakartaSans(
                                           fontSize: 11,
                                           color: const Color(0xFF9E9E9E),
-                                          decoration: TextDecoration.lineThrough,
+                                          decoration:
+                                              TextDecoration.lineThrough,
                                         ),
                                       ),
                                     ],
@@ -322,9 +329,11 @@ class _InstantSheetState extends State<InstantSheet> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Starter Pack Promo Banner
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFFF0F6),
                           borderRadius: BorderRadius.circular(14),
@@ -333,13 +342,16 @@ class _InstantSheetState extends State<InstantSheet> {
                         child: Row(
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.appPrimaryColor,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                'STARTER\nPACK',
+                                'starter_pack_badge'.tr,
                                 textAlign: TextAlign.center,
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 9,
@@ -358,7 +370,7 @@ class _InstantSheetState extends State<InstantSheet> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '2 visits for just ₹99',
+                                      'two_visits_offer'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
@@ -366,7 +378,7 @@ class _InstantSheetState extends State<InstantSheet> {
                                       ),
                                     ),
                                     Text(
-                                      '2 x 60 mins visit • ₹50/visit',
+                                      'two_visits_sub'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         color: const Color(0xFF6B7280),
@@ -378,21 +390,28 @@ class _InstantSheetState extends State<InstantSheet> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                setState(() => _starterPackAdded = !_starterPackAdded);
+                                setState(
+                                  () => _starterPackAdded = !_starterPackAdded,
+                                );
                                 AppSnackbar.success(
                                   _starterPackAdded
-                                      ? 'Starter pack added!'
-                                      : 'Starter pack removed',
+                                      ? 'starter_pack_added'.tr
+                                      : 'starter_pack_removed'.tr,
                                 );
                               },
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: _starterPackAdded ? AppColors.appPrimaryColor : const Color(0xFF1E1E1E),
+                                  color: _starterPackAdded
+                                      ? AppColors.appPrimaryColor
+                                      : const Color(0xFF1E1E1E),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
-                                  _starterPackAdded ? 'Added' : 'Add',
+                                  _starterPackAdded ? 'added'.tr : 'add'.tr,
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -406,7 +425,6 @@ class _InstantSheetState extends State<InstantSheet> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Bottom Price & Continue Button
                       Row(
                         children: [
                           Column(
@@ -421,7 +439,7 @@ class _InstantSheetState extends State<InstantSheet> {
                                 ),
                               ),
                               Text(
-                                'Total amount',
+                                'total_amount'.tr,
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12,
                                   color: const Color(0xFF6B7280),
@@ -446,7 +464,7 @@ class _InstantSheetState extends State<InstantSheet> {
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Text(
-                                  'Continue',
+                                  'continue_text'.tr,
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,

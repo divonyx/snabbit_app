@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import 'instant_sheet.dart';
@@ -97,7 +98,6 @@ class ManyMoreSheet extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top drag bar indicator
               Center(
                 child: Container(
                   width: 44,
@@ -110,14 +110,13 @@ class ManyMoreSheet extends StatelessWidget {
                 ),
               ),
 
-              // Title Header
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'One help who can do it all',
+                      'one_help'.tr,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -132,7 +131,11 @@ class ManyMoreSheet extends StatelessWidget {
                           color: Color(0xFFF3F4F6),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.close_rounded, size: 20, color: Color(0xFF4B5563)),
+                        child: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: Color(0xFF4B5563),
+                        ),
                       ),
                     ),
                   ],
@@ -140,7 +143,6 @@ class ManyMoreSheet extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // "What's included" indicator
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
@@ -155,7 +157,7 @@ class ManyMoreSheet extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "What's included",
+                      'whats_included'.tr,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -167,7 +169,6 @@ class ManyMoreSheet extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // 3-Column Task Grid
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
@@ -183,12 +184,13 @@ class ManyMoreSheet extends StatelessWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Card Image
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: const Color(0xFFF0F0F0)),
+                              border: Border.all(
+                                color: const Color(0xFFF0F0F0),
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withOpacity(0.04),
@@ -207,13 +209,18 @@ class ManyMoreSheet extends StatelessWidget {
                                       color: const Color(0xFFF9FAFB),
                                     ),
                                     child: Center(
-                                      child: Icon(task.icon, size: 36, color: const Color(0xFF9CA3AF)),
+                                      child: Icon(
+                                        task.icon,
+                                        size: 36,
+                                        color: const Color(0xFF9CA3AF),
+                                      ),
                                     ),
                                   ),
                                   Image.asset(
                                     task.image,
                                     fit: BoxFit.cover,
-                                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                                    errorBuilder: (_, __, ___) =>
+                                        const SizedBox.shrink(),
                                   ),
                                 ],
                               ),
@@ -221,7 +228,7 @@ class ManyMoreSheet extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        // Title
+
                         Text(
                           task.title,
                           maxLines: 2,
@@ -241,7 +248,6 @@ class ManyMoreSheet extends StatelessWidget {
             ],
           ),
 
-          // Floating Bottom Actions: [ Schedule ]  [ ⚡ Instant ]
           Positioned(
             left: 20,
             right: 20,
@@ -261,7 +267,6 @@ class ManyMoreSheet extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  // Schedule Button
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -274,7 +279,10 @@ class ManyMoreSheet extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.appPrimaryColor, width: 1.5),
+                          border: Border.all(
+                            color: AppColors.appPrimaryColor,
+                            width: 1.5,
+                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -286,7 +294,7 @@ class ManyMoreSheet extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'Schedule',
+                              'schedule'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -300,7 +308,6 @@ class ManyMoreSheet extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
 
-                  // Instant Button
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -324,7 +331,7 @@ class ManyMoreSheet extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              'Instant',
+                              'instant'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

@@ -33,6 +33,17 @@ import '../modules/manage_account/binding/manage_account_binding.dart';
 import '../modules/manage_account/view/manage_account_view.dart';
 import '../modules/all_offers/binding/all_offers_binding.dart';
 import '../modules/all_offers/view/all_offers_view.dart';
+import '../modules/terms_of_use/binding/terms_of_use_binding.dart';
+import '../modules/terms_of_use/view/terms_of_use_view.dart';
+import '../modules/privacy_policy/binding/privacy_policy_binding.dart';
+import '../modules/privacy_policy/view/privacy_policy_view.dart';
+import '../modules/refund_policy/binding/refund_policy_binding.dart';
+import '../modules/refund_policy/view/refund_policy_view.dart';
+import '../modules/refund_status/binding/refund_status_binding.dart';
+import '../modules/refund_status/view/refund_status_view.dart';
+import '../modules/schedule/binding/schedule_binding.dart';
+import '../modules/schedule/view/schedule_view.dart';
+import '../modules/help_and_support/view/faq_search_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -131,6 +142,35 @@ class AppPages {
       name: _Paths.ALL_OFFERS,
       page: () => const AllOffersView(),
       binding: AllOffersBinding(),
+    ),
+    GetPage(
+      name: _Paths.TERMS_OF_USE,
+      page: () => const TermsOfUseView(),
+      binding: TermsOfUseBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRIVACY_POLICY,
+      page: () => const PrivacyPolicyView(),
+      binding: PrivacyPolicyBinding(),
+    ),
+    GetPage(
+      name: _Paths.REFUND_POLICY,
+      page: () => const RefundPolicyView(),
+      binding: RefundPolicyBinding(),
+    ),
+    GetPage(
+      name: _Paths.REFUND_STATUS,
+      page: () => const RefundStatusView(),
+      binding: RefundStatusBinding(),
+    ),
+    GetPage(
+      name: _Paths.SCHEDULE,
+      page: () => const ScheduleView(),
+      binding: ScheduleBinding(),
+    ),
+    GetPage(
+      name: _Paths.FAQ_SEARCH,
+      page: () => const FaqSearchView(),
     ),
   ];
 }

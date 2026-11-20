@@ -34,22 +34,21 @@ class ProfileView extends GetView<ProfileController> {
               // Card 1: My Bookings, Wallet & Manage Experts
               _buildFirstCard(),
 
-              const SizedBox(height: 14),
+              // const SizedBox(height: 14),
 
               // Standalone Card: Favorite Experts
-              _buildFavoriteExpertsCard(),
-
+              // _buildFavoriteExpertsCard(),
               const SizedBox(height: 22),
 
               // Section: Account Preferences
-              _buildSectionTitle('Account Preferences'),
+              _buildSectionTitle('account_preferences'.tr),
               const SizedBox(height: 8),
               _buildAccountPreferencesCard(),
 
               const SizedBox(height: 22),
 
               // Section: Others
-              _buildSectionTitle('Others'),
+              _buildSectionTitle('others'.tr),
               const SizedBox(height: 8),
               _buildOthersCard(),
 
@@ -84,7 +83,7 @@ class ProfileView extends GetView<ProfileController> {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Help',
+                  'help'.tr,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
@@ -170,13 +169,13 @@ class ProfileView extends GetView<ProfileController> {
       children: [
         _SettingsRow(
           icon: Icons.calendar_today_outlined,
-          title: 'My Bookings',
+          title: 'my_bookings'.tr,
           onTap: controller.onMyBookings,
         ),
         const _RowDivider(),
         _SettingsRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: 'Wallet',
+          title: 'wallet'.tr,
           trailing: Obx(
             () => Row(
               mainAxisSize: MainAxisSize.min,
@@ -200,156 +199,156 @@ class ProfileView extends GetView<ProfileController> {
           ),
           onTap: controller.onWallet,
         ),
-        const _RowDivider(),
-        _SettingsRow(
-          leading: SizedBox(
-            width: 24,
-            height: 24,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: const [
-                Positioned(
-                  left: 3,
-                  top: 0,
-                  child: Icon(
-                    Icons.person_outline_rounded,
-                    size: 22,
-                    color: Color(0xFF64748B),
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  bottom: 0,
-                  child: Icon(
-                    Icons.star_border_rounded,
-                    size: 13,
-                    color: Color(0xFF64748B),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          title: 'Manage Experts',
-          onTap: controller.onManageExperts,
-        ),
+        // const _RowDivider(),
+        // _SettingsRow(
+        //   leading: SizedBox(
+        //     width: 24,
+        //     height: 24,
+        //     child: Stack(
+        //       clipBehavior: Clip.none,
+        //       children: const [
+        //         Positioned(
+        //           left: 3,
+        //           top: 0,
+        //           child: Icon(
+        //             Icons.person_outline_rounded,
+        //             size: 22,
+        //             color: Color(0xFF64748B),
+        //           ),
+        //         ),
+        //         Positioned(
+        //           left: 0,
+        //           bottom: 0,
+        //           child: Icon(
+        //             Icons.star_border_rounded,
+        //             size: 13,
+        //             color: Color(0xFF64748B),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        //   title: 'manage_experts'.tr,
+        //   onTap: controller.onManageExperts,
+        // ),
       ],
     );
   }
 
-  /// Standalone card: Favorite Experts with golden "fav" badge
-  Widget _buildFavoriteExpertsCard() {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFFDF7),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFFDE8C4).withOpacity(0.7),
-          width: 1.2,
-        ),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFFFDF8),
-            Color(0xFFFFF8EC),
-            Color(0xFFFFF3DE),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFEADBBE).withOpacity(0.2),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: controller.onFavoriteExperts,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            child: Row(
-              children: [
-                // Golden "fav" pill badge
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 4.5,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: const Color(0xFFD4A352),
-                      width: 1.3,
-                    ),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0xFFFFF6DF),
-                        Color(0xFFFFE6A8),
-                      ],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFD4A352).withOpacity(0.18),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1.5),
-                      ),
-                    ],
-                  ),
-                  child: Text(
-                    'fav',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      fontStyle: FontStyle.italic,
-                      color: const Color(0xFF996515),
-                      letterSpacing: 0.4,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                // Title & Subtitle
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Favorite Experts',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF18181B),
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        'Add 2 Experts',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          color: const Color(0xFF8A8A8A),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  size: 22,
-                  color: Color(0xFF94A3B8),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  // /// Standalone card: Favorite Experts with golden "fav" badge
+  // Widget _buildFavoriteExpertsCard() {
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       color: const Color(0xFFFFFDF7),
+  //       borderRadius: BorderRadius.circular(16),
+  //       border: Border.all(
+  //         color: const Color(0xFFFDE8C4).withOpacity(0.7),
+  //         width: 1.2,
+  //       ),
+  //       gradient: const LinearGradient(
+  //         begin: Alignment.topLeft,
+  //         end: Alignment.bottomRight,
+  //         colors: [
+  //           Color(0xFFFFFDF8),
+  //           Color(0xFFFFF8EC),
+  //           Color(0xFFFFF3DE),
+  //         ],
+  //       ),
+  //       boxShadow: [
+  //         BoxShadow(
+  //           color: const Color(0xFFEADBBE).withOpacity(0.2),
+  //           blurRadius: 8,
+  //           offset: const Offset(0, 2),
+  //         ),
+  //       ],
+  //     ),
+  //     child: Material(
+  //       color: Colors.transparent,
+  //       child: InkWell(
+  //         onTap: controller.onFavoriteExperts,
+  //         borderRadius: BorderRadius.circular(16),
+  //         child: Padding(
+  //           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+  //           child: Row(
+  //             children: [
+  //               // Golden "fav" pill badge
+  //               Container(
+  //                 padding: const EdgeInsets.symmetric(
+  //                   horizontal: 11,
+  //                   vertical: 4.5,
+  //                 ),
+  //                 decoration: BoxDecoration(
+  //                   borderRadius: BorderRadius.circular(14),
+  //                   border: Border.all(
+  //                     color: const Color(0xFFD4A352),
+  //                     width: 1.3,
+  //                   ),
+  //                   gradient: const LinearGradient(
+  //                     begin: Alignment.topCenter,
+  //                     end: Alignment.bottomCenter,
+  //                     colors: [
+  //                       Color(0xFFFFF6DF),
+  //                       Color(0xFFFFE6A8),
+  //                     ],
+  //                   ),
+  //                   boxShadow: [
+  //                     BoxShadow(
+  //                       color: const Color(0xFFD4A352).withOpacity(0.18),
+  //                       blurRadius: 4,
+  //                       offset: const Offset(0, 1.5),
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 child: Text(
+  //                   'fav'.tr,
+  //                   style: GoogleFonts.plusJakartaSans(
+  //                     fontSize: 13,
+  //                     fontWeight: FontWeight.w800,
+  //                     fontStyle: FontStyle.italic,
+  //                     color: const Color(0xFF996515),
+  //                     letterSpacing: 0.4,
+  //                   ),
+  //                 ),
+  //               ),
+  //               const SizedBox(width: 14),
+  //               // Title & Subtitle
+  //               Expanded(
+  //                 child: Column(
+  //                   crossAxisAlignment: CrossAxisAlignment.start,
+  //                   mainAxisSize: MainAxisSize.min,
+  //                   children: [
+  //                     Text(
+  //                       'favorite_experts'.tr,
+  //                       style: GoogleFonts.plusJakartaSans(
+  //                         fontSize: 15,
+  //                         fontWeight: FontWeight.w700,
+  //                         color: const Color(0xFF18181B),
+  //                       ),
+  //                     ),
+  //                     const SizedBox(height: 3),
+  //                     Text(
+  //                       'add_2_experts'.tr,
+  //                       style: GoogleFonts.plusJakartaSans(
+  //                         fontSize: 13,
+  //                         fontWeight: FontWeight.w400,
+  //                         color: const Color(0xFF8A8A8A),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ),
+  //               const Icon(
+  //                 Icons.chevron_right_rounded,
+  //                 size: 22,
+  //                 color: Color(0xFF94A3B8),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   /// Second Card: Account Preferences (Saved Addresses, Claim coupon, Manage Account)
   Widget _buildAccountPreferencesCard() {
@@ -357,19 +356,19 @@ class ProfileView extends GetView<ProfileController> {
       children: [
         _SettingsRow(
           icon: Icons.location_on_outlined,
-          title: 'Saved Addresses',
+          title: 'saved_addresses'.tr,
           onTap: controller.onSavedAddresses,
         ),
         const _RowDivider(),
         _SettingsRow(
           icon: Icons.confirmation_number_outlined,
-          title: 'Claim coupon',
+          title: 'claim_coupon'.tr,
           onTap: controller.onOffers,
         ),
         const _RowDivider(),
         _SettingsRow(
           icon: Icons.manage_accounts_outlined,
-          title: 'Manage Account',
+          title: 'manage_account'.tr,
           onTap: controller.onManageAccount,
         ),
       ],
@@ -382,7 +381,7 @@ class ProfileView extends GetView<ProfileController> {
       children: [
         _SettingsRow(
           icon: Icons.card_giftcard_outlined,
-          title: 'Refer & Earn',
+          title: 'refer_and_earn'.tr,
           onTap: controller.onReferAndEarn,
         ),
       ],
@@ -411,7 +410,7 @@ class ProfileView extends GetView<ProfileController> {
         () => Text(
           controller.appVersion.value.isEmpty
               ? ''
-              : 'App version ${controller.appVersion.value}',
+              : '${'app_version'.tr} ${controller.appVersion.value}',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12.5,
             fontWeight: FontWeight.w400,
@@ -444,10 +443,7 @@ class _SettingsCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: children,
-      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: children),
     );
   }
 }

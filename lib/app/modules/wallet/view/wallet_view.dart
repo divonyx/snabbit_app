@@ -25,7 +25,7 @@ class WalletView extends GetView<WalletController> {
         ),
         titleSpacing: 0,
         title: Text(
-          'Wallet',
+          'wallet'.tr,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -63,7 +63,7 @@ class WalletView extends GetView<WalletController> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Available Balance',
+                        'available_balance'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -120,7 +120,7 @@ class WalletView extends GetView<WalletController> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Cash',
+                              'cash'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
@@ -172,7 +172,7 @@ class WalletView extends GetView<WalletController> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Bonus',
+                              'bonus'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
@@ -205,7 +205,7 @@ class WalletView extends GetView<WalletController> {
               height: 50,
               child: ElevatedButton(
                 onPressed: () {
-                  AppSnackbar.info('Add money coming soon');
+                  AppSnackbar.info('add_money_coming_soon'.tr);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.appPrimaryColor,
@@ -215,7 +215,7 @@ class WalletView extends GetView<WalletController> {
                   ),
                 ),
                 child: Text(
-                  'Add money',
+                  'add_money'.tr,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -229,7 +229,7 @@ class WalletView extends GetView<WalletController> {
 
             // Transactions Header
             Text(
-              'Transactions',
+              'transactions'.tr,
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -246,7 +246,7 @@ class WalletView extends GetView<WalletController> {
                   const _WalletEmptyIllustration(),
                   const SizedBox(height: 22),
                   Text(
-                    'No transactions yet',
+                    'no_transactions_yet'.tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,

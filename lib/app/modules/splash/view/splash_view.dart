@@ -21,7 +21,6 @@ class _SplashViewState extends State<SplashView>
   @override
   void initState() {
     super.initState();
-    // Ensure controller is created
     Get.find<SplashController>();
 
     _animController = AnimationController(
@@ -30,20 +29,14 @@ class _SplashViewState extends State<SplashView>
     );
 
     _scaleAnim = Tween<double>(begin: 0.82, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: Curves.easeOutBack,
-      ),
+      CurvedAnimation(parent: _animController, curve: Curves.easeOutBack),
     );
 
-    _fadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: Curves.easeIn,
-      ),
-    );
+    _fadeAnim = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeIn));
 
-    // Delayed start for smooth perception
     Future.delayed(const Duration(milliseconds: 250), () {
       if (mounted) {
         _animController.forward();
@@ -54,7 +47,7 @@ class _SplashViewState extends State<SplashView>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Pre-cache login screen service images so they load instantly without blinking/flashing
+
     const images = [
       'assets/images/kitchen.png',
       'assets/images/home_care.png',
@@ -62,6 +55,9 @@ class _SplashViewState extends State<SplashView>
       'assets/images/everyday_cleaning.png',
       'assets/images/gardening.png',
       'assets/images/laundry.png',
+      'assets/icons/bin.png',
+      'assets/icons/logout.png',
+      'assets/icons/all offers.png',
     ];
     for (final img in images) {
       precacheImage(AssetImage(img), context);
@@ -71,6 +67,15 @@ class _SplashViewState extends State<SplashView>
   @override
   void dispose() {
     _animController.dispose();
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarDividerColor: Colors.transparent,
+      ),
+    );
     super.dispose();
   }
 
@@ -91,16 +96,10 @@ class _SplashViewState extends State<SplashView>
             builder: (context, child) {
               return Opacity(
                 opacity: _fadeAnim.value,
-                child: Transform.scale(
-                  scale: _scaleAnim.value,
-                  child: child,
-                ),
+                child: Transform.scale(scale: _scaleAnim.value, child: child),
               );
             },
-            child: const SnabbitLogo(
-              color: Colors.white,
-              fontSize: 52,
-            ),
+            child: const SnabbitLogo(color: Colors.white, fontSize: 52),
           ),
         ),
       ),

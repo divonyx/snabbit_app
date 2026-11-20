@@ -54,15 +54,15 @@ class RegisterController extends GetxController {
     final trimmedName = name.value.trim();
 
     if (trimmedName.isEmpty) {
-      nameError.value = 'Please enter your name';
+      nameError.value = 'please_enter_name'.tr;
       nameFocus.requestFocus();
       return false;
     } else if (trimmedName.length < 2) {
-      nameError.value = 'Name must be at least 2 characters';
+      nameError.value = 'name_min_length'.tr;
       nameFocus.requestFocus();
       return false;
     } else if (!RegExp(r"^[a-zA-Z\s]+$").hasMatch(trimmedName)) {
-      nameError.value = 'Name should only contain letters';
+      nameError.value = 'name_letters_only'.tr;
       nameFocus.requestFocus();
       return false;
     } else {
@@ -70,7 +70,7 @@ class RegisterController extends GetxController {
     }
 
     if (gender.value.isEmpty) {
-      genderError.value = 'Please select your gender';
+      genderError.value = 'please_select_gender'.tr;
       return false;
     } else {
       genderError.value = '';

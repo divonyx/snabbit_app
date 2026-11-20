@@ -7,7 +7,6 @@ import '../controller/logout_controller.dart';
 class LogoutBottomSheet extends StatelessWidget {
   const LogoutBottomSheet({super.key});
 
-  /// Displays the logout confirmation bottom sheet matching the exact design.
   static Future<void> show([BuildContext? context]) async {
     if (!Get.isRegistered<LogoutController>()) {
       Get.put(LogoutController());
@@ -60,9 +59,8 @@ class LogoutBottomSheet extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // Title: "Are you sure you want to\nlog out ?"
               Text(
-                'Are you sure you want to\nlog out ?',
+                'logout_confirm_title'.tr,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
@@ -74,10 +72,8 @@ class LogoutBottomSheet extends StatelessWidget {
 
               const SizedBox(height: 32),
 
-              // Action Buttons Row: "Yes, Logout" (left) and "No" (right)
               Row(
                 children: [
-                  // Yes, Logout
                   Expanded(
                     child: SizedBox(
                       height: 50,
@@ -94,7 +90,7 @@ class LogoutBottomSheet extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'Yes, Logout',
+                          'yes_logout'.tr,
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -107,7 +103,6 @@ class LogoutBottomSheet extends StatelessWidget {
 
                   const SizedBox(width: 14),
 
-                  // No
                   Expanded(
                     child: SizedBox(
                       height: 50,
@@ -124,7 +119,7 @@ class LogoutBottomSheet extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'No',
+                          'no'.tr,
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,

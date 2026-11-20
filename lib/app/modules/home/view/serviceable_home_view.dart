@@ -13,14 +13,11 @@ import 'many_more_sheet.dart';
 import 'one_time_offer_sheet.dart';
 import 'schedule_sheet.dart';
 
-/// Home for a serviceable location: rotating hero photo, white sheet with
-/// "Book a House Help", promo cards, services and "Experts vetted".
 class ServiceableHome extends StatelessWidget {
   final HomeController controller;
 
   const ServiceableHome({super.key, required this.controller});
 
-  /// Where the white sheet starts (dp from the top of the screen).
   static const double _sheetTop = 305;
   static const double _headerH = 68;
 
@@ -44,7 +41,6 @@ class ServiceableHome extends StatelessWidget {
         color: AppColors.white,
         child: Stack(
           children: [
-            // Hero photo (stays behind while the sheet scrolls)
             Positioned(
               top: 0,
               left: 0,
@@ -52,7 +48,7 @@ class ServiceableHome extends StatelessWidget {
               height: _sheetTop + 50,
               child: const _HeroCarousel(),
             ),
-            // Scrolling sheet, clipped with rounded top corners
+
             Positioned(
               top: viewportTop,
               left: 0,
@@ -92,7 +88,7 @@ class ServiceableHome extends StatelessWidget {
                 ),
               ),
             ),
-            // Header on top of everything
+
             Positioned(
               top: 0,
               left: 0,
@@ -109,9 +105,6 @@ class ServiceableHome extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Header: label + "flat, building" (opens Saved Address) + gift button
-// ---------------------------------------------------------------------------
 class _Header extends StatelessWidget {
   final HomeController controller;
 
@@ -244,9 +237,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Hero photo carousel (cross-fades). Photos: assets/images/home_hero_1.png ...
-// ---------------------------------------------------------------------------
 class _HeroSlide {
   final String asset;
   final String? caption;
@@ -318,7 +308,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
             ),
           ),
         ),
-        // darker top so the white header text is readable
+
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -495,7 +485,6 @@ class _InstantCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
-            // faint realistic street map with beacon & riders
             const Positioned.fill(child: _MiniMap()),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 14, 10, 12),
@@ -595,7 +584,6 @@ class _CityStreetPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // Road paint
     final roadPaint = Paint()
       ..color = const Color(0xFFF1F3F5)
       ..style = PaintingStyle.stroke
@@ -610,7 +598,6 @@ class _CityStreetPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    // Diagonal street paths across the card
     final path1 = Path()
       ..moveTo(w * 0.42, -10)
       ..lineTo(w * 0.76, h + 10);
@@ -634,7 +621,6 @@ class _CityStreetPainter extends CustomPainter {
       canvas.drawPath(p, roadPaint);
     }
 
-    // Centre pin (User location beacon)
     final centerPin = Offset(w * 0.72, h * 0.46);
     final haloPaint = Paint()
       ..color = AppColors.appPrimaryColor.withOpacity(0.18)
@@ -651,7 +637,6 @@ class _CityStreetPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
     canvas.drawCircle(centerPin, 4.5, centerDotPaint);
 
-    // 3 pink scooter riders navigating on streets
     _drawScooterRider(canvas, Offset(w * 0.84, h * 0.18), -0.3);
     _drawScooterRider(canvas, Offset(w * 0.62, h * 0.76), 0.4);
     _drawScooterRider(canvas, Offset(w * 0.92, h * 0.66), -0.6);
@@ -670,11 +655,9 @@ class _CityStreetPainter extends CustomPainter {
       ..color = const Color(0xFF1E293B)
       ..style = PaintingStyle.fill;
 
-    // Scooter wheels (2 small dark circles)
     canvas.drawCircle(const Offset(-6, 4), 2.2, darkPaint);
     canvas.drawCircle(const Offset(6, 4), 2.2, darkPaint);
 
-    // Scooter footboard & front chassis
     final chassisPath = Path()
       ..moveTo(-6, 3)
       ..lineTo(2, 3)
@@ -687,7 +670,6 @@ class _CityStreetPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(chassisPath, chassisPaint);
 
-    // Rider torso (pink)
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(center: const Offset(-1, -1), width: 5.5, height: 6),
@@ -696,7 +678,6 @@ class _CityStreetPainter extends CustomPainter {
       pinkPaint,
     );
 
-    // Rider helmet/head (pink circle)
     canvas.drawCircle(const Offset(-1, -6), 3.2, pinkPaint);
 
     canvas.restore();
@@ -803,7 +784,7 @@ class _FavoriteCard extends StatelessWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Introducing ',
+                              text: '${'introducing'.tr} ',
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
@@ -824,7 +805,7 @@ class _FavoriteCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Add 2 more experts to get started',
+                        'add_experts_started'.tr,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.plusJakartaSans(
@@ -951,7 +932,6 @@ class _StarterPackCardState extends State<_StarterPackCard> {
         int.tryParse(storedExpiry.toString()) != null) {
       _expiryMs = int.parse(storedExpiry.toString());
     } else {
-      // First time app installation/open: start 24 hour countdown
       final newExpiry = DateTime.now()
           .add(const Duration(hours: 24))
           .millisecondsSinceEpoch;
@@ -1002,7 +982,6 @@ class _StarterPackCardState extends State<_StarterPackCard> {
           borderRadius: BorderRadius.circular(18),
           child: Stack(
             children: [
-              // Content Row
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 25, 8, 8),
                 child: Row(
@@ -1013,7 +992,7 @@ class _StarterPackCardState extends State<_StarterPackCard> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Starter Pack',
+                            'starter_pack'.tr,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -1335,7 +1314,7 @@ class _ManyMoreCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Many More',
+                  'many_more'.tr,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1437,9 +1416,6 @@ class _ServicePhotoCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "Snabbit Expert vetted for quality": numbered steps (auto-scrolling)
-// ---------------------------------------------------------------------------
 class _StepModel {
   final String number;
   final String line1;
@@ -1581,7 +1557,6 @@ class _StepCard extends StatelessWidget {
       child: Stack(
         alignment: Alignment.centerLeft,
         children: [
-          // Big number touching / tucked slightly under the card
           Positioned(
             left: step.number == '1' ? 12 : 2,
             bottom: 4,
@@ -1595,7 +1570,7 @@ class _StepCard extends StatelessWidget {
               ),
             ),
           ),
-          // White card touching the number
+
           Positioned(
             left: 36,
             top: 0,
@@ -1678,11 +1653,6 @@ class _StepCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Graphics for the 4 Vetted Steps
-// ---------------------------------------------------------------------------
-
-/// Card 1 Graphic: Govt ID + Snabbit badge + Police Verified stamp
 class _IdVerificationGraphic extends StatelessWidget {
   const _IdVerificationGraphic();
 
@@ -1694,7 +1664,6 @@ class _IdVerificationGraphic extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // Background: Blue Govt / Aadhaar card
           Positioned(
             top: 2,
             left: 0,
@@ -1768,7 +1737,6 @@ class _IdVerificationGraphic extends StatelessWidget {
             ),
           ),
 
-          // Foreground: White Snabbit Expert ID card
           Positioned(
             bottom: 4,
             right: 0,
@@ -1881,7 +1849,6 @@ class _IdVerificationGraphic extends StatelessWidget {
             ),
           ),
 
-          // Round POLICE VERIFIED stamp
           Positioned(
             bottom: 0,
             left: 2,
@@ -1946,7 +1913,6 @@ class _IdVerificationGraphic extends StatelessWidget {
   }
 }
 
-/// Card 2 Graphic: Trained and groomed by professionals
 class _TrainedExpertsGraphic extends StatelessWidget {
   const _TrainedExpertsGraphic();
 
@@ -1971,7 +1937,6 @@ class _TrainedExpertsGraphic extends StatelessWidget {
   }
 }
 
-/// Card 3 Graphic: Certified through an assessment
 class _CertificateGraphic extends StatelessWidget {
   const _CertificateGraphic();
 
@@ -1984,7 +1949,6 @@ class _CertificateGraphic extends StatelessWidget {
         alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
-          // Certificate parchment
           Container(
             width: 82,
             height: 72,
@@ -2074,7 +2038,6 @@ class _CertificateGraphic extends StatelessWidget {
             ),
           ),
 
-          // Ribbon rosette badge at bottom right
           Positioned(
             right: 4,
             bottom: 2,
@@ -2152,7 +2115,6 @@ class _CertificateGraphic extends StatelessWidget {
   }
 }
 
-/// Card 4 Graphic: Female Snabbit expert in pink polo with Namaste greeting
 class _NamastePartnerGraphic extends StatelessWidget {
   const _NamastePartnerGraphic();
 
@@ -2184,11 +2146,9 @@ class _NamastePartnerPainter extends CustomPainter {
     final cx = size.width / 2;
     final cy = size.height / 2;
 
-    // Head
     final skinPaint = Paint()..color = const Color(0xFFD4A373);
     canvas.drawCircle(Offset(cx, cy - 14), 11, skinPaint);
 
-    // Hair
     final hairPaint = Paint()..color = const Color(0xFF262626);
     final hairPath = Path()
       ..addArc(
@@ -2205,11 +2165,9 @@ class _NamastePartnerPainter extends CustomPainter {
       ..close();
     canvas.drawPath(hairPath, hairPaint);
 
-    // Red Bindi
     final bindiPaint = Paint()..color = const Color(0xFFDC2626);
     canvas.drawCircle(Offset(cx, cy - 16), 1.2, bindiPaint);
 
-    // Pink Uniform Polo Shirt
     final pinkPaint = Paint()..color = const Color(0xFFDE3163);
     final bodyPath = Path()
       ..moveTo(cx - 14, cy + 28)
@@ -2220,7 +2178,6 @@ class _NamastePartnerPainter extends CustomPainter {
       ..close();
     canvas.drawPath(bodyPath, pinkPaint);
 
-    // Collar
     final collarPaint = Paint()
       ..color = const Color(0xFFBE185D)
       ..strokeWidth = 2
@@ -2228,7 +2185,6 @@ class _NamastePartnerPainter extends CustomPainter {
     canvas.drawLine(Offset(cx - 6, cy - 1), Offset(cx, cy + 6), collarPaint);
     canvas.drawLine(Offset(cx + 6, cy - 1), Offset(cx, cy + 6), collarPaint);
 
-    // Folded Namaste Hands
     final handPaint = Paint()..color = const Color(0xFFD4A373);
     final handPath = Path()
       ..moveTo(cx, cy + 3)
@@ -2237,7 +2193,6 @@ class _NamastePartnerPainter extends CustomPainter {
       ..close();
     canvas.drawPath(handPath, handPaint);
 
-    // Hands detail outline
     final detailPaint = Paint()
       ..color = const Color(0xFFB88258)
       ..strokeWidth = 0.8
@@ -2288,9 +2243,6 @@ class _Footer extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Saved Address bottom sheet
-// ---------------------------------------------------------------------------
 void showSavedAddressSheet(HomeController controller) {
   Get.bottomSheet(
     _SavedAddressSheet(controller: controller),
@@ -2499,7 +2451,7 @@ class _AddressTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            // TODO: edit / delete menu (coming later)
+
             Container(
               width: 36,
               height: 36,

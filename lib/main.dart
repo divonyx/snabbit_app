@@ -40,7 +40,7 @@ class SnabbitApp extends StatelessWidget {
   Locale _savedLocale() {
     final box = GetStorage();
     final code = box.read<String>('selected_language_code') ?? 'en';
-    const localeMap = {'en': 'en_US'};
+    const localeMap = {'en': 'en_US', 'gu': 'gu_IN'};
     final localeStr = localeMap[code] ?? 'en_US';
     final parts = localeStr.split('_');
     return Locale(parts[0], parts.length > 1 ? parts[1] : '');
@@ -62,6 +62,13 @@ class SnabbitApp extends StatelessWidget {
           scrolledUnderElevation: 0,
           centerTitle: true,
           backgroundColor: AppColors.white,
+          systemOverlayStyle: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.dark,
+            systemNavigationBarColor: Colors.white,
+            systemNavigationBarIconBrightness: Brightness.dark,
+            systemNavigationBarDividerColor: Colors.transparent,
+          ),
         ),
       ),
       translations: AppTranslations(),

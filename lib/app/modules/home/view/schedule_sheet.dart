@@ -48,16 +48,16 @@ class ScheduleSheet extends StatefulWidget {
 }
 
 class _ScheduleSheetState extends State<ScheduleSheet> {
-  // Persistent state to remember user selections when navigating back & reopening
+  
   static int? _savedDateIndex;
   static int? _savedDurationIndex;
   static String? _savedPeriod;
   static String? _savedSlot;
   static bool _savedStarterPackAdded = false;
 
-  int? _selectedDateIndex; // 0: Today, 1: Tomorrow, 2: Friday (null initially until selected)
-  int? _selectedDurationIndex; // Null initially until selected
-  String _selectedPeriod = 'Morning'; // 'Morning', 'Afternoon', 'Evening'
+  int? _selectedDateIndex; 
+  int? _selectedDurationIndex; 
+  String _selectedPeriod = 'Morning'; 
   String? _selectedSlot;
   bool _starterPackAdded = false;
 
@@ -69,7 +69,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
   void initState() {
     super.initState();
 
-    // Restore saved selections if user had selected them previously
+    
     _selectedDateIndex = _savedDateIndex;
     _selectedDurationIndex = _savedDurationIndex;
     _selectedSlot = _savedSlot;
@@ -78,7 +78,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
     if (_savedPeriod != null) {
       _selectedPeriod = _savedPeriod!;
     } else {
-      // Auto-select available period if morning has passed
+      
       if (_isPeriodDisabled('Morning')) {
         _selectedPeriod = 'Afternoon';
       }
@@ -87,7 +87,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
       }
     }
 
-    // If today is selected but the restored period is now disabled, auto switch to available period
+    
     if (_selectedDateIndex == 0 && _isPeriodDisabled(_selectedPeriod)) {
       if (!_isPeriodDisabled('Afternoon')) {
         _selectedPeriod = 'Afternoon';
@@ -99,7 +99,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
       _savedPeriod = _selectedPeriod;
     }
 
-    // Tick every second to smoothly update countdown timers
+    
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -113,14 +113,14 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
   }
 
   bool _isPeriodDisabled(String period) {
-    if (_selectedDateIndex != 0) return false; // Tomorrow has all slots available
+    if (_selectedDateIndex != 0) return false; 
     final now = DateTime.now();
     if (period == 'Morning') {
-      return now.hour >= 12; // Morning passed after 12:00 PM
+      return now.hour >= 12; 
     } else if (period == 'Afternoon') {
-      return now.hour >= 18; // Afternoon passed after 6:00 PM
+      return now.hour >= 18; 
     } else if (period == 'Evening') {
-      return now.hour >= 21; // Evening passed after 9:00 PM
+      return now.hour >= 21; 
     }
     return false;
   }
@@ -140,7 +140,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
   }
 
   String? _getSlotTag(String slotTime) {
-    if (_selectedDateIndex != 0) return null; // Only for Today
+    if (_selectedDateIndex != 0) return null; 
     final now = DateTime.now();
 
     if (_selectedPeriod == 'Morning' && slotTime == '11:45 AM') {
@@ -148,8 +148,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
       final diff = target1145.difference(now);
       final totalSeconds = diff.inSeconds;
 
-      // Only starts countdown when 30 minutes or less remain (11:15 AM to 11:45 AM)
-      // Disappears automatically once 11:45 AM is reached
+      
       if (totalSeconds > 0 && totalSeconds <= 30 * 60) {
         final mins = (totalSeconds / 60).ceil();
         return 'in $mins min';
@@ -160,8 +159,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
       final diff = target1pm.difference(now);
       final totalSeconds = diff.inSeconds;
 
-      // Only starts countdown when 30 minutes or less remain (12:30 PM to 1:00 PM)
-      // Disappears automatically once 1:00 PM is reached
+     
       if (totalSeconds > 0 && totalSeconds <= 30 * 60) {
         final mins = (totalSeconds / 60).ceil();
         return 'in $mins min';
@@ -362,7 +360,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Starter Pack activated',
+                      'starter_pack_activated'.tr,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 16.5,
@@ -511,7 +509,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final isLocked = _selectedDateIndex == 2; // Friday is locked
+    final isLocked = _selectedDateIndex == 2; 
     final canContinue = !isLocked && _selectedDateIndex != null && _selectedDurationIndex != null && _selectedSlot != null;
 
     return Material(
@@ -522,7 +520,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
           children: [
             Column(
           children: [
-            // AppBar Header: ← Schedule
+            
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
               child: Row(
@@ -540,7 +538,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Schedule',
+                    'schedule'.tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -552,7 +550,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
             ),
             const Divider(height: 1, color: Color(0xFFF0F0F0)),
 
-            // Content: On Friday (isLocked), centers the lock icon + text + button vertically
+            
             Expanded(
               child: isLocked
                   ? Column(
@@ -564,7 +562,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Select Date',
+                                'select_date'.tr,
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -584,7 +582,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                 const _FridayLockGraphic(),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Slots open at 8 PM tonight',
+                                  'slots_open_tonight'.tr,
                                   style: GoogleFonts.plusJakartaSans(
                                     fontSize: 16.5,
                                     fontWeight: FontWeight.w700,
@@ -604,7 +602,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          'Notify me',
+                                          'notify_me'.tr,
                                           style: GoogleFonts.plusJakartaSans(
                                             fontSize: 14.5,
                                             fontWeight: FontWeight.w700,
@@ -633,7 +631,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Select Date',
+                            'select_date'.tr,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -645,7 +643,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                           if (_selectedDateIndex != null) ...[
                             const SizedBox(height: 24),
                             Text(
-                              'Select Duration',
+                              'select_duration'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -656,9 +654,9 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                             _buildDurationSelector(),
                             if (_selectedDurationIndex != null) ...[
                             const SizedBox(height: 28),
-                            // Select Start Time
+                            
                             Text(
-                              'Select Start Time',
+                              'select_start_time'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -667,7 +665,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                             ),
                             const SizedBox(height: 14),
 
-                            // Period tabs (Morning, Afternoon, Evening) with underline
+                          
                             Row(
                               children: ['Morning', 'Afternoon', 'Evening'].map((period) {
                                 final isDisabled = _isPeriodDisabled(period);
@@ -699,7 +697,11 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                       ),
                                     ),
                                     child: Text(
-                                      period,
+                                      period == 'Morning'
+                                          ? 'morning'.tr
+                                          : period == 'Afternoon'
+                                              ? 'afternoon'.tr
+                                              : 'evening'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 15,
                                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -716,7 +718,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                             ),
                             const SizedBox(height: 22),
 
-                            // Time Slot Grid (4 Columns)
+                            
                             Builder(
                               builder: (context) {
                                 final slots = _getCurrentSlots();
@@ -735,7 +737,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     final isSelected = _selectedSlot == slot.time;
                                     final isSoldOut = slot.isSoldOut;
 
-                                    // Dynamic countdown tag for next upcoming slot
+                                   
                                     final dynamicTag = _getSlotTag(slot.time) ?? slot.tag;
 
                                     return GestureDetector(
@@ -785,7 +787,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                                 if (isSoldOut) ...[
                                                   const SizedBox(height: 2),
                                                   Text(
-                                                    'Sold Out',
+                                                    'sold_out'.tr,
                                                     style: GoogleFonts.plusJakartaSans(
                                                       fontSize: 10,
                                                       fontWeight: FontWeight.w500,
@@ -795,7 +797,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                                 ] else if (slot.extraFee != null) ...[
                                                   const SizedBox(height: 2),
                                                   Text(
-                                                    'Extra ₹${slot.extraFee}',
+                                                    '${'extra'.tr} ₹${slot.extraFee}',
                                                     style: GoogleFonts.plusJakartaSans(
                                                       fontSize: 10,
                                                       fontWeight: FontWeight.w600,
@@ -808,7 +810,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                           ),
                                           if (dynamicTag != null)
                                             Positioned(
-                                              top: -16, // Clean spacing above the top border of the card
+                                              top: -16, 
                                               left: 0,
                                               right: 0,
                                               child: Center(
@@ -836,7 +838,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                   ),
                 ),
 
-            // Bottom Fixed Bar
+            
             Container(
               padding: EdgeInsets.fromLTRB(20, 12, 20, MediaQuery.of(context).padding.bottom + 12),
               decoration: const BoxDecoration(
@@ -853,7 +855,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Starter Pack Banner: ONLY visible when NOT locked (hidden on Friday)
+                  
                   if (!isLocked) ...[
                     Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -871,7 +873,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            'STARTER\nPACK',
+                            'starter_pack_badge'.tr,
                             textAlign: TextAlign.center,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 9,
@@ -891,7 +893,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                       TextSpan(
                                         children: [
                                           TextSpan(
-                                            text: 'Saving ₹239 ',
+                                            text: '${'saving_prefix'.tr} ₹239 ',
                                             style: GoogleFonts.plusJakartaSans(
                                               fontSize: 13.5,
                                               fontWeight: FontWeight.w700,
@@ -899,7 +901,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                             ),
                                           ),
                                           TextSpan(
-                                            text: 'with Starter Pack',
+                                            text: 'with_starter_pack'.tr,
                                             style: GoogleFonts.plusJakartaSans(
                                               fontSize: 13.5,
                                               fontWeight: FontWeight.w700,
@@ -911,7 +913,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      'Redeeming 1 of 2 visits',
+                                      'redeeming_visits'.tr,
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
@@ -927,7 +929,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '2 visits for just ₹99',
+                                        'two_visits_offer'.tr,
                                         style: GoogleFonts.plusJakartaSans(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
@@ -936,7 +938,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        '2 x 60 mins visit • ₹50/visit',
+                                        'two_visits_sub'.tr,
                                         style: GoogleFonts.plusJakartaSans(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
@@ -955,7 +957,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     _starterPackAdded = false;
                                     _savedStarterPackAdded = false;
                                   });
-                                  AppSnackbar.info('Starter pack removed');
+                                  AppSnackbar.info('starter_pack_removed'.tr);
                                 },
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -965,7 +967,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     border: Border.all(color: const Color(0xFFE0E0E0)),
                                   ),
                                   child: Text(
-                                    'Remove',
+                                    'remove'.tr,
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -989,7 +991,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    'Add',
+                                    'add'.tr,
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -1004,7 +1006,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                   const SizedBox(height: 12),
                 ],
 
-                // Continue Button
+                
                   GestureDetector(
                     onTap: canContinue
                         ? () {
@@ -1026,7 +1028,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Text(
-                        'Continue',
+                        'continue_text'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -1041,7 +1043,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
           ],
         ),
 
-        // Top Notification Banner matching Image 2
+        
         if (_topBannerMessage != null)
           Positioned(
             top: 10,
@@ -1062,7 +1064,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFEBD8), // Soft warm peach matching Image 2
+                  color: const Color(0xFFFFEBD8), 
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
@@ -1092,9 +1094,7 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Friday Soft Silver-Grey Padlock Graphic (Matches video at 00:17)
-// ---------------------------------------------------------------------------
+
 class _FridayLockGraphic extends StatelessWidget {
   const _FridayLockGraphic();
 
@@ -1110,10 +1110,10 @@ class _FridayLockGraphic extends StatelessWidget {
 class _FridayLockPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // Soft light silver-grey matching uploaded padlock image
+    
     const lockColor = Color(0xFFA1A4AC);
 
-    // Shackle path: solid filled U arch with uniform 10px thickness
+    
     final shacklePath = Path();
     shacklePath.moveTo(18, 38);
     shacklePath.lineTo(18, 26);
@@ -1135,7 +1135,7 @@ class _FridayLockPainter extends CustomPainter {
     shacklePath.lineTo(28, 38);
     shacklePath.close();
 
-    // Body path: rounded rectangle with radius 16
+  
     final bodyPath = Path()
       ..addRRect(
         RRect.fromRectAndRadius(
@@ -1144,7 +1144,7 @@ class _FridayLockPainter extends CustomPainter {
         ),
       );
 
-    // Combine shackle and body into ONE seamless unified solid shape
+ 
     final lockPath = Path.combine(PathOperation.union, shacklePath, bodyPath);
 
     final lockPaint = Paint()
@@ -1154,7 +1154,7 @@ class _FridayLockPainter extends CustomPainter {
 
     canvas.drawPath(lockPath, lockPaint);
 
-    // Keyhole cutout: vertical white slit/capsule in center of body
+ 
     final keyholePaint = Paint()
       ..color = Colors.white
       ..style = PaintingStyle.fill
@@ -1175,9 +1175,7 @@ class _FridayLockPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ---------------------------------------------------------------------------
-// Confetti Animation for Starter Pack Celebration
-// ---------------------------------------------------------------------------
+
 class _ConfettiParticles extends StatelessWidget {
   const _ConfettiParticles();
 
@@ -1246,9 +1244,7 @@ class _ConfettiPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ---------------------------------------------------------------------------
-// Notify Me Modal for Locked Slots
-// ---------------------------------------------------------------------------
+
 class _NotifyMeModal extends StatefulWidget {
   const _NotifyMeModal();
 
@@ -1257,7 +1253,7 @@ class _NotifyMeModal extends StatefulWidget {
 }
 
 class _NotifyMeModalState extends State<_NotifyMeModal> {
-  int _selectedDate = 2; // Friday pre-selected
+  int _selectedDate = 2; 
   String _selectedPeriod = 'Morning';
   String? _selectedTime;
 
@@ -1287,7 +1283,7 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Select slot time to get notified',
+                      'select_slot_time_notify'.tr,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 18,
@@ -1311,7 +1307,7 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Select Date',
+                      'select_date'.tr,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -1357,7 +1353,7 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      'Select Start Time',
+                      'select_start_time'.tr,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -1382,7 +1378,11 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                               ),
                             ),
                             child: Text(
-                              p,
+                              p == 'Morning'
+                                  ? 'morning'.tr
+                                  : p == 'Afternoon'
+                                      ? 'afternoon'.tr
+                                      : 'evening'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -1442,7 +1442,7 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                     ? null
                     : () {
                         Navigator.pop(context);
-                        AppSnackbar.success('You will be notified when slots open!');
+                        AppSnackbar.success('notified_when_slots_open'.tr);
                       },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
@@ -1456,7 +1456,7 @@ class _NotifyMeModalState extends State<_NotifyMeModal> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    'Notify me',
+                    'notify_me'.tr,
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,

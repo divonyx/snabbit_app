@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/theme/app_colors.dart';
 
@@ -203,7 +204,6 @@ class _WhatIsIncludedSheetState extends State<WhatIsIncludedSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top drag handle
             Center(
               child: Container(
                 width: 44,
@@ -216,11 +216,10 @@ class _WhatIsIncludedSheetState extends State<WhatIsIncludedSheet> {
               ),
             ),
 
-            // Header: What is included ?
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
-                'What is included ?',
+                'what_is_included_q'.tr,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -315,7 +314,7 @@ class _WhatIsIncludedSheetState extends State<WhatIsIncludedSheet> {
                   children: [
                     // Section 1: The expert is trained to
                     Text(
-                      'The expert is trained to',
+                      'expert_trained_to'.tr,
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -364,7 +363,7 @@ class _WhatIsIncludedSheetState extends State<WhatIsIncludedSheet> {
                     if (current.notIncluded.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       Text(
-                        'What is not included',
+                        'what_is_not_included'.tr,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -430,7 +429,7 @@ class _WhatIsIncludedSheetState extends State<WhatIsIncludedSheet> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Please provide all necessary equipments for the expert',
+                              'provide_equipments_note'.tr,
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,

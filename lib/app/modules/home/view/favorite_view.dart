@@ -23,7 +23,7 @@ class FavoriteView extends StatelessWidget {
         backgroundColor: Colors.white,
         body: Column(
           children: [
-            // Dark Brown Hero Top Section with Convex Curved Bottom
+           
             ClipPath(
               clipper: _BottomCurveClipper(),
               child: Container(
@@ -33,7 +33,7 @@ class FavoriteView extends StatelessWidget {
                   bottom: false,
                   child: Column(
                     children: [
-                      // Top Navigation Bar
+                     
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                         child: Row(
@@ -51,7 +51,7 @@ class FavoriteView extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            // Selected Location: title and subtitle side-by-side
+                            
                             Expanded(
                               child: InkWell(
                                 onTap: () => showSavedAddressSheet(controller),
@@ -107,11 +107,11 @@ class FavoriteView extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
 
-                      // "favorite" Title with Shimmer Gleam Effect
+                      
                       const _ShimmeringFavoriteText(),
                       const SizedBox(height: 16),
 
-                      // Banner Card with 3 favorite experts
+                      
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 22),
                         decoration: BoxDecoration(
@@ -144,14 +144,14 @@ class FavoriteView extends StatelessWidget {
               ),
             ),
 
-            // White Bottom Section
+          
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
                   child: Column(
                     children: [
-                      // Circular graphic with partner pointing to smartphone
+                      
                       SizedBox(
                         width: 140,
                         height: 140,
@@ -162,9 +162,9 @@ class FavoriteView extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
 
-                      // Title
+                      
                       Text(
-                        'Book your first service to\nunlock favourites',
+                        'unlock_favourites_desc'.tr,
                         textAlign: TextAlign.center,
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 22,
@@ -175,7 +175,7 @@ class FavoriteView extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
 
-                      // "Book now" Button -> Go to My Bookings
+                      
                       GestureDetector(
                         onTap: () {
                           Navigator.pop(context);
@@ -203,7 +203,7 @@ class FavoriteView extends StatelessWidget {
                             ],
                           ),
                           child: Text(
-                            'Book now',
+                            'book_now'.tr,
                             style: GoogleFonts.plusJakartaSans(
                               color: Colors.white,
                               fontSize: 15,
@@ -244,7 +244,7 @@ class _ShimmeringFavoriteTextState extends State<_ShimmeringFavoriteText>
       duration: const Duration(milliseconds: 1400),
     );
 
-    // Run shimmer effect ONCE when page opens, after transition finishes
+   
     Future.delayed(const Duration(milliseconds: 300), () {
       if (!mounted) return;
       setState(() => _isShimmerActive = true);
@@ -293,7 +293,7 @@ class _ShimmeringFavoriteTextState extends State<_ShimmeringFavoriteText>
       );
     }
 
-    // Default static state (exact gradient color from provided image)
+   
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (bounds) {

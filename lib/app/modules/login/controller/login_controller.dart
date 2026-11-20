@@ -167,18 +167,18 @@ class LoginController extends GetxController {
   bool validate() {
     final val = phone.value.trim();
     if (val.isEmpty) {
-      phoneError.value = 'Please enter mobile number';
+      phoneError.value = 'please_enter_mobile_number'.tr;
       focusNode.requestFocus();
       return false;
     }
     if (val.length != requiredPhoneLength) {
       phoneError.value =
-          'Please enter valid $requiredPhoneLength-digit mobile number';
+          'please_enter_valid_mobile'.trParams({'digits': '$requiredPhoneLength'});
       focusNode.requestFocus();
       return false;
     }
     if (selectedCountry.value.code == 'IN' && !RegExp(r'^[6-9]').hasMatch(val)) {
-      phoneError.value = 'Mobile number must start with 6, 7, 8 or 9';
+      phoneError.value = 'mobile_number_start_digits'.tr;
       focusNode.requestFocus();
       return false;
     }

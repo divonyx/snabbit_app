@@ -6,15 +6,13 @@ import '../controller/home_controller.dart';
 import 'serviceable_home_view.dart';
 import 'what_is_included_sheet.dart';
 
-/// Home tab. It lives inside DashboardView (which owns the bottom nav bar),
-/// so it has no Scaffold of its own.
+
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Serviceable + home details done -> "Book a House Help" home.
-    // Otherwise (not live / skipped) -> the "We are live in" home.
+   
     return Obx(
       () => controller.showServiceable.value
           ? ServiceableHome(controller: controller)
@@ -52,7 +50,7 @@ class _LegacyHome extends StatelessWidget {
                     _LiveInSection(controller: controller),
                     const _ExpertsSection(),
                     const _TrustSection(),
-                    // space for the floating bottom nav bar
+                    
                     const SizedBox(height: 130),
                   ],
                 ),
@@ -65,9 +63,7 @@ class _LegacyHome extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Header: "Location v"  (tap -> location screen)
-// ---------------------------------------------------------------------------
+
 class _LocationHeader extends StatelessWidget {
   final HomeController controller;
 
@@ -140,7 +136,7 @@ class _LocationHeader extends StatelessWidget {
   }
 }
 
-/// Gift icon (top right) with the reward amount below. Opens Refer & Earn.
+
 class _GiftButton extends StatelessWidget {
   final VoidCallback onTap;
 
@@ -210,9 +206,7 @@ class _GiftButton extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Hero: "We're not live in your area yet" + Notify on launch
-// ---------------------------------------------------------------------------
+
 class _NotLiveHero extends StatelessWidget {
   final HomeController controller;
 
@@ -283,8 +277,7 @@ class _NotLiveHero extends StatelessWidget {
   }
 }
 
-/// Put the 3-experts photo at assets/images/home_experts.png.
-/// Until then a simple placeholder is drawn.
+
 class _ExpertsIllustration extends StatelessWidget {
   const _ExpertsIllustration();
 
@@ -378,7 +371,7 @@ class _Avatar extends StatelessWidget {
   }
 }
 
-/// Pink "Notify on launch"  ->  grey "✓ You'll be notified"
+
 class _NotifyButton extends StatelessWidget {
   final HomeController controller;
 
@@ -426,9 +419,7 @@ class _NotifyButton extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Refer a friend card
-// ---------------------------------------------------------------------------
+
 class _ReferCard extends StatelessWidget {
   final HomeController controller;
 
@@ -517,7 +508,7 @@ class _ReferCard extends StatelessWidget {
   }
 }
 
-/// Placeholder for assets/images/refer_phones.png
+
 class _ReferArtFallback extends StatelessWidget {
   const _ReferArtFallback();
 
@@ -569,9 +560,7 @@ class _Coin extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "We are live in": cities (scroll left/right) + areas of the selected city
-// ---------------------------------------------------------------------------
+
 class _LiveInSection extends StatelessWidget {
   final HomeController controller;
 
@@ -623,7 +612,7 @@ class _LiveInSection extends StatelessWidget {
             final city = controller.currentCity;
             final columns = (city.areas.length / 3).ceil();
             return ListView.builder(
-              key: ValueKey(city.name), // resets scroll when city changes
+              key: ValueKey(city.name),
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 21),
               itemCount: columns,
@@ -756,9 +745,7 @@ class _AreaChip extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "One Expert who can do it all" (3 x 2 grid)
-// ---------------------------------------------------------------------------
+
 class _Service {
   final String title;
   final String asset;
@@ -773,37 +760,37 @@ class _ExpertsSection extends StatelessWidget {
 
   static const _services = [
     _Service(
-      'House Cleaning',
+      'house_cleaning',
       'assets/images/everyday_cleaning.png',
       Icons.cleaning_services_rounded,
       [Color(0xFFE9ECEE), Color(0xFFA5ADB3)],
     ),
     _Service(
-      'Dusting & Wiping',
+      'dusting_wiping',
       'assets/images/dusting.png',
       Icons.cleaning_services_outlined,
       [Color(0xFFF1EDE6), Color(0xFFB9AE9C)],
     ),
     _Service(
-      'Bathroom Cleaning',
+      'bathroom_cleaning',
       'assets/images/service_bathroom.png',
       Icons.bathtub_rounded,
       [Color(0xFFEFF3F5), Color(0xFFB8C4CC)],
     ),
     _Service(
-      'Wash, Fold & Arrange',
+      'wash_fold_arrange',
       'assets/images/service_laundry.png',
       Icons.local_laundry_service_rounded,
       [Color(0xFFF3E9D9), Color(0xFFC9AE86)],
     ),
     _Service(
-      'Cleaning Dishes',
+      'cleaning_dishes',
       'assets/images/service_dishes.png',
       Icons.wash_rounded,
       [Color(0xFFE6E9EC), Color(0xFF9AA3AB)],
     ),
     _Service(
-      'And many more',
+      'and_many_more',
       'assets/images/service_more.png',
       Icons.more_horiz_rounded,
       [Color(0xFFEDEFF1), Color(0xFFA9B1B8)],
@@ -898,7 +885,7 @@ class _ServiceCell extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            item.title,
+            item.title.tr,
             textAlign: TextAlign.center,
             maxLines: 2,
             style: AppTextStyle.size16MediumAppBlackText.copyWith(
@@ -912,9 +899,7 @@ class _ServiceCell extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "Experts Vetted for Quality"
-// ---------------------------------------------------------------------------
+
 class _TrustSection extends StatelessWidget {
   const _TrustSection();
 
