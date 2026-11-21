@@ -72,6 +72,87 @@ class Utils {
   }
 
   // ---------------------------------------------------------------------------
+  // Wallet
+  // ---------------------------------------------------------------------------
+  int getWalletBalance() {
+    final v = getBox('wallet_balance');
+    return v != null ? int.tryParse(v.toString()) ?? 0 : 0;
+  }
+
+  int getWalletCash() {
+    final v = getBox('wallet_cash');
+    return v != null ? int.tryParse(v.toString()) ?? 0 : 0;
+  }
+
+  int getWalletBonus() {
+    final v = getBox('wallet_bonus');
+    return v != null ? int.tryParse(v.toString()) ?? 0 : 0;
+  }
+
+  List<Map<String, dynamic>> getWalletTransactions() {
+    final raw = getBox('wallet_transactions');
+    final list = <Map<String, dynamic>>[];
+    if (raw is List) {
+      for (final e in raw) {
+        if (e is Map) list.add(Map<String, dynamic>.from(e));
+      }
+    }
+    return list;
+  }
+
+  void addWalletTransaction({
+    required int amount,
+    required String type, // 'credit' or 'debit'
+    required String title,
+    required String method,
+    int bonus = 0,
+    String status = 'Success', // 'Success', 'Processing', 'Failed'
+  }) {
+    if (status == 'Success') {
+      final cash = getWalletCash() + amount;
+      final b = getWalletBonus() + bonus;
+      setBox('wallet_cash', cash);
+      setBox('wallet_bonus', b);
+      setBox('wallet_balance', cash + b);
+    }
+
+    final list = getWalletTransactions();
+    final now = DateTime.now();
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final hour = now.hour % 12 == 0 ? 12 : now.hour % 12;
+    final minute = now.minute.toString().padLeft(2, '0');
+    final period = now.hour >= 12 ? 'PM' : 'AM';
+    final dateStr =
+        '${now.day} ${months[now.month - 1]} ${now.year}, $hour:$minute $period';
+
+    list.insert(0, {
+      'id': 'TXN${now.millisecondsSinceEpoch}',
+      'title': title,
+      'amount': amount,
+      'bonus': bonus,
+      'type': type,
+      'method': method,
+      'date': dateStr,
+      'timestamp': now.millisecondsSinceEpoch,
+      'status': status,
+    });
+    setBox('wallet_transactions', list);
+  }
+
+  // ---------------------------------------------------------------------------
   // Location
   // ---------------------------------------------------------------------------
   String getAddress() => _str('address');
@@ -106,8 +187,8 @@ class Utils {
         if (e is Map) list.add(Map<String, dynamic>.from(e));
       }
     }
-    // Address saved before this list existed: show it as the only entry.
-    if (list.isEmpty && getAddress().isNotEmpty) {
+    // Address saved before this list existed: show it as the only entry if not explicitly cleared.
+    if (raw == null && list.isEmpty && getAddress().isNotEmpty) {
       list.add({
         'id': 'current',
         'label': _str('address_label'),
@@ -123,7 +204,10 @@ class Utils {
 
   String getSelectedAddressId() {
     final id = _str('selected_address_id');
-    return id.isEmpty ? 'current' : id;
+    if (id.isNotEmpty) return id;
+    final saved = getSavedAddresses();
+    if (saved.isNotEmpty) return saved.first['id'].toString();
+    return '';
   }
 
   /// Adds an address and makes it the selected one.
@@ -154,9 +238,77 @@ class Utils {
     _applyAddress(item);
   }
 
+  /// Updates an existing saved address.
+  void updateSavedAddress({
+    required String id,
+    required String label,
+    required String flat,
+    required String building,
+    required String address,
+    required double latitude,
+    required double longitude,
+  }) {
+    final list = getSavedAddresses()
+        .map((e) => e['id'] == 'current' ? {...e, 'id': 'first'} : e)
+        .toList();
+    final index = list.indexWhere((e) => e['id'].toString() == id);
+    final updated = {
+      'id': id,
+      'label': label,
+      'flat': flat,
+      'building': building,
+      'address': address,
+      'lat': latitude,
+      'lng': longitude,
+    };
+    if (index >= 0) {
+      list[index] = updated;
+    } else {
+      list.add(updated);
+    }
+    setBox('saved_addresses', list);
+    if (getSelectedAddressId() == id || list.length == 1) {
+      setBox('selected_address_id', id);
+      _applyAddress(updated);
+    }
+  }
+
+  /// Deletes a saved address by its ID.
+  void deleteSavedAddress(String id) {
+    final existing = getSavedAddresses();
+    final list = existing.where((e) {
+      final eId = e['id'].toString();
+      if (eId == id) return false;
+      if ((id == 'current' || id == 'first') && (eId == 'current' || eId == 'first')) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    setBox('saved_addresses', list);
+
+    if (list.isEmpty) {
+      removeBox('selected_address_id');
+      removeBox('address');
+      removeBox('latitude');
+      removeBox('longitude');
+      removeBox('flat_no');
+      removeBox('building_name');
+      removeBox('address_label');
+      setBox('is_serviceable', false);
+    } else {
+      final currentSelected = getSelectedAddressId();
+      if (currentSelected == id ||
+          (id == 'current' && currentSelected == 'first') ||
+          (id == 'first' && currentSelected == 'current')) {
+        selectSavedAddress(list.first['id'].toString());
+      }
+    }
+  }
+
   void selectSavedAddress(String id) {
     final item = getSavedAddresses().firstWhere(
-      (e) => e['id'] == id,
+      (e) => e['id'].toString() == id.toString(),
       orElse: () => <String, dynamic>{},
     );
     if (item.isEmpty) return;
@@ -197,6 +349,35 @@ class Utils {
         .toList();
     if (parts.isEmpty) return (title: '', subtitle: '');
     return (title: parts.first, subtitle: parts.skip(1).join(', '));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Bookings (My Bookings)
+  // ---------------------------------------------------------------------------
+  List<Map<String, dynamic>> getBookings() {
+    final raw = getBox('user_bookings');
+    final list = <Map<String, dynamic>>[];
+    if (raw is List) {
+      for (final e in raw) {
+        if (e is Map) list.add(Map<String, dynamic>.from(e));
+      }
+    }
+    return list;
+  }
+
+  void addBooking(Map<String, dynamic> booking) {
+    final list = getBookings();
+    list.insert(0, booking);
+    setBox('user_bookings', list);
+  }
+
+  void updateBookingStatus(String id, String status) {
+    final list = getBookings();
+    final idx = list.indexWhere((e) => e['id'] == id);
+    if (idx != -1) {
+      list[idx]['status'] = status;
+      setBox('user_bookings', list);
+    }
   }
 
   // ---------------------------------------------------------------------------

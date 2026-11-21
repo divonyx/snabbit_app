@@ -17,6 +17,12 @@ abstract class Routes {
   static const ADDRESS_DETAILS = _Paths.ADDRESS_DETAILS;
   static const HOME_DETAILS = _Paths.HOME_DETAILS;
   static const WALLET = _Paths.WALLET;
+  static const ADD_MONEY = _Paths.ADD_MONEY;
+  static const PAYMENT_OPTIONS = _Paths.PAYMENT_OPTIONS;
+  static const WALLETS_PAYMENT = _Paths.WALLETS_PAYMENT;
+  static const PAY_LATER = _Paths.PAY_LATER;
+  static const NET_BANKING = _Paths.NET_BANKING;
+  static const SCAN_CARD = _Paths.SCAN_CARD;
   static const HELP_AND_SUPPORT = _Paths.HELP_AND_SUPPORT;
   static const MANAGE_ACCOUNT = _Paths.MANAGE_ACCOUNT;
   static const ALL_OFFERS = _Paths.ALL_OFFERS;
@@ -26,6 +32,8 @@ abstract class Routes {
   static const REFUND_STATUS = _Paths.REFUND_STATUS;
   static const SCHEDULE = _Paths.SCHEDULE;
   static const FAQ_SEARCH = _Paths.FAQ_SEARCH;
+  static const BOOKING_CHECKOUT = _Paths.BOOKING_CHECKOUT;
+  static const BOOKING_FAILED = _Paths.BOOKING_FAILED;
 }
 
 abstract class _Paths {
@@ -45,6 +53,12 @@ abstract class _Paths {
   static const ADDRESS_DETAILS = '/address-details';
   static const HOME_DETAILS = '/home-details';
   static const WALLET = '/wallet';
+  static const ADD_MONEY = '/add-money';
+  static const PAYMENT_OPTIONS = '/payment-options';
+  static const WALLETS_PAYMENT = '/wallets-payment';
+  static const PAY_LATER = '/pay-later';
+  static const NET_BANKING = '/net-banking';
+  static const SCAN_CARD = '/scan-card';
   static const HELP_AND_SUPPORT = '/help-and-support';
   static const MANAGE_ACCOUNT = '/manage-account';
   static const ALL_OFFERS = '/all-offers';
@@ -54,4 +68,6 @@ abstract class _Paths {
   static const REFUND_STATUS = '/refund-status';
   static const SCHEDULE = '/schedule';
   static const FAQ_SEARCH = '/faq-search';
+  static const BOOKING_CHECKOUT = '/booking-checkout';
+  static const BOOKING_FAILED = '/booking-failed';
 }

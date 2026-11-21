@@ -152,6 +152,8 @@ class AppTranslations extends Translations {
       'no_bookings_yet': 'No bookings yet.\nMake your first booking',
       'book_now': 'Book now',
       'view_all_bookings': 'View all bookings',
+      'service_not_available_at_address':
+          "This service isn't available at your address yet",
 
       // =============================================================
       // PROFILE SCREEN
@@ -196,6 +198,11 @@ class AppTranslations extends Translations {
       'no_saved_addresses': 'No saved addresses',
       'add_address_desc':
           'Add an address to make your booking experience faster and easier.',
+      'are_you_sure_delete_address':
+          'Are you sure you want to delete this address?',
+      'yes_delete': 'Yes, delete',
+      'edit': 'Edit',
+      'delete': 'Delete',
 
       // =============================================================
       // WALLET SCREEN
@@ -207,6 +214,71 @@ class AppTranslations extends Translations {
       'add_money_coming_soon': 'Add money coming soon',
       'transactions': 'Transactions',
       'no_transactions_yet': 'No transactions yet',
+      'have_a_coupon_code': 'Have a coupon code?',
+      'add_coupon': 'Add Coupon',
+      'enter_coupon_code': 'Enter coupon code',
+      'invalid_coupon_code': 'Invalid coupon code',
+      'coupon_applied_success': 'Coupon "@code" applied successfully!',
+      'popular': 'POPULAR',
+      'payment_options': 'Payment options',
+      'to_pay': 'To Pay:',
+      'credit_debit_cards': 'Credit & Debit Cards',
+      'add_new_card': 'Add New Card',
+      'other_options': 'Other options',
+      'pay_later': 'Pay Later',
+      'net_banking': 'Net Banking',
+      'money_added_success': '₹@amount added to wallet successfully!',
+      'money_added_to_wallet': 'Money Added to Wallet',
+      'add_card': 'Add Card',
+      'card_number': 'Card Number',
+      'tap_to_scan_card_nfc': 'Tap to scan card with NFC',
+      'expiry': 'Expiry',
+      'cvv': 'CVV',
+      'pay_amount': 'Pay ₹@amount',
+      'invalid_card_number': 'Invalid card number (16 digits required)',
+      'invalid_expiry_date': 'Invalid expiry date (MM/YY)',
+      'invalid_cvv': 'Invalid CVV (3 digits)',
+      'nfc_scan_hint': 'Hold your contactless card near your phone',
+      'tap_your_card': 'Tap Your Card!',
+      'no_card_detected': 'No Card Detected!',
+      'place_device_against_card':
+          'Place the back of your device\nagainst card/NFC Reader',
+      'nfc_disclaimer':
+          '(This feature can be used only with your contactless debit/credit card. To check, look for the wi-fi symbol on your card )',
+      'allow_nfc_access': 'Allow NFC Access',
+      'nfc_permission_desc':
+          'Snabbit needs NFC permission to scan your contactless card. Please allow access to continue.',
+      'allow': 'Allow',
+      'dont_allow': "Don't Allow",
+      'wallets': 'Wallets',
+      'amazon_pay_balance': 'Amazon Pay Balance',
+      'link_account': 'Link Account',
+      'bajaj_pay': 'Bajaj Pay',
+      'mobikwik_wallet': 'Mobikwik Wallet',
+      'ola_money': 'Ola Money',
+      'paytm_wallet': 'Paytm Payments Bank Wallet',
+      'phonepe': 'PhonePe',
+      'pay_later_options': 'Pay Later Options',
+      'amazon_pay_later': 'Amazon Pay Later',
+      'pay': 'Pay',
+      'netbanking': 'Netbanking',
+      'search_banks': 'Search banks',
+      'popular_banks': 'Popular Banks',
+      'no_banks_found': 'No banks found',
+      'are_you_sure_exit': 'Are you sure you want to exit?',
+      'exit_payment_desc': "You're one step from completing payment.",
+      'exit_anyway': 'Exit anyway',
+      'stay': 'Stay',
+      'payment_failed': 'Payment failed',
+      'payment_failed_desc':
+          'If the amount was deducted from your source account, refund will be processed within 5-7 business days.',
+      'retry_payment': 'Retry payment',
+      'wallet_recharge_pending': 'Wallet recharge pending',
+      'wallet_recharge_failed': 'Wallet recharge failed',
+      'wallet_recharge_success': 'Wallet recharge successful',
+      'processing': 'Processing...',
+      'failed': 'Failed',
+      'success': 'Success',
 
       // =============================================================
       // HELP AND SUPPORT SCREEN
@@ -374,6 +446,7 @@ class AppTranslations extends Translations {
       'small_dog': 'Small Dog',
       'big_dog': 'Big Dog',
       'cat': 'Cat',
+      'booking_confirmed_success': 'Booking confirmed successfully!',
     },
 
     // Gujarati
@@ -525,6 +598,8 @@ class AppTranslations extends Translations {
       'no_bookings_yet': 'હજી સુધી કોઈ બુકિંગ નથી.\nતમારું પ્રથમ બુકિંગ કરો',
       'book_now': 'હવે બુક કરો',
       'view_all_bookings': 'બધા બુકિંગ જુઓ',
+      'service_not_available_at_address':
+          "આ સેવા હજી તમારા સરનામે ઉપલબ્ધ નથી",
 
       // =============================================================
       // PROFILE SCREEN
@@ -569,6 +644,11 @@ class AppTranslations extends Translations {
       'no_saved_addresses': 'કોઈ સાચવેલ સરનામું નથી',
       'add_address_desc':
           'તમારા બુકિંગ અનુભવને ઝડપી અને સરળ બનાવવા માટે સરનામું ઉમેરો.',
+      'are_you_sure_delete_address':
+          'શું તમે ખરેખર આ સરનામું કાઢી નાખવા માંગો છો?',
+      'yes_delete': 'હા, કાઢી નાખો',
+      'edit': 'સંપાદિત કરો',
+      'delete': 'કાઢી નાખો',
 
       // =============================================================
       // WALLET SCREEN
@@ -580,6 +660,71 @@ class AppTranslations extends Translations {
       'add_money_coming_soon': 'પૈસા ઉમેરવાની સુવિધા ટૂંક સમયમાં આવી રહી છે',
       'transactions': 'વ્યવહારો',
       'no_transactions_yet': 'હજુ સુધી કોઈ વ્યવહાર નથી',
+      'have_a_coupon_code': 'શું તમારી પાસે કૂપન કોડ છે?',
+      'add_coupon': 'કૂપન ઉમેરો',
+      'enter_coupon_code': 'કૂપન કોડ દાખલ કરો',
+      'invalid_coupon_code': 'અમાન્ય કૂપન કોડ',
+      'coupon_applied_success': 'કૂપન "@code" સફળતાપૂર્વક લાગુ થઈ!',
+      'popular': 'POPULAR',
+      'payment_options': 'ચુકવણી વિકલ્પો',
+      'to_pay': 'ચુકવવાપાત્ર:',
+      'credit_debit_cards': 'ક્રેડિટ અને ડેબિટ કાર્ડ્સ',
+      'add_new_card': 'નવું કાર્ડ ઉમેરો',
+      'other_options': 'અન્ય વિકલ્પો',
+      'pay_later': 'પે લેટર',
+      'net_banking': 'નેટ બેંકિંગ',
+      'money_added_success': 'વૉલેટમાં ₹@amount સફળતાપૂર્વક ઉમેરાયા!',
+      'money_added_to_wallet': 'વૉલેટમાં પૈસા ઉમેર્યા',
+      'add_card': 'કાર્ડ ઉમેરો',
+      'card_number': 'કાર્ડ નંબર',
+      'tap_to_scan_card_nfc': 'NFC સાથે કાર્ડ સ્કેન કરવા ટેપ કરો',
+      'expiry': 'એક્સપાયરી',
+      'cvv': 'સીવીવી',
+      'pay_amount': 'ચૂકવો ₹@amount',
+      'invalid_card_number': 'અમાન્ય કાર્ડ નંબર (16 અંક જરૂરી)',
+      'invalid_expiry_date': 'અમાન્ય એક્સપાયરી તારીખ (MM/YY)',
+      'invalid_cvv': 'અમાન્ય સીવીવી (3 અંક)',
+      'nfc_scan_hint': 'તમારા કાર્ડને ફોન નજીક લાવો',
+      'tap_your_card': 'તમારું કાર્ડ ટેપ કરો!',
+      'no_card_detected': 'કોઈ કાર્ડ મળ્યું નથી!',
+      'place_device_against_card':
+          'તમારા ડિવાઇસની પાછળનો ભાગ\nકાર્ડ/NFC રીડર સામે રાખો',
+      'nfc_disclaimer':
+          '(આ સુવિધા ફક્ત તમારા કોન્ટેક્ટલેસ ડેબિટ/ક્રેડિટ કાર્ડ સાથે વાપરી શકાય છે. ચકાસવા માટે, તમારા કાર્ડ પર વાઇ-ફાઇ સિમ્બોલ જુઓ )',
+      'allow_nfc_access': 'NFC ઍક્સેસની પરવાનગી આપો',
+      'nfc_permission_desc':
+          'સ્નેબિટને તમારા કાર્ડને સ્કેન કરવા માટે NFC પરવાનગીની જરૂર છે. કૃપા કરીને ચાલુ રાખવા પરવાનગી આપો.',
+      'allow': 'પરવાનગી આપો',
+      'dont_allow': 'પરવાનગી ન આપો',
+      'wallets': 'Wallets',
+      'amazon_pay_balance': 'Amazon Pay Balance',
+      'link_account': 'Link Account',
+      'bajaj_pay': 'Bajaj Pay',
+      'mobikwik_wallet': 'Mobikwik Wallet',
+      'ola_money': 'Ola Money',
+      'paytm_wallet': 'Paytm Payments Bank Wallet',
+      'phonepe': 'PhonePe',
+      'pay_later_options': 'Pay Later Options',
+      'amazon_pay_later': 'Amazon Pay Later',
+      'pay': 'Pay',
+      'netbanking': 'Netbanking',
+      'search_banks': 'Search banks',
+      'popular_banks': 'Popular Banks',
+      'no_banks_found': 'કોઈ બેંક મળી નથી',
+      'are_you_sure_exit': 'Are you sure you want to exit?',
+      'exit_payment_desc': "You're one step from completing payment.",
+      'exit_anyway': 'Exit anyway',
+      'stay': 'Stay',
+      'payment_failed': 'Payment failed',
+      'payment_failed_desc':
+          'If the amount was deducted from your source account, refund will be processed within 5-7 business days.',
+      'retry_payment': 'Retry payment',
+      'wallet_recharge_pending': 'Wallet recharge pending',
+      'wallet_recharge_failed': 'Wallet recharge failed',
+      'wallet_recharge_success': 'Wallet recharge successful',
+      'processing': 'Processing...',
+      'failed': 'Failed',
+      'success': 'Success',
 
       // =============================================================
       // HELP AND SUPPORT SCREEN
@@ -747,6 +892,7 @@ class AppTranslations extends Translations {
       'small_dog': 'નાનો કૂતરો',
       'big_dog': 'મોટો કૂતરો',
       'cat': 'બિલાડી',
+      'booking_confirmed_success': 'બુકિંગ સફળતાપૂર્વક કન્ફર્મ થયું!',
     },
   };
 }

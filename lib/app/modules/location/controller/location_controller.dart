@@ -46,6 +46,9 @@ class LocationController extends GetxController {
 
   bool fromHome = false;
   bool addAddress = false;
+  bool isEditing = false;
+  String? editAddressId;
+  Map<String, dynamic>? editItem;
 
   /// "Current Location" was tapped on the search screen: jump to GPS.
   bool _useGps = false;
@@ -57,6 +60,11 @@ class LocationController extends GetxController {
     fromHome = args is Map && args['fromHome'] == true;
     addAddress = args is Map && args['addAddress'] == true;
     _useGps = args is Map && args['useGps'] == true;
+    isEditing = args is Map && args['isEditing'] == true;
+    editAddressId = args is Map ? args['editAddressId']?.toString() : null;
+    if (args is Map && args['editItem'] is Map) {
+      editItem = Map<String, dynamic>.from(args['editItem']);
+    }
 
     // Start point: the place picked on the search screen, else saved location.
     double? lat = args is Map ? (args['lat'] as num?)?.toDouble() : null;
@@ -69,7 +77,55 @@ class LocationController extends GetxController {
       _hasSavedLocation = true;
       initialCenter = LatLng(lat, lng);
       _center = initialCenter;
+      if (args is Map && args['address'] != null) {
+        address.value = args['address'].toString();
+      }
     }
+  }
+
+  Future<void> onSearchTap() async {
+    final res = await Get.toNamed(
+      Routes.LOCATION,
+      arguments: {
+        'fromHome': fromHome,
+        'addAddress': addAddress,
+        'isEditing': isEditing,
+        'editAddressId': editAddressId,
+        'editItem': editItem,
+        'forSearch': true,
+      },
+    );
+    if (res is Map) {
+      if (res['useGps'] == true) {
+        useCurrentLocation();
+      } else if (res['lat'] != null && res['lng'] != null) {
+        final lat = (res['lat'] as num).toDouble();
+        final lng = (res['lng'] as num).toDouble();
+        final addr = (res['address'] ?? '').toString();
+        final t = (res['title'] ?? '').toString();
+        _hasSavedLocation = true;
+        if (addr.isNotEmpty) address.value = addr;
+        if (t.isNotEmpty && editItem != null) {
+          editItem!['building'] = t;
+        }
+        _moveTo(LatLng(lat, lng));
+      }
+    }
+  }
+
+  String get displayTitle {
+    if (isMoving.value) return 'move_pin'.tr;
+    final b = (editItem?['building'] ?? '').toString().trim();
+    if (b.isNotEmpty && (address.value.isEmpty || address.value.contains(b))) {
+      return b;
+    }
+    if (address.value.isNotEmpty) {
+      final split = address.value.split(',');
+      return split.first.trim();
+    }
+    final l = (editItem?['label'] ?? '').toString().trim();
+    if (l.isNotEmpty) return l;
+    return 'move_pin'.tr;
   }
 
   Timer? _moveDebounce;
@@ -313,6 +369,9 @@ class LocationController extends GetxController {
         'lng': _center.longitude,
         'fromHome': fromHome,
         'addAddress': addAddress,
+        'isEditing': isEditing,
+        'editAddressId': editAddressId,
+        'editItem': editItem,
       },
     );
   }

@@ -7,6 +7,7 @@ import '../../../routes/app_pages.dart';
 import '../view/instant_sheet.dart';
 import '../view/one_time_offer_sheet.dart';
 import '../view/schedule_sheet.dart';
+import '../view/serviceable_home_view.dart';
 
 class HomeCity {
   final String name;
@@ -269,10 +270,30 @@ class HomeController extends GetxController {
 
   String get _notifyKey => address.value.isEmpty ? 'unknown' : address.value;
 
+  bool _hasOpenedSavedSheetFromArgs = false;
+
   @override
   void onInit() {
     super.onInit();
     _loadLocation();
+    _checkOpenSavedSheet();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    _checkOpenSavedSheet();
+  }
+
+  void _checkOpenSavedSheet() {
+    if (_hasOpenedSavedSheetFromArgs) return;
+    final args = Get.arguments;
+    if (args is Map && args['openSavedAddressSheet'] == true) {
+      _hasOpenedSavedSheetFromArgs = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showSavedAddressSheet(this);
+      });
+    }
   }
 
   void _loadLocation() {
@@ -283,10 +304,14 @@ class HomeController extends GetxController {
     selectedAddressId.value = Utils().getSelectedAddressId();
     addressSubtitle.value = lines.subtitle;
 
-    isServiceable.value = Utils().getBox('is_serviceable') == true;
-    showServiceable.value = isServiceable.value;
+    final serviceable = address.value.isNotEmpty && ServiceArea.isServiceable(address.value);
+    isServiceable.value = serviceable;
+    showServiceable.value = serviceable;
+    Utils().setBox('is_serviceable', serviceable);
     isNotified.value = Utils().getBox('notify_address') == _notifyKey;
   }
+
+  void loadLocation() => _loadLocation();
 
   Future<void> openLocation() async {
     await Get.toNamed(Routes.LOCATION, arguments: {'fromHome': true});
@@ -308,10 +333,6 @@ class HomeController extends GetxController {
 
   void selectAddress(String id) {
     Utils().selectSavedAddress(id);
-    Utils().setBox(
-      'is_serviceable',
-      ServiceArea.isServiceable(Utils().getAddress()),
-    );
     _loadLocation();
     Get.back();
   }
@@ -321,6 +342,27 @@ class HomeController extends GetxController {
     Get.toNamed(
       Routes.LOCATION,
       arguments: {'fromHome': true, 'addAddress': true},
+    );
+  }
+
+  void deleteAddress(String id) {
+    Utils().deleteSavedAddress(id);
+    _loadLocation();
+  }
+
+  void editAddress(Map<String, dynamic> item) {
+    Get.back();
+    Get.toNamed(
+      Routes.LOCATION_MAP,
+      arguments: {
+        'fromHome': true,
+        'isEditing': true,
+        'editAddressId': item['id'],
+        'editItem': item,
+        'address': item['address'],
+        'lat': item['lat'],
+        'lng': item['lng'],
+      },
     );
   }
 

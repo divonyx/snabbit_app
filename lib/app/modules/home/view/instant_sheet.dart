@@ -5,6 +5,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/theme/app_colors.dart';
+import '../../../../reusability/utils/utils.dart';
+import '../../../routes/app_pages.dart';
 import 'one_time_offer_sheet.dart';
 
 class InstantDuration {
@@ -431,7 +433,7 @@ class _InstantSheetState extends State<InstantSheet> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '₹${selectedItem.price}',
+                                '₹${selectedItem.price + (_starterPackAdded ? 99 : 0)}',
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 24,
                                   fontWeight: FontWeight.w800,
@@ -452,8 +454,22 @@ class _InstantSheetState extends State<InstantSheet> {
                             child: GestureDetector(
                               onTap: () {
                                 Navigator.pop(context);
-                                AppSnackbar.success(
-                                  'Instant booking confirmed for ${selectedItem.label}!',
+                                final addr = Utils().getAddressLines();
+                                final fullAddr = Utils().getAddress();
+
+                                Get.toNamed(
+                                  Routes.BOOKING_CHECKOUT,
+                                  arguments: {
+                                    'date': 'Today',
+                                    'slot': 'in 8 min',
+                                    'durationLabel': selectedItem.label,
+                                    'servicePrice': selectedItem.price.toDouble(),
+                                    'originalPrice': selectedItem.originalPrice.toDouble(),
+                                    'starterPackAdded': _starterPackAdded,
+                                    'addressTitle': addr.title.isEmpty ? 'home' : addr.title,
+                                    'addressSubtitle': addr.subtitle.isEmpty ? '1b, xxx' : addr.subtitle,
+                                    'fullAddress': fullAddr,
+                                  },
                                 );
                               },
                               child: Container(

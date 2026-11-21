@@ -79,7 +79,7 @@ class _LocationHeader extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: InkWell(
-                onTap: controller.openLocation,
+                onTap: () => showSavedAddressSheet(controller),
                 borderRadius: BorderRadius.circular(8),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),

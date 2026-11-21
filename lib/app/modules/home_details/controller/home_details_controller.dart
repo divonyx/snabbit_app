@@ -41,6 +41,36 @@ class HomeDetailsController extends GetxController {
   final hasPets = false.obs;
   final selectedPet = ''.obs;
 
+  bool openSavedAddressSheet = false;
+
+  @override
+  void onInit() {
+    super.onInit();
+    final args = Get.arguments;
+    openSavedAddressSheet = args is Map &&
+        (args['openSavedAddressSheet'] == true ||
+            args['isEditing'] == true ||
+            args['fromHome'] == true ||
+            args['addAddress'] == true);
+
+    final existing = Utils().getBox('home_details');
+    if (existing is Map) {
+      final s = (existing['size'] ?? '').toString();
+      final idx = sizes.indexWhere((e) => e.label == s);
+      if (idx >= 0) {
+        selectedSize.value = idx;
+        residents.value =
+            (existing['residents'] as num?)?.toInt() ?? sizes[idx].residents;
+        bathrooms.value =
+            (existing['bathrooms'] as num?)?.toInt() ?? sizes[idx].bathrooms;
+        balconies.value =
+            (existing['balconies'] as num?)?.toInt() ?? sizes[idx].balconies;
+        hasPets.value = existing['pets'] == true;
+        selectedPet.value = (existing['pet'] ?? '').toString();
+      }
+    }
+  }
+
   bool get canContinue => selectedSize.value >= 0;
 
   void onBack() => Get.back();
@@ -88,5 +118,8 @@ class HomeDetailsController extends GetxController {
     _finish();
   }
 
-  void _finish() => Get.offAllNamed(Routes.DASHBOARD);
+  void _finish() => Get.offAllNamed(
+    Routes.DASHBOARD,
+    arguments: {'openSavedAddressSheet': openSavedAddressSheet},
+  );
 }

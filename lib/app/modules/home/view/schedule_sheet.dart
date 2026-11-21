@@ -6,6 +6,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
+import '../../../../reusability/utils/utils.dart';
+import '../../../routes/app_pages.dart';
 import 'one_time_offer_sheet.dart';
 
 class DurationOption {
@@ -1011,8 +1013,23 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                     onTap: canContinue
                         ? () {
                             Navigator.pop(context);
-                            AppSnackbar.success(
-                              'Scheduled for ${_dates[_selectedDateIndex!]} at $_selectedSlot',
+                            final addr = Utils().getAddressLines();
+                            final fullAddr = Utils().getAddress();
+                            final selectedDur = _durations[_selectedDurationIndex!];
+
+                            Get.toNamed(
+                              Routes.BOOKING_CHECKOUT,
+                              arguments: {
+                                'date': _dates[_selectedDateIndex!],
+                                'slot': _selectedSlot,
+                                'durationLabel': selectedDur.label,
+                                'servicePrice': (_selectedDurationIndex == 0 ? 89.0 : selectedDur.price.toDouble()),
+                                'originalPrice': selectedDur.originalPrice.toDouble(),
+                                'starterPackAdded': _starterPackAdded,
+                                'addressTitle': addr.title.isEmpty ? 'home' : addr.title,
+                                'addressSubtitle': addr.subtitle.isEmpty ? '1b, xxx' : addr.subtitle,
+                                'fullAddress': fullAddr,
+                              },
                             );
                           }
                         : null,

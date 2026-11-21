@@ -20,6 +20,9 @@ class AddressDetailsController extends GetxController {
   double lng = 0;
   bool fromHome = false;
   bool addAddress = false;
+  bool isEditing = false;
+  String? editAddressId;
+  Map<String, dynamic>? editItem;
   String city = '';
 
   bool get canConfirm {
@@ -40,8 +43,36 @@ class AddressDetailsController extends GetxController {
       lng = (args['lng'] as num?)?.toDouble() ?? 0;
       fromHome = args['fromHome'] == true;
       addAddress = args['addAddress'] == true;
+      isEditing = args['isEditing'] == true;
+      editAddressId = args['editAddressId']?.toString();
+      if (args['editItem'] is Map) {
+        editItem = Map<String, dynamic>.from(args['editItem']);
+      }
     }
     city = ServiceArea.cityOf(address);
+
+    if (isEditing && editItem != null) {
+      final f = (editItem!['flat'] ?? '').toString();
+      final b = (editItem!['building'] ?? '').toString();
+      final l = (editItem!['label'] ?? '').toString();
+
+      flatController.text = f;
+      flat.value = f;
+
+      buildingController.text = b;
+      building.value = b;
+
+      final lower = l.toLowerCase();
+      if (lower == 'home') {
+        saveAs.value = 'home';
+      } else if (lower == 'friends' || lower == 'friend') {
+        saveAs.value = 'friends';
+      } else if (l.isNotEmpty) {
+        saveAs.value = 'other';
+        labelController.text = l;
+        label.value = l;
+      }
+    }
   }
 
   void onBack() => Get.back();
@@ -55,12 +86,37 @@ class AddressDetailsController extends GetxController {
     FocusManager.instance.primaryFocus?.unfocus();
 
     final utils = Utils();
+    final chosenLabel = switch (saveAs.value) {
+      'home' => 'Home',
+      'friends' => 'Friends',
+      _ => label.value.trim(),
+    };
+
+    if (isEditing) {
+      utils.updateSavedAddress(
+        id: editAddressId ?? (editItem?['id']?.toString() ?? 'first'),
+        label: chosenLabel,
+        flat: flat.value.trim(),
+        building: building.value.trim(),
+        address: address,
+        latitude: lat,
+        longitude: lng,
+      );
+      utils.setBox('is_serviceable', true);
+      Get.toNamed(
+        Routes.HOME_DETAILS,
+        arguments: {
+          'fromHome': fromHome,
+          'addAddress': addAddress,
+          'isEditing': isEditing,
+          'openSavedAddressSheet': true,
+        },
+      );
+      return;
+    }
+
     utils.addSavedAddress(
-      label: switch (saveAs.value) {
-        'home' => 'Home',
-        'friends' => 'Friends',
-        _ => label.value.trim(),
-      },
+      label: chosenLabel,
       flat: flat.value.trim(),
       building: building.value.trim(),
       address: address,
@@ -70,12 +126,15 @@ class AddressDetailsController extends GetxController {
     utils.setBox('is_serviceable', true);
     // TODO: send the address to the API here.
 
-    if (addAddress || fromHome) {
-      Get.offAllNamed(Routes.DASHBOARD);
-      return;
-    }
-
-    Get.offAllNamed(Routes.REGISTER_SUCCESS);
+    Get.toNamed(
+      Routes.HOME_DETAILS,
+      arguments: {
+        'fromHome': fromHome,
+        'addAddress': addAddress,
+        'isEditing': isEditing,
+        'openSavedAddressSheet': fromHome || addAddress,
+      },
+    );
   }
 
   @override

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../controller/wallet_controller.dart';
 
@@ -132,7 +131,7 @@ class WalletView extends GetView<WalletController> {
                         const SizedBox(height: 12),
                         Obx(
                           () => Text(
-                            '₹${controller.balance.value}',
+                            '₹${controller.cash.value}',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -182,12 +181,14 @@ class WalletView extends GetView<WalletController> {
                           ],
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          '₹0',
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF1E293B),
+                        Obx(
+                          () => Text(
+                            '₹${controller.bonus.value}',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF1E293B),
+                            ),
                           ),
                         ),
                       ],
@@ -204,9 +205,7 @@ class WalletView extends GetView<WalletController> {
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: () {
-                  AppSnackbar.info('add_money_coming_soon'.tr);
-                },
+                onPressed: controller.onAddMoney,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.appPrimaryColor,
                   elevation: 0,
@@ -237,29 +236,217 @@ class WalletView extends GetView<WalletController> {
               ),
             ),
 
-            const SizedBox(height: 48),
+            const SizedBox(height: 16),
 
-            // Empty state illustration & text
-            Center(
-              child: Column(
-                children: [
-                  const _WalletEmptyIllustration(),
-                  const SizedBox(height: 22),
-                  Text(
-                    'no_transactions_yet'.tr,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF1E293B),
-                    ),
+            // Transactions List or Empty state
+            Obx(() {
+              if (controller.transactions.isEmpty) {
+                return Center(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 32),
+                      const _WalletEmptyIllustration(),
+                      const SizedBox(height: 22),
+                      Text(
+                        'no_transactions_yet'.tr,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 40),
+                    ],
                   ),
-                ],
-              ),
-            ),
+                );
+              }
+
+              return ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: controller.transactions.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  final item = controller.transactions[index];
+                  return _TransactionItem(item: item);
+                },
+              );
+            }),
 
             const SizedBox(height: 40),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TransactionItem extends StatelessWidget {
+  final Map<String, dynamic> item;
+
+  const _TransactionItem({required this.item});
+
+  String _formatRelativeTime(dynamic timestamp, String fallback) {
+    if (timestamp is int) {
+      final diff = DateTime.now().difference(
+        DateTime.fromMillisecondsSinceEpoch(timestamp),
+      );
+      if (diff.inSeconds < 60) return 'Just now';
+      if (diff.inMinutes < 60) {
+        return '${diff.inMinutes} minute${diff.inMinutes > 1 ? 's' : ''} ago';
+      }
+      if (diff.inHours < 24) {
+        return '${diff.inHours} hour${diff.inHours > 1 ? 's' : ''} ago';
+      }
+      if (diff.inDays < 7) {
+        return '${diff.inDays} day${diff.inDays > 1 ? 's' : ''} ago';
+      }
+    }
+    return fallback;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = item['amount'] ?? 0;
+    final bonus = (item['bonus'] as num?)?.toInt() ?? 0;
+    final isCredit = item['type'] != 'debit';
+    final title = (item['title'] ?? 'money_added_to_wallet'.tr).toString();
+    final date = (item['date'] ?? '').toString();
+    final status = (item['status'] ?? 'Success').toString();
+    final timestamp = item['timestamp'];
+
+    final isProcessing = status.toLowerCase() == 'processing';
+    final isFailed = status.toLowerCase() == 'failed';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFF1F5F9)),
+      ),
+      child: Row(
+        children: [
+          if (isProcessing)
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFBEB),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFFDE68A)),
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.error_outline_rounded,
+                  color: Color(0xFFD97706),
+                  size: 22,
+                ),
+              ),
+            )
+          else if (isFailed)
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.close_rounded,
+                  color: Color(0xFF94A3B8),
+                  size: 20,
+                ),
+              ),
+            )
+          else
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: isCredit
+                    ? const Color(0xFFDCFCE7)
+                    : const Color(0xFFFEE2E2),
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Icon(
+                  isCredit
+                      ? Icons.arrow_downward_rounded
+                      : Icons.arrow_upward_rounded,
+                  color: isCredit
+                      ? const Color(0xFF16A34A)
+                      : const Color(0xFFEF4444),
+                  size: 20,
+                ),
+              ),
+            ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF1E293B),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  _formatRelativeTime(timestamp, date),
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF64748B),
+                  ),
+                ),
+                if (bonus > 0 && !isFailed) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    '+₹$bonus Bonus included',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF9333EA),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${isCredit ? '+ ' : '- '}₹$amount',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF1E293B),
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                status,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: isProcessing
+                      ? const Color(0xFFD97706)
+                      : isFailed
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF16A34A),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -290,7 +477,10 @@ class _WalletEmptyIllustration extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFCBD5E1), width: 1.5),
+                  border: Border.all(
+                    color: const Color(0xFFCBD5E1),
+                    width: 1.5,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.04),
@@ -322,7 +512,10 @@ class _WalletEmptyIllustration extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFCBD5E1), width: 1.5),
+                  border: Border.all(
+                    color: const Color(0xFFCBD5E1),
+                    width: 1.5,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.04),

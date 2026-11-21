@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../reusability/shared/app_button.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
 import '../../../../reusability/utils/utils.dart';
@@ -2251,6 +2252,103 @@ void showSavedAddressSheet(HomeController controller) {
   );
 }
 
+void showDeleteAddressConfirmationSheet({
+  required BuildContext context,
+  required VoidCallback onConfirmDelete,
+}) {
+  Get.bottomSheet(
+    Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Center(
+              child: Container(
+                width: 44,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE2E8F0),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'are_you_sure_delete_address'.tr,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 16.5,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF1E293B),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.back();
+                      onConfirmDelete();
+                    },
+                    child: Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppColors.appPrimaryColor,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'yes_delete'.tr,
+                        style: GoogleFonts.plusJakartaSans(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => Get.back(),
+                    child: Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF1F5F9),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'no'.tr,
+                        style: GoogleFonts.plusJakartaSans(
+                          color: const Color(0xFF1E293B),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+  );
+}
+
 class _SavedAddressSheet extends StatelessWidget {
   final HomeController controller;
 
@@ -2258,7 +2356,7 @@ class _SavedAddressSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final maxH = MediaQuery.of(context).size.height * 0.75;
+    final maxH = MediaQuery.of(context).size.height * 0.85;
     return Container(
       constraints: BoxConstraints(maxHeight: maxH),
       decoration: const BoxDecoration(
@@ -2267,87 +2365,129 @@ class _SavedAddressSheet extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 28, 20, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'saved_address'.tr,
-                      style: AppTextStyle.size24BoldAppBlackText.copyWith(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: controller.onAddAddress,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: const Color(0xFFE6E6E6),
-                          width: 1.5,
+        child: Obx(() {
+          final items = controller.savedAddresses.toList();
+          final selected = controller.selectedAddressId.value;
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 28, 20, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'saved_address'.tr,
+                        style: AppTextStyle.size24BoldAppBlackText.copyWith(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.add_rounded,
-                            size: 20,
-                            color: AppColors.iconGrey,
+                    ),
+                    GestureDetector(
+                      onTap: controller.onAddAddress,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: const Color(0xFFE6E6E6),
+                            width: 1.5,
                           ),
-                          const SizedBox(width: 6),
-                          Text(
-                            'add_address'.tr,
-                            style: AppTextStyle.size16MediumAppBlackText
-                                .copyWith(fontWeight: FontWeight.w500),
-                          ),
-                        ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.add_rounded,
+                              size: 20,
+                              color: AppColors.iconGrey,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              'add_address'.tr,
+                              style: AppTextStyle.size16MediumAppBlackText
+                                  .copyWith(fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Flexible(
-              child: Obx(() {
-                final items = controller.savedAddresses.toList();
-                final selected = controller.selectedAddressId.value;
-                return ListView.builder(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(22, 12, 18, 24),
-                  itemCount: items.length,
-                  itemBuilder: (_, i) => _AddressTile(
-                    item: items[i],
-                    selected: items[i]['id'] == selected,
-                    onTap: () =>
-                        controller.selectAddress(items[i]['id'].toString()),
+              if (items.isEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 28),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const _EmptySavedAddressIllustration(),
+                      const SizedBox(height: 24),
+                      Text(
+                        'no_saved_addresses'.tr,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'add_address_desc'.tr,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 14.5,
+                          color: const Color(0xFF64748B),
+                          fontWeight: FontWeight.w400,
+                          height: 1.4,
+                        ),
+                      ),
+                      const SizedBox(height: 36),
+                      AppButton(
+                        text: 'add_address'.tr,
+                        onPressed: controller.onAddAddress,
+                      ),
+                    ],
                   ),
-                );
-              }),
-            ),
-          ],
-        ),
+                ),
+              ] else ...[
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(22, 12, 18, 24),
+                    itemCount: items.length,
+                    itemBuilder: (ctx, i) => _AddressTile(
+                      controller: controller,
+                      item: items[i],
+                      selected: items[i]['id'].toString() == selected,
+                      onTap: () =>
+                          controller.selectAddress(items[i]['id'].toString()),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
+        }),
       ),
     );
   }
 }
 
 class _AddressTile extends StatelessWidget {
+  final HomeController controller;
   final Map<String, dynamic> item;
   final bool selected;
   final VoidCallback onTap;
 
   const _AddressTile({
+    required this.controller,
     required this.item,
     required this.selected,
     required this.onTap,
@@ -2451,23 +2591,115 @@ class _AddressTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-
-            Container(
-              width: 36,
-              height: 36,
-              margin: const EdgeInsets.only(top: 12),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFE6E6E6), width: 1.5),
+            PopupMenuButton<String>(
+              tooltip: '',
+              padding: EdgeInsets.zero,
+              elevation: 6,
+              shadowColor: Colors.black.withValues(alpha: 0.18),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
-              child: const Icon(
-                Icons.more_horiz_rounded,
-                size: 20,
-                color: AppColors.appTextDark,
+              color: Colors.white,
+              surfaceTintColor: Colors.white,
+              offset: const Offset(-10, 42),
+              onSelected: (value) {
+                if (value == 'edit') {
+                  controller.editAddress(item);
+                } else if (value == 'delete') {
+                  showDeleteAddressConfirmationSheet(
+                    context: context,
+                    onConfirmDelete: () =>
+                        controller.deleteAddress(item['id'].toString()),
+                  );
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem<String>(
+                  value: 'edit',
+                  height: 44,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.edit_outlined,
+                        size: 20,
+                        color: Color(0xFF1E293B),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        'edit'.tr,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF1E293B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const PopupMenuDivider(height: 1),
+                PopupMenuItem<String>(
+                  value: 'delete',
+                  height: 44,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.delete_outline_rounded,
+                        size: 20,
+                        color: Color(0xFFEF4444),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        'delete'.tr,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFEF4444),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              child: Container(
+                width: 36,
+                height: 36,
+                margin: const EdgeInsets.only(top: 12),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFFE6E6E6),
+                    width: 1.5,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.more_horiz_rounded,
+                  size: 20,
+                  color: AppColors.appTextDark,
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _EmptySavedAddressIllustration extends StatelessWidget {
+  const _EmptySavedAddressIllustration();
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/icons/Saved_address.png',
+      width: 130,
+      height: 130,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => Image.asset(
+        'assets/icons/saved_address.png',
+        width: 130,
+        height: 130,
+        fit: BoxFit.contain,
       ),
     );
   }

@@ -60,6 +60,11 @@ class SelectLocationController extends GetxController {
   /// "+ Add address" from the Home sheet: extra address, no home details.
   bool addAddress = false;
 
+  bool isEditing = false;
+  String? editAddressId;
+  Map<String, dynamic>? editItem;
+  bool forSearch = false;
+
   Timer? _debounce;
   int _req = 0;
 
@@ -69,6 +74,12 @@ class SelectLocationController extends GetxController {
     final args = Get.arguments;
     fromHome = args is Map && args['fromHome'] == true;
     addAddress = args is Map && args['addAddress'] == true;
+    isEditing = args is Map && args['isEditing'] == true;
+    forSearch = args is Map && args['forSearch'] == true;
+    editAddressId = args is Map ? args['editAddressId']?.toString() : null;
+    if (args is Map && args['editItem'] is Map) {
+      editItem = Map<String, dynamic>.from(args['editItem']);
+    }
   }
 
   void onBack() => Get.back();
@@ -137,14 +148,28 @@ class SelectLocationController extends GetxController {
   void selectResult(PlaceResult place) {
     searchFocus.unfocus();
 
+    if (forSearch) {
+      Get.back(result: {
+        'lat': place.latLng.latitude,
+        'lng': place.latLng.longitude,
+        'address': place.fullText,
+        'title': place.title,
+      });
+      return;
+    }
+
     if (ServiceArea.isServiceable(place.fullText)) {
       Get.toNamed(
         Routes.LOCATION_MAP,
         arguments: {
           'lat': place.latLng.latitude,
           'lng': place.latLng.longitude,
+          'address': place.fullText,
           'fromHome': fromHome,
           'addAddress': addAddress,
+          'isEditing': isEditing,
+          'editAddressId': editAddressId,
+          'editItem': editItem,
         },
       );
       return;
@@ -173,12 +198,19 @@ class SelectLocationController extends GetxController {
   /// "Current Location": the map opens and jumps to the GPS position.
   void onCurrentLocation() {
     searchFocus.unfocus();
+    if (forSearch) {
+      Get.back(result: {'useGps': true});
+      return;
+    }
     Get.toNamed(
       Routes.LOCATION_MAP,
       arguments: {
         'useGps': true,
         'fromHome': fromHome,
         'addAddress': addAddress,
+        'isEditing': isEditing,
+        'editAddressId': editAddressId,
+        'editItem': editItem,
       },
     );
   }
@@ -186,9 +218,19 @@ class SelectLocationController extends GetxController {
   /// "Locate on Map": the map opens at the saved location (or GPS).
   void onLocateOnMap() {
     searchFocus.unfocus();
+    if (forSearch) {
+      Get.back();
+      return;
+    }
     Get.toNamed(
       Routes.LOCATION_MAP,
-      arguments: {'fromHome': fromHome, 'addAddress': addAddress},
+      arguments: {
+        'fromHome': fromHome,
+        'addAddress': addAddress,
+        'isEditing': isEditing,
+        'editAddressId': editAddressId,
+        'editItem': editItem,
+      },
     );
   }
 

@@ -27,6 +27,16 @@ import '../modules/home_details/binding/home_details_binding.dart';
 import '../modules/home_details/view/home_details_view.dart';
 import '../modules/wallet/binding/wallet_binding.dart';
 import '../modules/wallet/view/wallet_view.dart';
+import '../modules/add_money/binding/add_money_binding.dart';
+import '../modules/add_money/view/add_money_view.dart';
+import '../modules/payment_options/binding/payment_options_binding.dart';
+import '../modules/payment_options/view/payment_options_view.dart';
+import '../modules/wallets_payment/binding/wallets_payment_binding.dart';
+import '../modules/wallets_payment/view/wallets_payment_view.dart';
+import '../modules/wallets_payment/view/pay_later_view.dart';
+import '../modules/net_banking/binding/net_banking_binding.dart';
+import '../modules/net_banking/view/net_banking_view.dart';
+import '../modules/scan_card/view/scan_card_view.dart';
 import '../modules/help_and_support/binding/help_and_support_binding.dart';
 import '../modules/help_and_support/view/help_and_support_view.dart';
 import '../modules/manage_account/binding/manage_account_binding.dart';
@@ -44,6 +54,10 @@ import '../modules/refund_status/view/refund_status_view.dart';
 import '../modules/schedule/binding/schedule_binding.dart';
 import '../modules/schedule/view/schedule_view.dart';
 import '../modules/help_and_support/view/faq_search_view.dart';
+import '../modules/booking_checkout/binding/booking_checkout_binding.dart';
+import '../modules/booking_checkout/view/booking_checkout_view.dart';
+import '../modules/booking_failed/binding/booking_failed_binding.dart';
+import '../modules/booking_failed/view/booking_failed_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -129,6 +143,35 @@ class AppPages {
       binding: WalletBinding(),
     ),
     GetPage(
+      name: _Paths.ADD_MONEY,
+      page: () => const AddMoneyView(),
+      binding: AddMoneyBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_OPTIONS,
+      page: () => const PaymentOptionsView(),
+      binding: PaymentOptionsBinding(),
+    ),
+    GetPage(
+      name: _Paths.WALLETS_PAYMENT,
+      page: () => const WalletsPaymentView(),
+      binding: WalletsPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAY_LATER,
+      page: () => const PayLaterView(),
+      binding: WalletsPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.NET_BANKING,
+      page: () => const NetBankingView(),
+      binding: NetBankingBinding(),
+    ),
+    GetPage(
+      name: _Paths.SCAN_CARD,
+      page: () => const ScanCardView(),
+    ),
+    GetPage(
       name: _Paths.HELP_AND_SUPPORT,
       page: () => const HelpAndSupportView(),
       binding: HelpAndSupportBinding(),
@@ -171,6 +214,16 @@ class AppPages {
     GetPage(
       name: _Paths.FAQ_SEARCH,
       page: () => const FaqSearchView(),
+    ),
+    GetPage(
+      name: _Paths.BOOKING_CHECKOUT,
+      page: () => const BookingCheckoutView(),
+      binding: BookingCheckoutBinding(),
+    ),
+    GetPage(
+      name: _Paths.BOOKING_FAILED,
+      page: () => const BookingFailedView(),
+      binding: BookingFailedBinding(),
     ),
   ];
 }

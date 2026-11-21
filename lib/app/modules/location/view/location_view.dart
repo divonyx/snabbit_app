@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/shared/app_button.dart';
 import '../../../../reusability/theme/app_colors.dart';
 import '../../../../reusability/theme/app_textstyle.dart';
@@ -24,8 +25,7 @@ class LocationView extends GetView<LocationController> {
         resizeToAvoidBottomInset: false,
         body: Column(
           children: [
-            // Map area: its rounded bottom corners make the white sheet below
-            // look like a rounded bottom sheet.
+         
             Expanded(
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(
@@ -152,12 +152,14 @@ class _CenterPin extends StatelessWidget {
                     ),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(
-                        'move_pin'.tr,
-                        maxLines: 1,
-                        style: AppTextStyle.size16SemiBoldWhiteText.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                      child: Obx(
+                        () => Text(
+                          controller.displayTitle,
+                          maxLines: 1,
+                          style: AppTextStyle.size16SemiBoldWhiteText.copyWith(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
@@ -272,7 +274,7 @@ class _SearchSection extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: GestureDetector(
-                onTap: controller.onBack,
+                onTap: controller.onSearchTap,
                 child: Container(
                   height: 56,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -445,7 +447,7 @@ class _SheetBody extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,21 +457,41 @@ class _SheetBody extends StatelessWidget {
                   const Icon(
                     Icons.location_on_rounded,
                     color: AppColors.appPrimaryColor,
-                    size: 26,
+                    size: 22,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   Text(
                     'confirm_location'.tr,
-                    style: AppTextStyle.size18MediumAppBlackText.copyWith(
+                    style: AppTextStyle.size16MediumAppBlackText.copyWith(
                       color: AppColors.appPrimaryColor,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
+              Obx(() {
+                final t = controller.displayTitle;
+                if (t.isEmpty || t == 'move_pin'.tr) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    t,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF1E1E1E),
+                    ),
+                  ),
+                );
+              }),
               SizedBox(
-                height: 44,
+                height: 42,
                 width: double.infinity,
                 child: Obx(() {
                   final String text = controller.isMoving.value
@@ -483,14 +505,14 @@ class _SheetBody extends StatelessWidget {
                     text,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyle.size16MediumAppBlackText.copyWith(
+                    style: AppTextStyle.size14RegularAppBlackText.copyWith(
                       color: AppColors.textMuted,
-                      fontWeight: FontWeight.w400,
+                      height: 1.35,
                     ),
                   );
                 }),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Obx(
                 () => AppButton(
                   text: 'confirm_location'.tr,

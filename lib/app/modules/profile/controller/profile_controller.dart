@@ -61,8 +61,9 @@ class ProfileController extends GetxController {
   }
 
   /// Opens Wallet screen
-  void onWallet() {
-    Get.toNamed(Routes.WALLET);
+  Future<void> onWallet() async {
+    await Get.toNamed(Routes.WALLET);
+    loadProfile();
   }
 
   /// Opens Manage Experts screen

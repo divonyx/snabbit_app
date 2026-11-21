@@ -59,7 +59,10 @@ class _TopBar extends StatelessWidget {
             ),
           ),
           // Back is only shown when there is a screen to go back to.
-          if (controller.fromHome)
+          if (controller.fromHome ||
+              controller.forSearch ||
+              controller.isEditing ||
+              Navigator.canPop(context))
             Align(
               alignment: Alignment.centerLeft,
               child: IconButton(
