@@ -4,7 +4,7 @@ import '../../../routes/app_pages.dart';
 
 class BookingCheckoutController extends GetxController {
   String date = 'Today';
-  String slot = '7:45 PM';
+  String slot = '12:00 PM';
   String durationLabel = '60 min';
   double servicePrice = 89.0;
   double originalServicePrice = 199.0;
@@ -27,10 +27,16 @@ class BookingCheckoutController extends GetxController {
     super.onInit();
     final args = Get.arguments;
     if (args is Map) {
-      if (args['date'] != null) date = args['date'].toString();
-      if (args['slot'] != null) slot = args['slot'].toString();
-      if (args['durationLabel'] != null) {
-        durationLabel = args['durationLabel'].toString();
+      if (args['date'] != null && args['date'].toString().trim().isNotEmpty) {
+        date = args['date'].toString().trim();
+      }
+      final s = args['slot'] ?? args['time'];
+      if (s != null && s.toString().trim().isNotEmpty) {
+        slot = s.toString().trim();
+      }
+      final d = args['durationLabel'] ?? args['duration'];
+      if (d != null && d.toString().trim().isNotEmpty) {
+        durationLabel = d.toString().trim();
       }
       if (args['servicePrice'] != null) {
         servicePrice = (num.tryParse(args['servicePrice'].toString()) ?? 89.0).toDouble();
@@ -41,14 +47,14 @@ class BookingCheckoutController extends GetxController {
       if (args['starterPackAdded'] == true) {
         isStarterPackAdded.value = true;
       }
-      if (args['addressTitle'] != null) {
-        addressTitle = args['addressTitle'].toString();
+      if (args['addressTitle'] != null && args['addressTitle'].toString().trim().isNotEmpty) {
+        addressTitle = args['addressTitle'].toString().trim();
       }
-      if (args['addressSubtitle'] != null) {
-        addressSubtitle = args['addressSubtitle'].toString();
+      if (args['addressSubtitle'] != null && args['addressSubtitle'].toString().trim().isNotEmpty) {
+        addressSubtitle = args['addressSubtitle'].toString().trim();
       }
-      if (args['fullAddress'] != null) {
-        fullAddress = args['fullAddress'].toString();
+      if (args['fullAddress'] != null && args['fullAddress'].toString().trim().isNotEmpty) {
+        fullAddress = args['fullAddress'].toString().trim();
       }
     }
     if (fullAddress.isEmpty) {
@@ -108,7 +114,9 @@ class BookingCheckoutController extends GetxController {
       'service': 'House Help',
       'date': date,
       'time': slot,
+      'slot': slot,
       'duration': durationLabel,
+      'durationLabel': durationLabel,
       'visits': '1 visit',
       'amount': totalToPay,
       'hasPro': isProSelected.value,
@@ -126,6 +134,8 @@ class BookingCheckoutController extends GetxController {
       'savings': totalSavings,
       'createdAt': DateTime.now().millisecondsSinceEpoch,
     };
+
+    Utils().setBox('active_booking_draft', bookingPayload);
 
     Get.toNamed(
       Routes.PAYMENT_OPTIONS,

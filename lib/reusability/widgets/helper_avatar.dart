@@ -14,47 +14,30 @@ class HelperAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: size,
       height: size,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F9),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.asset(
+          'assets/images/lady_my_bookings.png',
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => Image.asset(
+            'assets/images/Lady_my_bookings.png',
             width: size,
             height: size,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Color(0xFFFFF0F5),
-            ),
-            child: ClipOval(
-              child: CustomPaint(
-                painter: const _NamasteHelperPainter(),
-              ),
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => const Center(
+              child: Icon(Icons.person, color: Color(0xFF64748B)),
             ),
           ),
-          if (showClockBadge)
-            Positioned(
-              right: -1,
-              bottom: -1,
-              child: Container(
-                width: size * 0.38,
-                height: size * 0.38,
-                decoration: BoxDecoration(
-                  color: AppColors.appPrimaryColor,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 1.5),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.access_time_filled_rounded,
-                    size: size * 0.22,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }

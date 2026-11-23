@@ -846,23 +846,16 @@ class _FavoriteCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                for (int i = 0; i < 2; i++)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFE2E8F0),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.person_rounded,
-                        size: 19,
-                        color: Color(0xFF475569),
-                      ),
-                    ),
+                Image.asset(
+                  'assets/icons/persons_my_bookings.png',
+                  height: 28,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    'assets/icons/Persons_my_bookings.png',
+                    height: 28,
+                    fit: BoxFit.contain,
                   ),
+                ),
                 const Spacer(),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -1818,12 +1811,16 @@ class _IdVerificationGraphic extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  'Snabbit Expert',
-                                  style: GoogleFonts.plusJakartaSans(
-                                    fontSize: 6,
-                                    fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF1E293B),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Snabbit Expert',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 6,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFF1E293B),
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -1953,7 +1950,7 @@ class _CertificateGraphic extends StatelessWidget {
           Container(
             width: 82,
             height: 72,
-            padding: const EdgeInsets.all(5),
+            padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: const Color(0xFFFFFDF9),
               borderRadius: BorderRadius.circular(6),
@@ -1967,74 +1964,80 @@ class _CertificateGraphic extends StatelessWidget {
               ],
             ),
             child: Container(
-              padding: const EdgeInsets.all(4),
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
               decoration: BoxDecoration(
                 border: Border.all(color: const Color(0xFFEFE6D4), width: 0.8),
                 borderRadius: BorderRadius.circular(3),
               ),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.star_rounded,
-                        size: 8,
-                        color: Color(0xFFD97706),
-                      ),
-                      const SizedBox(width: 2),
-                      Text(
-                        'CERTIFICATE',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 5.5,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF78350F),
-                          letterSpacing: 0.4,
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      const Icon(
-                        Icons.star_rounded,
-                        size: 8,
-                        color: Color(0xFFD97706),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Container(
-                    height: 2,
-                    width: 50,
-                    color: const Color(0xFFCBD5E1),
-                  ),
-                  const SizedBox(height: 3),
-                  Container(
-                    height: 2,
-                    width: 40,
-                    color: const Color(0xFFE2E8F0),
-                  ),
-                  const SizedBox(height: 3),
-                  Container(
-                    height: 2,
-                    width: 44,
-                    color: const Color(0xFFE2E8F0),
-                  ),
-                  const Spacer(),
-                  Row(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.center,
+                child: SizedBox(
+                  width: 62,
+                  height: 52,
+                  child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        height: 1.5,
-                        width: 18,
-                        color: const Color(0xFF94A3B8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 6.5,
+                            color: Color(0xFFD97706),
+                          ),
+                          const SizedBox(width: 1.5),
+                          Text(
+                            'CERTIFICATE',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 5,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF78350F),
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                          const SizedBox(width: 1.5),
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 6.5,
+                            color: Color(0xFFD97706),
+                          ),
+                        ],
                       ),
                       Container(
-                        height: 1.5,
-                        width: 18,
-                        color: const Color(0xFF94A3B8),
+                        height: 2,
+                        width: 48,
+                        color: const Color(0xFFCBD5E1),
+                      ),
+                      Container(
+                        height: 2,
+                        width: 38,
+                        color: const Color(0xFFE2E8F0),
+                      ),
+                      Container(
+                        height: 2,
+                        width: 42,
+                        color: const Color(0xFFE2E8F0),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            height: 1.5,
+                            width: 16,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                          Container(
+                            height: 1.5,
+                            width: 16,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
@@ -2132,7 +2135,23 @@ class _NamastePartnerGraphic extends StatelessWidget {
             shape: BoxShape.circle,
             color: Color(0xFFFFF0F5),
           ),
-          child: const CustomPaint(painter: _NamastePartnerPainter()),
+          child: ClipOval(
+            child: Image.asset(
+              'assets/images/lady_my_bookings.png',
+              width: 74,
+              height: 74,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Image.asset(
+                'assets/images/Lady_my_bookings.png',
+                width: 74,
+                height: 74,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const CustomPaint(
+                  painter: _NamastePartnerPainter(),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

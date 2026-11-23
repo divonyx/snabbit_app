@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../reusability/services/notification_service.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
@@ -89,6 +90,13 @@ class WalletsPaymentController extends GetxController {
         Get.find<MyBookingsController>().loadBookings();
       }
 
+      // Show native device notification
+      NotificationService.showBookingConfirmedNotification(
+        service: (bData['service'] ?? 'House Help').toString(),
+        date: (bData['date'] ?? 'Today').toString(),
+        time: (bData['time'] ?? '07:45 PM').toString(),
+      );
+
       AppSnackbar.success('booking_confirmed_success'.tr);
       Get.offAllNamed(Routes.DASHBOARD);
       try {
@@ -106,6 +114,12 @@ class WalletsPaymentController extends GetxController {
       title: 'money_added_to_wallet'.tr,
       method: walletName,
       bonus: bonus,
+    );
+
+    // Show native device notification
+    NotificationService.showWalletNotification(
+      amount: amount,
+      type: 'credit',
     );
 
     // Sync with WalletController if open

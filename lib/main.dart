@@ -76,17 +76,43 @@ class SnabbitApp extends StatelessWidget {
       fallbackLocale: const Locale('en', 'US'),
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        physics: const BouncingScrollPhysics(),
+        overscroll: false,
+      ),
       builder: (context, child) {
         final mediaQuery = MediaQuery.of(context);
-        return MediaQuery(
+        final screenWidth = mediaQuery.size.width;
+        final isTablet = screenWidth >= 600;
+
+        // Adaptive responsive scaling: clamps text scaling so accessibility settings
+        // don't break layout on small devices while maintaining readability
+        Widget responsiveApp = MediaQuery(
           data: mediaQuery.copyWith(
             textScaler: mediaQuery.textScaler.clamp(
               minScaleFactor: 0.85,
-              maxScaleFactor: 1.0,
+              maxScaleFactor: 1.10,
             ),
           ),
           child: child ?? const SizedBox.shrink(),
         );
+
+        // On tablet / iPad / foldable displays, frame the mobile viewport centered
+        // so that the UI never stretches awkwardly across wide screens
+        if (isTablet) {
+          return Container(
+            color: const Color(0xFF0F172A),
+            alignment: Alignment.center,
+            child: ClipRect(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 500),
+                child: responsiveApp,
+              ),
+            ),
+          );
+        }
+
+        return responsiveApp;
       },
     );
   }

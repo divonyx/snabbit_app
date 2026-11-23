@@ -58,6 +58,8 @@ import '../modules/booking_checkout/binding/booking_checkout_binding.dart';
 import '../modules/booking_checkout/view/booking_checkout_view.dart';
 import '../modules/booking_failed/binding/booking_failed_binding.dart';
 import '../modules/booking_failed/view/booking_failed_view.dart';
+import '../modules/no_internet/binding/no_internet_binding.dart';
+import '../modules/no_internet/view/no_internet_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -224,6 +226,11 @@ class AppPages {
       name: _Paths.BOOKING_FAILED,
       page: () => const BookingFailedView(),
       binding: BookingFailedBinding(),
+    ),
+    GetPage(
+      name: _Paths.NO_INTERNET,
+      page: () => const NoInternetView(),
+      binding: NoInternetBinding(),
     ),
   ];
 }

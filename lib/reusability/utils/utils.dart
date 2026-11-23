@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -449,5 +451,27 @@ class Utils {
         style: AppTextStyle.size16MediumAppBlackText,
       ),
     );
+  }
+
+  /// Checks active internet connectivity by resolving DNS.
+  static Future<bool> hasInternet() async {
+    try {
+      final result = await InternetAddress.lookup('google.com')
+          .timeout(const Duration(seconds: 3));
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        return true;
+      }
+    } catch (_) {
+      try {
+        final fallback = await InternetAddress.lookup('cloudflare.com')
+            .timeout(const Duration(seconds: 3));
+        if (fallback.isNotEmpty && fallback[0].rawAddress.isNotEmpty) {
+          return true;
+        }
+      } catch (_) {
+        return false;
+      }
+    }
+    return false;
   }
 }

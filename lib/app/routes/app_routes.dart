@@ -34,6 +34,7 @@ abstract class Routes {
   static const FAQ_SEARCH = _Paths.FAQ_SEARCH;
   static const BOOKING_CHECKOUT = _Paths.BOOKING_CHECKOUT;
   static const BOOKING_FAILED = _Paths.BOOKING_FAILED;
+  static const NO_INTERNET = _Paths.NO_INTERNET;
 }
 
 abstract class _Paths {
@@ -70,4 +71,5 @@ abstract class _Paths {
   static const FAQ_SEARCH = '/faq-search';
   static const BOOKING_CHECKOUT = '/booking-checkout';
   static const BOOKING_FAILED = '/booking-failed';
+  static const NO_INTERNET = '/no-internet';
 }

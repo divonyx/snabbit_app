@@ -1022,6 +1022,8 @@ class _ScheduleSheetState extends State<ScheduleSheet> {
                               arguments: {
                                 'date': _dates[_selectedDateIndex!],
                                 'slot': _selectedSlot,
+                                'time': _selectedSlot,
+                                'duration': selectedDur.label,
                                 'durationLabel': selectedDur.label,
                                 'servicePrice': (_selectedDurationIndex == 0 ? 89.0 : selectedDur.price.toDouble()),
                                 'originalPrice': selectedDur.originalPrice.toDouble(),

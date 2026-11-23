@@ -21,7 +21,9 @@ class PaymentOptionsView extends GetView<PaymentOptionsController> {
         if (controller.isBooking.value) {
           final bData = controller.bookingData.value != null
               ? Map<String, dynamic>.from(controller.bookingData.value!)
-              : <String, dynamic>{};
+              : (Utils().getBox('active_booking_draft') is Map
+                  ? Map<String, dynamic>.from(Utils().getBox('active_booking_draft'))
+                  : <String, dynamic>{});
           bData['status'] = 'Cancelled';
           bData['paymentMethod'] = 'Cancelled';
           Utils().addBooking(bData);

@@ -462,6 +462,8 @@ class _InstantSheetState extends State<InstantSheet> {
                                   arguments: {
                                     'date': 'Today',
                                     'slot': 'in 8 min',
+                                    'time': 'in 8 min',
+                                    'duration': selectedItem.label,
                                     'durationLabel': selectedItem.label,
                                     'servicePrice': selectedItem.price.toDouble(),
                                     'originalPrice': selectedItem.originalPrice.toDouble(),
