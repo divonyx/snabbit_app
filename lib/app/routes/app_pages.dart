@@ -102,13 +102,13 @@ class AppPages {
       page: () => const RegisterSuccessView(),
       binding: RegisterSuccessBinding(),
     ),
-    // "Select location" (search) screen
+
     GetPage(
       name: _Paths.LOCATION,
       page: () => const SelectLocationView(),
       binding: SelectLocationBinding(),
     ),
-    // Map screen (opened from Select location)
+
     GetPage(
       name: _Paths.LOCATION_MAP,
       page: () => const LocationView(),
@@ -169,10 +169,7 @@ class AppPages {
       page: () => const NetBankingView(),
       binding: NetBankingBinding(),
     ),
-    GetPage(
-      name: _Paths.SCAN_CARD,
-      page: () => const ScanCardView(),
-    ),
+    GetPage(name: _Paths.SCAN_CARD, page: () => const ScanCardView()),
     GetPage(
       name: _Paths.HELP_AND_SUPPORT,
       page: () => const HelpAndSupportView(),
@@ -213,10 +210,7 @@ class AppPages {
       page: () => const ScheduleView(),
       binding: ScheduleBinding(),
     ),
-    GetPage(
-      name: _Paths.FAQ_SEARCH,
-      page: () => const FaqSearchView(),
-    ),
+    GetPage(name: _Paths.FAQ_SEARCH, page: () => const FaqSearchView()),
     GetPage(
       name: _Paths.BOOKING_CHECKOUT,
       page: () => const BookingCheckoutView(),

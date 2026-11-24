@@ -283,6 +283,8 @@ class AppTranslations extends Translations {
       // =============================================================
       // HELP AND SUPPORT SCREEN
       // =============================================================
+      'recent_visits': 'Recent visits',
+      'booking_details': 'Booking details',
       'other_visits': 'Other visits',
       'no_active_refunds': 'No active refunds',
       'get_help_other_queries': 'Get help with other queries',
@@ -729,6 +731,8 @@ class AppTranslations extends Translations {
       // =============================================================
       // HELP AND SUPPORT SCREEN
       // =============================================================
+      'recent_visits': 'તાજેતરની મુલાકાતો',
+      'booking_details': 'બુકિંગ વિગતો',
       'other_visits': 'અન્ય મુલાકાતો',
       'no_active_refunds': 'કોઈ સક્રિય રિફંડ નથી',
       'get_help_other_queries': 'અન્ય પ્રશ્નો માટે મદદ મેળવો',

@@ -9,7 +9,6 @@ import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
-/// One row of the search results list.
 class PlaceResult {
   final String title;
   final String subtitle;
@@ -21,7 +20,6 @@ class PlaceResult {
     required this.latLng,
   });
 
-  /// Everything we know about the place (used for the serviceability check).
   String get fullText => subtitle.isEmpty ? title : '$title, $subtitle';
 
   factory PlaceResult.fromJson(Map<String, dynamic> json) {
@@ -38,10 +36,7 @@ class PlaceResult {
   }
 }
 
-/// "Select location" screen: search box + Current Location + Locate on Map.
-/// This is Routes.LOCATION (Home header and first-time flow both open it).
 class SelectLocationController extends GetxController {
-  // Free OpenStreetMap geocoder (Nominatim). Keep requests low (debounced).
   static const String _host = 'nominatim.openstreetmap.org';
   static const Map<String, String> _headers = {
     'User-Agent': 'snabbit_app/1.0 (Flutter)',
@@ -54,10 +49,8 @@ class SelectLocationController extends GetxController {
   final results = <PlaceResult>[].obs;
   final isSearching = false.obs;
 
-  /// true when opened from the Home header ("Location v").
   bool fromHome = false;
 
-  /// "+ Add address" from the Home sheet: extra address, no home details.
   bool addAddress = false;
 
   bool isEditing = false;
@@ -139,22 +132,18 @@ class SelectLocationController extends GetxController {
     isSearching.value = false;
   }
 
-  // ---------------------------------------------------------------------------
-  // Actions
-  // ---------------------------------------------------------------------------
-  /// Tapped a search result.
-  /// Serviceable -> map (confirm the exact pin). Not serviceable -> we save the
-  /// place and Home shows "We're not live in your area yet".
   void selectResult(PlaceResult place) {
     searchFocus.unfocus();
 
     if (forSearch) {
-      Get.back(result: {
-        'lat': place.latLng.latitude,
-        'lng': place.latLng.longitude,
-        'address': place.fullText,
-        'title': place.title,
-      });
+      Get.back(
+        result: {
+          'lat': place.latLng.latitude,
+          'lng': place.latLng.longitude,
+          'address': place.fullText,
+          'title': place.title,
+        },
+      );
       return;
     }
 
@@ -175,7 +164,6 @@ class SelectLocationController extends GetxController {
       return;
     }
 
-    // Adding an extra address: just tell the user, keep the current one.
     if (addAddress) {
       AppSnackbar.warning('not_serviceable_here'.tr);
       return;
@@ -195,7 +183,6 @@ class SelectLocationController extends GetxController {
     }
   }
 
-  /// "Current Location": the map opens and jumps to the GPS position.
   void onCurrentLocation() {
     searchFocus.unfocus();
     if (forSearch) {
@@ -215,7 +202,6 @@ class SelectLocationController extends GetxController {
     );
   }
 
-  /// "Locate on Map": the map opens at the saved location (or GPS).
   void onLocateOnMap() {
     searchFocus.unfocus();
     if (forSearch) {

@@ -58,7 +58,7 @@ class _TopBar extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          // Back is only shown when there is a screen to go back to.
+
           if (controller.fromHome ||
               controller.forSearch ||
               controller.isEditing ||

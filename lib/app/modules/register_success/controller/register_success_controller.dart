@@ -8,7 +8,7 @@ class RegisterSuccessController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    // Show "You're registered!" for a moment, then go to Home screen (Dashboard).
+
     _timer = Timer(
       const Duration(milliseconds: 1400),
       () => Get.offAllNamed(Routes.DASHBOARD),

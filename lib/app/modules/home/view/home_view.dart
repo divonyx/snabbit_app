@@ -6,13 +6,11 @@ import '../controller/home_controller.dart';
 import 'serviceable_home_view.dart';
 import 'what_is_included_sheet.dart';
 
-
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-   
     return Obx(
       () => controller.showServiceable.value
           ? ServiceableHome(controller: controller)
@@ -50,7 +48,7 @@ class _LegacyHome extends StatelessWidget {
                     _LiveInSection(controller: controller),
                     const _ExpertsSection(),
                     const _TrustSection(),
-                    
+
                     const SizedBox(height: 130),
                   ],
                 ),
@@ -62,7 +60,6 @@ class _LegacyHome extends StatelessWidget {
     );
   }
 }
-
 
 class _LocationHeader extends StatelessWidget {
   final HomeController controller;
@@ -136,7 +133,6 @@ class _LocationHeader extends StatelessWidget {
   }
 }
 
-
 class _GiftButton extends StatelessWidget {
   final VoidCallback onTap;
 
@@ -206,7 +202,6 @@ class _GiftButton extends StatelessWidget {
   }
 }
 
-
 class _NotLiveHero extends StatelessWidget {
   final HomeController controller;
 
@@ -263,7 +258,7 @@ class _NotLiveHero extends StatelessWidget {
             child: Text(
               'not_live_title'.tr,
               textAlign: TextAlign.center,
-              style: AppTextStyle.size24BoldAppBlackText.copyWith(fontSize: 25),
+              style: AppTextStyle.size24BoldAppBlackText.copyWith(fontSize: 23),
             ),
           ),
           const SizedBox(height: 12),
@@ -276,7 +271,6 @@ class _NotLiveHero extends StatelessWidget {
     );
   }
 }
-
 
 class _ExpertsIllustration extends StatelessWidget {
   const _ExpertsIllustration();
@@ -371,7 +365,6 @@ class _Avatar extends StatelessWidget {
   }
 }
 
-
 class _NotifyButton extends StatelessWidget {
   final HomeController controller;
 
@@ -418,7 +411,6 @@ class _NotifyButton extends StatelessWidget {
     });
   }
 }
-
 
 class _ReferCard extends StatelessWidget {
   final HomeController controller;
@@ -508,7 +500,6 @@ class _ReferCard extends StatelessWidget {
   }
 }
 
-
 class _ReferArtFallback extends StatelessWidget {
   const _ReferArtFallback();
 
@@ -559,7 +550,6 @@ class _Coin extends StatelessWidget {
     );
   }
 }
-
 
 class _LiveInSection extends StatelessWidget {
   final HomeController controller;
@@ -745,7 +735,6 @@ class _AreaChip extends StatelessWidget {
   }
 }
 
-
 class _Service {
   final String title;
   final String asset;
@@ -898,7 +887,6 @@ class _ServiceCell extends StatelessWidget {
     );
   }
 }
-
 
 class _TrustSection extends StatelessWidget {
   const _TrustSection();

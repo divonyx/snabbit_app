@@ -20,7 +20,8 @@ class PaymentOptionsController extends GetxController {
     final args = Get.arguments;
     if (args is Map) {
       if (args['amount'] != null) {
-        toPayAmount.value = (num.tryParse(args['amount'].toString()) ?? 500).toDouble();
+        toPayAmount.value = (num.tryParse(args['amount'].toString()) ?? 500)
+            .toDouble();
       }
       if (args['coupon'] is Map) {
         appliedCoupon.value = Map<String, dynamic>.from(args['coupon']);
@@ -92,11 +93,10 @@ class PaymentOptionsController extends GetxController {
       bonus: bonus,
     );
 
-    // Sync with WalletController if open
     if (Get.isRegistered<WalletController>()) {
       Get.find<WalletController>().loadWallet();
     }
-    // Sync with ProfileController if open
+
     if (Get.isRegistered<ProfileController>()) {
       Get.find<ProfileController>().loadProfile();
     }
@@ -105,7 +105,6 @@ class PaymentOptionsController extends GetxController {
       'money_added_success'.trParams({'amount': amount.toString()}),
     );
 
-    // Pop back to Wallet screen
     Get.until((route) => Get.currentRoute == Routes.WALLET);
   }
 }

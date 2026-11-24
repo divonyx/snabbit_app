@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_textstyle.dart';
 
-/// Primary full-width button used across the app.
-///
-/// AppButton(text: 'Continue', onPressed: ..., isDisabled: !valid, isLoading: loading)
 class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;

@@ -41,7 +41,6 @@ class WalletView extends GetView<WalletController> {
           children: [
             const SizedBox(height: 12),
 
-            // Top: Available Balance
             Center(
               child: Column(
                 children: [
@@ -89,7 +88,6 @@ class WalletView extends GetView<WalletController> {
 
             const SizedBox(height: 28),
 
-            // Cash and Bonus Cards Row
             Row(
               children: [
                 Expanded(
@@ -200,7 +198,6 @@ class WalletView extends GetView<WalletController> {
 
             const SizedBox(height: 24),
 
-            // Add money Button
             SizedBox(
               width: double.infinity,
               height: 50,
@@ -226,7 +223,6 @@ class WalletView extends GetView<WalletController> {
 
             const SizedBox(height: 36),
 
-            // Transactions Header
             Text(
               'transactions'.tr,
               style: GoogleFonts.plusJakartaSans(
@@ -238,7 +234,6 @@ class WalletView extends GetView<WalletController> {
 
             const SizedBox(height: 16),
 
-            // Transactions List or Empty state
             Obx(() {
               if (controller.transactions.isEmpty) {
                 return Center(
@@ -440,8 +435,8 @@ class _TransactionItem extends StatelessWidget {
                   color: isProcessing
                       ? const Color(0xFFD97706)
                       : isFailed
-                          ? const Color(0xFF94A3B8)
-                          : const Color(0xFF16A34A),
+                      ? const Color(0xFF94A3B8)
+                      : const Color(0xFF16A34A),
                 ),
               ),
             ],
@@ -452,8 +447,6 @@ class _TransactionItem extends StatelessWidget {
   }
 }
 
-/// 3-Card empty illustration matching the screenshot:
-/// Left card with down arrow, center pink card with exclamation, right card with up arrow.
 class _WalletEmptyIllustration extends StatelessWidget {
   const _WalletEmptyIllustration();
 
@@ -465,7 +458,6 @@ class _WalletEmptyIllustration extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Left card (tilted left, down arrow)
           Positioned(
             left: 10,
             bottom: 6,
@@ -500,7 +492,6 @@ class _WalletEmptyIllustration extends StatelessWidget {
             ),
           ),
 
-          // Right card (tilted right, up arrow)
           Positioned(
             right: 10,
             bottom: 6,
@@ -535,7 +526,6 @@ class _WalletEmptyIllustration extends StatelessWidget {
             ),
           ),
 
-          // Center card (raised, pink fill & border, exclamation mark)
           Positioned(
             bottom: 12,
             child: Container(

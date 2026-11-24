@@ -10,7 +10,6 @@ class OtpController extends GetxController {
   static const int otpLength = 4;
   static const int resendSeconds = 15;
 
-  /// Hidden text field that actually receives keyboard input
   final otpTextController = TextEditingController();
   final focusNode = FocusNode();
 
@@ -22,7 +21,6 @@ class OtpController extends GetxController {
 
   Timer? _timer;
 
-  /// "77889 91122"
   String get formattedPhone {
     final p = phone.value;
     if (p.length != 10) return p;
@@ -58,7 +56,6 @@ class OtpController extends GetxController {
     focusNode.unfocus();
     status.value = OtpStatus.verifying;
 
-    // TODO: replace with real verify-OTP API call.
     await Future.delayed(const Duration(milliseconds: 600));
     final success = otp.value.length == otpLength;
 
@@ -66,7 +63,6 @@ class OtpController extends GetxController {
       status.value = OtpStatus.verified;
       _timer?.cancel();
 
-      // Save session
       final utils = Utils();
       utils.setLogin(true);
       utils.setBox('country_code', dialCode.value);
@@ -74,7 +70,6 @@ class OtpController extends GetxController {
 
       await Future.delayed(const Duration(milliseconds: 900));
 
-      // New user or login -> LOCATION -> REGISTER_SUCCESS -> HOME
       Get.offAllNamed(Routes.LOCATION);
     } else {
       status.value = OtpStatus.error;
@@ -86,7 +81,6 @@ class OtpController extends GetxController {
 
   void resendOtp() {
     if (secondsLeft.value > 0) return;
-    // TODO: call resend-OTP API here.
     otpTextController.clear();
     otp.value = '';
     status.value = OtpStatus.idle;

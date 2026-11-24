@@ -7,7 +7,6 @@ import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
 class ReferAndEarnController extends GetxController {
-  /// TODO: referral link should come from the API (deep_link_value is per user).
   static const referralLink =
       'https://snabbit.onelink.me/9VLH/xndqece9?deep_link_value=MzVaMTY1XzI';
 
@@ -48,7 +47,6 @@ If you've got any questions, just ping me 😊''';
 
   void onSearch(String v) => query.value = v;
 
-  /// Asks for contacts permission (system dialog) and loads the device contacts.
   Future<void> loadContacts() async {
     if (isLoadingContacts.value) return;
     isLoadingContacts.value = true;

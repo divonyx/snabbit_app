@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../model/privacy_policy_model.dart';
+import '../../../data/model/privacy_policy_model.dart';
 
 class PrivacyPolicyController extends GetxController {
   final isLoading = false.obs;
@@ -11,8 +11,6 @@ class PrivacyPolicyController extends GetxController {
     loadPolicyData();
   }
 
-  /// Loads the privacy policy content.
-  /// When backend API is connected, fetch the live text from the API.
   Future<void> loadPolicyData() async {
     isLoading.value = true;
     try {

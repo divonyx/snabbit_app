@@ -1,11 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
+import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 import '../../dashboard/controller/dashboard_controller.dart';
 import '../../edit_profile/view/edit_profile_view.dart';
 import '../../../data/model/faq_model.dart';
 import '../view/faq_search_view.dart';
+import '../view/payment_details_sheet.dart';
 
 class HelpAndSupportController extends GetxController {
   final categories = <String>[
@@ -23,9 +26,33 @@ class HelpAndSupportController extends GetxController {
   final categoryViewMore = <String, bool>{}.obs;
   final searchQuery = ''.obs;
 
+  final recentBooking = Rxn<Map<String, dynamic>>();
+  final isLoadingVisits = false.obs;
+
   @override
   void onInit() {
     super.onInit();
+    loadRecentVisit();
+  }
+
+  Future<void> loadRecentVisit() async {
+    isLoadingVisits.value = true;
+    await Future.delayed(const Duration(milliseconds: 300));
+    final bookings = Utils().getBookings();
+    if (bookings.isNotEmpty) {
+      recentBooking.value = Map<String, dynamic>.from(bookings.first);
+    } else {
+      recentBooking.value = null;
+    }
+    isLoadingVisits.value = false;
+  }
+
+  void onBookingDetails(BuildContext context, Map<String, dynamic> booking) {
+    Get.toNamed(Routes.BOOKING_FAILED, arguments: booking);
+  }
+
+  void showPaymentDetails(BuildContext context, Map<String, dynamic> booking) {
+    PaymentDetailsSheet.show(context, booking);
   }
 
   void selectCategory(String cat) {

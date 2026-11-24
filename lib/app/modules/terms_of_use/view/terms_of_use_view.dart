@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../controller/terms_of_use_controller.dart';
-import '../model/terms_content_model.dart';
+import '../../../data/model/terms_content_model.dart';
 
 class TermsOfUseView extends GetView<TermsOfUseController> {
   const TermsOfUseView({super.key});
@@ -49,7 +49,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Main Heading
               Text(
                 data.heading,
                 style: GoogleFonts.plusJakartaSans(
@@ -61,7 +60,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
               ),
               const SizedBox(height: 8),
 
-              // Last Updated Subtitle
               Text(
                 '${'last_updated'.tr}: ${data.lastUpdated}',
                 style: GoogleFonts.plusJakartaSans(
@@ -72,7 +70,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
               ),
               const SizedBox(height: 24),
 
-              // Intro Paragraphs
               for (final para in data.introParagraphs) ...[
                 Text(
                   para,
@@ -86,10 +83,7 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
                 const SizedBox(height: 18),
               ],
 
-              // Sections
-              for (final section in data.sections) ...[
-                _buildSection(section),
-              ],
+              for (final section in data.sections) ...[_buildSection(section)],
 
               const SizedBox(height: 40),
             ],
@@ -103,7 +97,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Title: "1. SERVICES"
         Text(
           '${section.sectionNumber} ${section.title}',
           style: GoogleFonts.plusJakartaSans(
@@ -114,7 +107,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
         ),
         const SizedBox(height: 14),
 
-        // Section Items
         for (final item in section.items) ...[
           _buildSectionItem(item),
           const SizedBox(height: 14),
@@ -141,13 +133,10 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
                   color: const Color(0xFF4B5563),
                 ),
               ),
-              Expanded(
-                child: _buildItemContent(item),
-              ),
+              Expanded(child: _buildItemContent(item)),
             ],
           ),
 
-          // Nested list items (e.g. for Housekeeping Services sub-list)
           if (item.nestedItems != null && item.nestedItems!.isNotEmpty) ...[
             const SizedBox(height: 12),
             for (final nested in item.nestedItems!) ...[
@@ -208,7 +197,6 @@ class TermsOfUseView extends GetView<TermsOfUseController> {
   }
 
   Widget _buildItemContent(TermsSectionItem item) {
-    // If there is a bold highlight like help@snabbit.com
     if (item.boldHighlight != null && item.text.contains(item.boldHighlight!)) {
       final parts = item.text.split(item.boldHighlight!);
       return Text.rich(

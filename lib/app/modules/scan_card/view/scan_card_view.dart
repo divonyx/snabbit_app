@@ -28,7 +28,6 @@ class _ScanCardViewState extends State<ScanCardView>
       duration: const Duration(milliseconds: 2200),
     )..repeat();
 
-    // After 5 seconds, transition to "No Card Detected!" as shown in the image
     _timeoutTimer = Timer(const Duration(seconds: 5), () {
       if (!mounted) return;
       setState(() {
@@ -36,7 +35,6 @@ class _ScanCardViewState extends State<ScanCardView>
       });
       _rippleController.stop();
 
-      // After 2 seconds of showing "No Card Detected!", return to Add Card sheet
       _autoCloseTimer = Timer(const Duration(seconds: 2), () {
         if (mounted) Get.back();
       });
@@ -55,13 +53,8 @@ class _ScanCardViewState extends State<ScanCardView>
     if (_noCardDetected) return;
     _timeoutTimer?.cancel();
     _autoCloseTimer?.cancel();
-    // Successfully simulated card scan
-    Get.back(
-      result: {
-        'cardNumber': '4532 8921 4455 1290',
-        'expiry': '08/28',
-      },
-    );
+
+    Get.back(result: {'cardNumber': '4532 8921 4455 1290', 'expiry': '08/28'});
   }
 
   @override
@@ -101,15 +94,12 @@ class _ScanCardViewState extends State<ScanCardView>
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight,
-                  ),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
                     child: Column(
                       children: [
                         const Spacer(flex: 1),
 
-                        // Animated Scanning Circle
                         Center(
                           child: SizedBox(
                             width: 270,
@@ -117,7 +107,6 @@ class _ScanCardViewState extends State<ScanCardView>
                             child: Stack(
                               alignment: Alignment.center,
                               children: [
-                                // Expanding ripples when scanning
                                 if (!_noCardDetected)
                                   ...List.generate(3, (index) {
                                     return AnimatedBuilder(
@@ -126,10 +115,12 @@ class _ScanCardViewState extends State<ScanCardView>
                                         final delay = index * 0.33;
                                         final progress =
                                             (_rippleController.value + delay) %
-                                                1.0;
+                                            1.0;
                                         final size = 215 + (progress * 55);
-                                        final opacity = (1.0 - progress)
-                                            .clamp(0.0, 1.0);
+                                        final opacity = (1.0 - progress).clamp(
+                                          0.0,
+                                          1.0,
+                                        );
 
                                         return Container(
                                           width: size,
@@ -137,10 +128,9 @@ class _ScanCardViewState extends State<ScanCardView>
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             border: Border.all(
-                                              color: const Color(0xFF52525B)
-                                                  .withOpacity(
-                                                opacity * 0.45,
-                                              ),
+                                              color: const Color(
+                                                0xFF52525B,
+                                              ).withOpacity(opacity * 0.45),
                                               width: 1.5,
                                             ),
                                           ),
@@ -149,7 +139,6 @@ class _ScanCardViewState extends State<ScanCardView>
                                     );
                                   }),
 
-                                // Main central circle container with illustration
                                 GestureDetector(
                                   onTap: _onSimulateCardTap,
                                   child: AnimatedContainer(
@@ -168,8 +157,9 @@ class _ScanCardViewState extends State<ScanCardView>
                                       boxShadow: _noCardDetected
                                           ? [
                                               BoxShadow(
-                                                color: const Color(0xFFEF4444)
-                                                    .withOpacity(0.35),
+                                                color: const Color(
+                                                  0xFFEF4444,
+                                                ).withOpacity(0.35),
                                                 blurRadius: 24,
                                                 spreadRadius: 4,
                                               ),
@@ -184,10 +174,10 @@ class _ScanCardViewState extends State<ScanCardView>
                                         fit: BoxFit.contain,
                                         errorBuilder: (_, __, ___) =>
                                             const Icon(
-                                          Icons.credit_card_rounded,
-                                          size: 70,
-                                          color: Color(0xFF94A3B8),
-                                        ),
+                                              Icons.credit_card_rounded,
+                                              size: 70,
+                                              color: Color(0xFF94A3B8),
+                                            ),
                                       ),
                                     ),
                                   ),
@@ -199,7 +189,6 @@ class _ScanCardViewState extends State<ScanCardView>
 
                         const SizedBox(height: 24),
 
-                        // Title (Tap Your Card! or No Card Detected!)
                         AnimatedSwitcher(
                           duration: const Duration(milliseconds: 250),
                           child: Text(
@@ -218,7 +207,6 @@ class _ScanCardViewState extends State<ScanCardView>
 
                         const SizedBox(height: 10),
 
-                        // Subtitle
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Text(
@@ -235,7 +223,6 @@ class _ScanCardViewState extends State<ScanCardView>
 
                         const Spacer(flex: 2),
 
-                        // Bottom Disclaimer Note
                         Padding(
                           padding: const EdgeInsets.fromLTRB(28, 16, 28, 20),
                           child: Text(

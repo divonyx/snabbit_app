@@ -39,6 +39,10 @@ class BookingFailedController extends GetxController {
   }
 
   void onBack() {
+    if (Get.previousRoute == Routes.HELP_AND_SUPPORT) {
+      Get.back();
+      return;
+    }
     Get.offAllNamed(Routes.DASHBOARD);
     try {
       Get.find<DashboardController>().changeTab(1);

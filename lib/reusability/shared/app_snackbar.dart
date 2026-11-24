@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_textstyle.dart';
 
-/// Usage: AppSnackbar.success('Saved'), AppSnackbar.error('Failed') ...
 class AppSnackbar {
   AppSnackbar._();
 

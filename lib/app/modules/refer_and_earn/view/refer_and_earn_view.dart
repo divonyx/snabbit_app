@@ -27,7 +27,6 @@ class ReferAndEarnView extends GetView<ReferAndEarnController> {
       isScrollControlled: true,
       backgroundColor: AppColors.transparent,
     );
-    // System permission dialog appears here; list fills in once allowed.
     await controller.loadContacts();
   }
 
@@ -37,7 +36,6 @@ class ReferAndEarnView extends GetView<ReferAndEarnController> {
       backgroundColor: AppColors.white,
       body: Stack(
         children: [
-          // Pink gradient header background
           Positioned(
             top: 0,
             left: 0,
@@ -173,7 +171,6 @@ class ReferAndEarnView extends GetView<ReferAndEarnController> {
   }
 }
 
-// ---------------------------------------------------------------------------
 class _Illustration extends StatelessWidget {
   const _Illustration();
 

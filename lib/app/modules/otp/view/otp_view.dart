@@ -55,9 +55,6 @@ class OtpView extends GetView<OtpController> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Pink lock icon inside a soft circle
-// ---------------------------------------------------------------------------
 class _LockIcon extends StatelessWidget {
   const _LockIcon();
 
@@ -86,9 +83,6 @@ class _LockIcon extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// "Sent to +91 70169 01089 ✎"
-// ---------------------------------------------------------------------------
 class _SentToRow extends StatelessWidget {
   final OtpController controller;
 
@@ -124,9 +118,6 @@ class _SentToRow extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// 4 OTP boxes driven by one hidden TextField
-// ---------------------------------------------------------------------------
 class _OtpBoxes extends StatelessWidget {
   final OtpController controller;
 
@@ -137,7 +128,6 @@ class _OtpBoxes extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: [
-        // Hidden input that receives the keyboard / SMS autofill
         SizedBox(
           width: 1,
           height: 1,
@@ -178,7 +168,7 @@ class _OtpBoxes extends StatelessWidget {
                     digit: digit,
                     status: status,
                     isActive: isActive,
-                    // keep pink highlight even if focus is momentarily lost
+
                     showActive: isActive && (hasFocus || value.isEmpty),
                   ),
                 );
@@ -253,9 +243,6 @@ class _OtpBox extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Resend timer / Resend button / Verified / Error message
-// ---------------------------------------------------------------------------
 class _ResendOrVerified extends StatelessWidget {
   final OtpController controller;
 

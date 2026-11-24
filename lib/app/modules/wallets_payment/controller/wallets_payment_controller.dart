@@ -23,7 +23,8 @@ class WalletsPaymentController extends GetxController {
     final args = Get.arguments;
     if (args is Map) {
       if (args['amount'] != null) {
-        toPayAmount.value = (num.tryParse(args['amount'].toString()) ?? 500).round();
+        toPayAmount.value = (num.tryParse(args['amount'].toString()) ?? 500)
+            .round();
       }
       if (args['coupon'] is Map) {
         appliedCoupon.value = Map<String, dynamic>.from(args['coupon']);
@@ -37,7 +38,6 @@ class WalletsPaymentController extends GetxController {
     }
   }
 
-  /// Formats amount e.g. 500 -> "500", 2000 -> "2,000"
   String get formattedAmount {
     final amount = toPayAmount.value;
     final str = amount.toString();
@@ -90,7 +90,6 @@ class WalletsPaymentController extends GetxController {
         Get.find<MyBookingsController>().loadBookings();
       }
 
-      // Show native device notification
       NotificationService.showBookingConfirmedNotification(
         service: (bData['service'] ?? 'House Help').toString(),
         date: (bData['date'] ?? 'Today').toString(),
@@ -116,17 +115,12 @@ class WalletsPaymentController extends GetxController {
       bonus: bonus,
     );
 
-    // Show native device notification
-    NotificationService.showWalletNotification(
-      amount: amount,
-      type: 'credit',
-    );
+    NotificationService.showWalletNotification(amount: amount, type: 'credit');
 
-    // Sync with WalletController if open
     if (Get.isRegistered<WalletController>()) {
       Get.find<WalletController>().loadWallet();
     }
-    // Sync with ProfileController if open
+
     if (Get.isRegistered<ProfileController>()) {
       Get.find<ProfileController>().loadProfile();
     }
@@ -135,7 +129,6 @@ class WalletsPaymentController extends GetxController {
       'money_added_success'.trParams({'amount': amount.toString()}),
     );
 
-    // Pop back to Wallet screen
     Get.until((route) => route.settings.name == Routes.WALLET);
   }
 }

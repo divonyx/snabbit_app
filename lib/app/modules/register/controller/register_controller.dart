@@ -5,7 +5,6 @@ import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
 class RegisterController extends GetxController {
-  /// Stored values (English). Labels are translated in the view.
   static const List<String> genders = ['Male', 'Female', 'Other'];
 
   final nameController = TextEditingController();
@@ -18,8 +17,8 @@ class RegisterController extends GetxController {
   final isFocused = false.obs;
   final isLoading = false.obs;
 
-  /// Gender chips appear once the user starts typing a name.
-  bool get showGender => name.value.trim().isNotEmpty || genderError.value.isNotEmpty;
+  bool get showGender =>
+      name.value.trim().isNotEmpty || genderError.value.isNotEmpty;
 
   bool get isValid => name.value.trim().length >= 2 && gender.value.isNotEmpty;
 
@@ -98,7 +97,6 @@ class RegisterController extends GetxController {
     }
   }
 
-  /// OTP screen was removed from the stack, so "back" goes to login.
   void onBack() => Get.offAllNamed(Routes.LOGIN);
 
   @override

@@ -48,7 +48,6 @@ class PrivacyPolicyView extends GetView<PrivacyPolicyController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Main Title
               Text(
                 data.heading,
                 style: GoogleFonts.plusJakartaSans(
@@ -60,7 +59,6 @@ class PrivacyPolicyView extends GetView<PrivacyPolicyController> {
               ),
               const SizedBox(height: 8),
 
-              // Last Updated Subtitle
               Text(
                 '${'last_updated'.tr}: ${data.lastUpdated}',
                 style: GoogleFonts.plusJakartaSans(
@@ -71,7 +69,6 @@ class PrivacyPolicyView extends GetView<PrivacyPolicyController> {
               ),
               const SizedBox(height: 24),
 
-              // Paragraphs
               for (final para in data.paragraphs) ...[
                 Text(
                   para,

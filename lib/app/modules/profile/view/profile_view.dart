@@ -5,7 +5,6 @@ import '../controller/profile_controller.dart';
 
 const _pageBg = Color(0xFFF8F9FA);
 
-/// Profile tab (lives inside DashboardView as the 3rd tab).
 class ProfileView extends GetView<ProfileController> {
   const ProfileView({super.key});
 
@@ -21,40 +20,33 @@ class ProfileView extends GetView<ProfileController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Top Bar: Help button on top right
               _buildTopBar(),
 
               const SizedBox(height: 12),
 
-              // Centered Avatar & Name
               _buildHeaderSection(),
 
               const SizedBox(height: 28),
 
-              // Card 1: My Bookings, Wallet & Manage Experts
               _buildFirstCard(),
 
               const SizedBox(height: 14),
 
-              //   Standalone Card: Favorite Experts
               _buildFavoriteExpertsCard(),
               const SizedBox(height: 22),
 
-              // Section: Account Preferences
               _buildSectionTitle('account_preferences'.tr),
               const SizedBox(height: 8),
               _buildAccountPreferencesCard(),
 
               const SizedBox(height: 22),
 
-              // Section: Others
               _buildSectionTitle('others'.tr),
               const SizedBox(height: 8),
               _buildOthersCard(),
 
               const SizedBox(height: 36),
 
-              // Footer: App version 5.5.1
               _buildAppVersionFooter(),
             ],
           ),
@@ -63,7 +55,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Top Bar with "Help" button on the right
   Widget _buildTopBar() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -98,7 +89,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Centered round Avatar and User Name with Edit Icon
   Widget _buildHeaderSection() {
     return Center(
       child: Column(
@@ -163,7 +153,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// First Card: My Bookings, Wallet & Manage Experts
   Widget _buildFirstCard() {
     return _SettingsCard(
       children: [
@@ -235,7 +224,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Standalone card: Favorite Experts with golden "fav" badge
   Widget _buildFavoriteExpertsCard() {
     return Container(
       decoration: BoxDecoration(
@@ -267,7 +255,6 @@ class ProfileView extends GetView<ProfileController> {
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
             child: Row(
               children: [
-                // Golden "fav" pill badge
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 11,
@@ -304,7 +291,7 @@ class ProfileView extends GetView<ProfileController> {
                   ),
                 ),
                 const SizedBox(width: 14),
-                // Title & Subtitle
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -343,7 +330,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Second Card: Account Preferences (Saved Addresses, Claim coupon, Manage Account)
   Widget _buildAccountPreferencesCard() {
     return _SettingsCard(
       children: [
@@ -368,7 +354,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Third Card: Others (Refer & Earn)
   Widget _buildOthersCard() {
     return _SettingsCard(
       children: [
@@ -381,7 +366,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Section Header Title
   Widget _buildSectionTitle(String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 4),
@@ -396,7 +380,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  /// Footer: Dynamic App version
   Widget _buildAppVersionFooter() {
     return Center(
       child: Obx(
@@ -415,7 +398,6 @@ class ProfileView extends GetView<ProfileController> {
   }
 }
 
-/// Common Card container for group items
 class _SettingsCard extends StatelessWidget {
   final List<Widget> children;
 
@@ -441,7 +423,6 @@ class _SettingsCard extends StatelessWidget {
   }
 }
 
-/// Row item inside cards
 class _SettingsRow extends StatelessWidget {
   final IconData? icon;
   final Widget? leading;
@@ -494,7 +475,6 @@ class _SettingsRow extends StatelessWidget {
   }
 }
 
-/// Thin divider between rows inside a card
 class _RowDivider extends StatelessWidget {
   const _RowDivider();
 

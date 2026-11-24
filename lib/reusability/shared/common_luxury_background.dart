@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Common page background. Plain white by default; set [showGlow] for a very
-/// soft pink glow in two corners.
 class CommonLuxuryBackground extends StatelessWidget {
   final Widget child;
   final bool showGlow;

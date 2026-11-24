@@ -81,7 +81,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 1. Amazon Pay Balance (with Link Account action)
                   _buildAmazonPayRow(),
 
                   const Divider(
@@ -90,7 +89,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                     color: Color(0xFFF1F5F9),
                   ),
 
-                  // 2. Bajaj Pay
                   _buildSelectableWalletRow(
                     id: 'Bajaj Pay',
                     title: 'bajaj_pay'.tr,
@@ -103,7 +101,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                     color: Color(0xFFF1F5F9),
                   ),
 
-                  // 3. Mobikwik Wallet
                   _buildSelectableWalletRow(
                     id: 'Mobikwik Wallet',
                     title: 'mobikwik_wallet'.tr,
@@ -116,7 +113,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                     color: Color(0xFFF1F5F9),
                   ),
 
-                  // 4. Ola Money
                   _buildSelectableWalletRow(
                     id: 'Ola Money',
                     title: 'ola_money'.tr,
@@ -129,7 +125,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                     color: Color(0xFFF1F5F9),
                   ),
 
-                  // 5. Paytm Payments Bank Wallet
                   _buildSelectableWalletRow(
                     id: 'Paytm Payments Bank Wallet',
                     title: 'paytm_wallet'.tr,
@@ -142,7 +137,6 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
                     color: Color(0xFFF1F5F9),
                   ),
 
-                  // 6. PhonePe
                   _buildSelectableWalletRow(
                     id: 'PhonePe',
                     title: 'phonepe'.tr,
@@ -210,7 +204,7 @@ class WalletsPaymentView extends GetView<WalletsPaymentController> {
               children: [
                 logo,
                 const SizedBox(width: 14),
-                Expanded( 
+                Expanded(
                   child: Text(
                     title,
                     style: GoogleFonts.plusJakartaSans(

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../model/refund_policy_model.dart';
+import '../../../data/model/refund_policy_model.dart';
 
 class RefundPolicyController extends GetxController {
   final isLoading = false.obs;

@@ -6,7 +6,6 @@ import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 import '../../home/controller/home_controller.dart';
 
-/// Saved Address bottom sheet matching the exact design of the app.
 class SavedAddressSheet extends StatefulWidget {
   const SavedAddressSheet({super.key});
 
@@ -63,9 +62,11 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
 
   @override
   Widget build(BuildContext context) {
-    // If there is only fallback or no explicit addresses
-    final hasAddresses = _addresses.isNotEmpty &&
-        _addresses.any((a) => (a['address'] ?? '').toString().trim().isNotEmpty);
+    final hasAddresses =
+        _addresses.isNotEmpty &&
+        _addresses.any(
+          (a) => (a['address'] ?? '').toString().trim().isNotEmpty,
+        );
 
     return Container(
       decoration: const BoxDecoration(
@@ -80,7 +81,6 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header: Saved Address + "+ Add address" outline button
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -123,7 +123,6 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
 
               const SizedBox(height: 24),
 
-              // Content: List or Empty Illustration
               if (!hasAddresses)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 20),
@@ -191,8 +190,8 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
                                 label.toLowerCase() == 'home'
                                     ? Icons.home_rounded
                                     : label.toLowerCase() == 'work'
-                                        ? Icons.work_rounded
-                                        : Icons.location_on_rounded,
+                                    ? Icons.work_rounded
+                                    : Icons.location_on_rounded,
                                 color: isSelected
                                     ? AppColors.appPrimaryColor
                                     : const Color(0xFF64748B),
@@ -241,7 +240,6 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
 
               const SizedBox(height: 16),
 
-              // Bottom "Add address" Button
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -272,8 +270,6 @@ class _SavedAddressSheetState extends State<SavedAddressSheet> {
   }
 }
 
-/// Custom-crafted Folded Pink Map with location pin in front
-/// Exactly matches the illustration in the screenshot.
 class _FoldedMapIllustration extends StatelessWidget {
   const _FoldedMapIllustration();
 
@@ -286,13 +282,8 @@ class _FoldedMapIllustration extends StatelessWidget {
         alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
-          // The 3-panel folded map
-          CustomPaint(
-            size: const Size(100, 75),
-            painter: _FoldedMapPainter(),
-          ),
+          CustomPaint(size: const Size(100, 75), painter: _FoldedMapPainter()),
 
-          // Pink location pin on top center-right
           Positioned(
             bottom: 6,
             child: Container(
@@ -335,7 +326,6 @@ class _FoldedMapPainter extends CustomPainter {
     final h = size.height;
     final pW = w / 3;
 
-    // Panel 1 (Left): tilted down-right
     final path1 = Path()
       ..moveTo(0, 8)
       ..lineTo(pW, 0)
@@ -347,25 +337,32 @@ class _FoldedMapPainter extends CustomPainter {
       ..color = const Color(0xFFFF85B2)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, 4, pW, h - 4), const Radius.circular(8)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 4, pW, h - 4),
+        const Radius.circular(8),
+      ),
       paint1,
     );
 
-    // Panel 2 (Middle)
     final paint2 = Paint()
       ..color = const Color(0xFFFFA5C8)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(pW + 2, 0, pW, h), const Radius.circular(8)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(pW + 2, 0, pW, h),
+        const Radius.circular(8),
+      ),
       paint2,
     );
 
-    // Panel 3 (Right)
     final paint3 = Paint()
       ..color = const Color(0xFFFF70A4)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(pW * 2 + 4, 4, pW, h - 4), const Radius.circular(8)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(pW * 2 + 4, 4, pW, h - 4),
+        const Radius.circular(8),
+      ),
       paint3,
     );
   }

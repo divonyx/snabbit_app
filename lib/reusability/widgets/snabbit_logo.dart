@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 
-/// 4-pointed sparkle star painter matching the Snabbit brand mark
 class SparkleStarPainter extends CustomPainter {
   final Color color;
 
@@ -30,7 +29,6 @@ class SparkleStarPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
-/// "Snabbit✦" brand logo with 4-point sparkle star
 class SnabbitLogo extends StatelessWidget {
   final Color color;
   final double fontSize;
@@ -59,10 +57,7 @@ class SnabbitLogo extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsets.only(
-            left: fontSize * 0.06,
-            top: fontSize * 0.04,
-          ),
+          padding: EdgeInsets.only(left: fontSize * 0.06, top: fontSize * 0.04),
           child: CustomPaint(
             size: Size(starSize, starSize),
             painter: SparkleStarPainter(color: color),

@@ -32,7 +32,7 @@ class NoInternetView extends GetView<NoInternetController> {
                   child: IntrinsicHeight(
                     child: Column(
                       children: [
-                        // Top Title: "Snabbit"
+                      
                         Padding(
                           padding: const EdgeInsets.only(top: 24.0, bottom: 12.0),
                           child: Center(
@@ -50,7 +50,6 @@ class NoInternetView extends GetView<NoInternetController> {
 
                         const Spacer(flex: 2),
 
-                        // Center Hand Holding Phone Illustration
                         Center(
                           child: SizedBox(
                             width: 220,
@@ -63,7 +62,6 @@ class NoInternetView extends GetView<NoInternetController> {
 
                         const SizedBox(height: 32),
 
-                        // Heading: "Oops! Something went wrong"
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 24.0),
                           child: Text(
@@ -80,7 +78,6 @@ class NoInternetView extends GetView<NoInternetController> {
 
                         const SizedBox(height: 12),
 
-                        // Subtitle
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 36.0),
                           child: Text(
@@ -97,7 +94,7 @@ class NoInternetView extends GetView<NoInternetController> {
 
                         const SizedBox(height: 32),
 
-                        // "Try again" Button
+                        
                         Obx(() {
                           final loading = controller.isLoading.value;
                           return SizedBox(
@@ -153,14 +150,14 @@ class NoInternetView extends GetView<NoInternetController> {
   }
 }
 
-/// Custom painter rendering the hand holding phone with disconnected Wi-Fi
+
 class _HandHoldingPhonePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
 
-    // Base colors matching screenshot
+    
     final handColor = const Color(0xFFEEF2F6);
     final handBorderColor = const Color(0xFFE2E8F0);
     final phoneBorderColor = const Color(0xFFCBD5E1);

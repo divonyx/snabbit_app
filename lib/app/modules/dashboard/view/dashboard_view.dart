@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -70,25 +69,10 @@ class _BottomNavArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).padding.bottom;
 
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-        child: Container(
-          padding: EdgeInsets.fromLTRB(0, 18, 0, 18 + bottomInset),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                AppColors.white.withValues(alpha: 0.0),
-                AppColors.white.withValues(alpha: 0.85),
-              ],
-            ),
-          ),
-          child: Center(
-            child: _NavBar(currentIndex: currentIndex, onTap: onTap),
-          ),
-        ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(0, 0, 0, 18 + bottomInset),
+      child: Center(
+        child: _NavBar(currentIndex: currentIndex, onTap: onTap),
       ),
     );
   }

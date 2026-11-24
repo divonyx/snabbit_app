@@ -10,17 +10,10 @@ class _ServiceItem {
   const _ServiceItem(this.title, this.image, this.icon, this.colors);
 }
 
-/// Top banner of the login screen matching Image & Video:
-/// 3-column staggered collage of rounded service cards with titles,
-/// centre column fully visible and side columns peeking in.
-/// Features a smooth upward staggered entrance animation on load.
 class ServiceCardsHeader extends StatefulWidget {
   final AnimationController? animController;
 
-  const ServiceCardsHeader({
-    super.key,
-    this.animController,
-  });
+  const ServiceCardsHeader({super.key, this.animController});
 
   @override
   State<ServiceCardsHeader> createState() => _ServiceCardsHeaderState();
@@ -99,7 +92,7 @@ class _ServiceCardsHeaderState extends State<ServiceCardsHeader>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Pre-cache all header card images for immediate zero-latency rendering
+
     for (final item in [..._left, ..._center, ..._right]) {
       precacheImage(AssetImage(item.image), context);
     }
@@ -115,7 +108,7 @@ class _ServiceCardsHeaderState extends State<ServiceCardsHeader>
 
   void _setupAnimations() {
     final controller = _effectiveController;
-    // Visibly starts lower down (+140px, +100px, +120px) and smoothly slides up into resting position
+
     _centerSlide = Tween<double>(begin: 140.0, end: 0.0).animate(
       CurvedAnimation(
         parent: controller,
@@ -160,11 +153,9 @@ class _ServiceCardsHeaderState extends State<ServiceCardsHeader>
     final leftColX = w * 0.12 - cardW;
     final rightColX = w * 0.86;
 
-    // Top card starts slightly above top so "Dusting" is visible and card 2 is fully visible
     final centerTop = -cardH * 0.16;
     final totalH = (cardH * 2) + gap + centerTop;
 
-    // Side columns are shifted down so their 2nd card aligns nicely
     final sideSecondTop = w * 0.283;
     final sideFirstTop = sideSecondTop - cardH - gap;
 
@@ -177,9 +168,30 @@ class _ServiceCardsHeaderState extends State<ServiceCardsHeader>
           return Stack(
             clipBehavior: Clip.none,
             children: [
-              _column(_left, leftColX, sideFirstTop + _leftSlide.value, cardW, cardH, gap),
-              _column(_center, centerLeft, centerTop + _centerSlide.value, cardW, cardH, gap),
-              _column(_right, rightColX, sideFirstTop + _rightSlide.value, cardW, cardH, gap),
+              _column(
+                _left,
+                leftColX,
+                sideFirstTop + _leftSlide.value,
+                cardW,
+                cardH,
+                gap,
+              ),
+              _column(
+                _center,
+                centerLeft,
+                centerTop + _centerSlide.value,
+                cardW,
+                cardH,
+                gap,
+              ),
+              _column(
+                _right,
+                rightColX,
+                sideFirstTop + _rightSlide.value,
+                cardW,
+                cardH,
+                gap,
+              ),
             ],
           );
         },
@@ -232,13 +244,10 @@ class _ServiceCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // Soft neutral background so there is zero icon/gradient flicker
             const DecoratedBox(
-              decoration: BoxDecoration(
-                color: Color(0xFFF0F0F2),
-              ),
+              decoration: BoxDecoration(color: Color(0xFFF0F0F2)),
             ),
-            // Real photo (pre-cached, loads directly with zero blink)
+
             Image.asset(
               item.image,
               fit: BoxFit.cover,
@@ -253,7 +262,7 @@ class _ServiceCard extends StatelessWidget {
                 ),
               ),
             ),
-            // Bottom shade so the white label stays readable
+
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

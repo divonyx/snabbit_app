@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../model/terms_content_model.dart';
+import '../../../data/model/terms_content_model.dart';
 
 class TermsOfUseController extends GetxController {
   final isLoading = false.obs;
@@ -11,15 +11,11 @@ class TermsOfUseController extends GetxController {
     loadTermsData();
   }
 
-  /// Currently loads hardcoded data matching the app terms.
-  /// When API is available, swap or augment this method to fetch from backend.
+  
   Future<void> loadTermsData() async {
     isLoading.value = true;
     try {
-      // Future API integration placeholder:
-      // final response = await apiProvider.fetchTermsOfUse();
-      // termsData.value = response;
-
+      
       termsData.value = _getHardcodedTerms();
     } finally {
       isLoading.value = false;

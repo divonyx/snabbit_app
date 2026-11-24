@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../reusability/theme/app_colors.dart';
 
-/// Shows "Are you sure you want to exit?" bottom sheet (Image 5)
 void showExitPaymentSheet(
   BuildContext context, {
   required VoidCallback onExit,
@@ -22,7 +21,6 @@ void showExitPaymentSheet(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Red exclamation circle
           Container(
             width: 44,
             height: 44,
@@ -66,7 +64,6 @@ void showExitPaymentSheet(
           ),
           const SizedBox(height: 28),
 
-          // Action buttons: Exit anyway & Stay
           Row(
             children: [
               Expanded(
@@ -129,7 +126,6 @@ void showExitPaymentSheet(
   );
 }
 
-/// Shows "Payment failed" bottom sheet (Image 6)
 void showPaymentFailedSheet(
   BuildContext context, {
   required VoidCallback onRetry,
@@ -147,7 +143,6 @@ void showPaymentFailedSheet(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Drag handle
           Center(
             child: Container(
               width: 48,
@@ -160,7 +155,6 @@ void showPaymentFailedSheet(
           ),
           const SizedBox(height: 24),
 
-          // Amber triangle circle
           Container(
             width: 72,
             height: 72,
@@ -178,7 +172,6 @@ void showPaymentFailedSheet(
           ),
           const SizedBox(height: 18),
 
-          // Title
           Text(
             'payment_failed'.tr,
             style: GoogleFonts.plusJakartaSans(
@@ -189,7 +182,6 @@ void showPaymentFailedSheet(
           ),
           const SizedBox(height: 10),
 
-          // Subtitle
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
@@ -205,7 +197,6 @@ void showPaymentFailedSheet(
           ),
           const SizedBox(height: 28),
 
-          // Retry payment button
           SizedBox(
             width: double.infinity,
             height: 48,

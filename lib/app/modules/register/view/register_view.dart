@@ -324,10 +324,7 @@ class _TermsText extends StatelessWidget {
               decoration: TextDecoration.underline,
               fontWeight: FontWeight.w400,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                // TODO: open privacy policy page
-              },
+            recognizer: TapGestureRecognizer()..onTap = () {},
           ),
           TextSpan(text: '\n${'expert_safety'.tr}'),
         ],

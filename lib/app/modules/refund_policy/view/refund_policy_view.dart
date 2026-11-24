@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../controller/refund_policy_controller.dart';
-import '../model/refund_policy_model.dart';
+import '../../../data/model/refund_policy_model.dart';
+
 
 class RefundPolicyView extends GetView<RefundPolicyController> {
   const RefundPolicyView({super.key});
