@@ -10,6 +10,7 @@ import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
+import '../../dashboard/controller/dashboard_controller.dart';
 
 class LocationController extends GetxController {
   /// Fallback map centre (Ahmedabad) until the real location is found.
@@ -46,6 +47,7 @@ class LocationController extends GetxController {
 
   bool fromHome = false;
   bool addAddress = false;
+  bool fromYourExperts = false;
   bool isEditing = false;
   String? editAddressId;
   Map<String, dynamic>? editItem;
@@ -59,6 +61,7 @@ class LocationController extends GetxController {
     final args = Get.arguments;
     fromHome = args is Map && args['fromHome'] == true;
     addAddress = args is Map && args['addAddress'] == true;
+    fromYourExperts = args is Map && args['fromYourExperts'] == true;
     _useGps = args is Map && args['useGps'] == true;
     isEditing = args is Map && args['isEditing'] == true;
     editAddressId = args is Map ? args['editAddressId']?.toString() : null;
@@ -353,6 +356,16 @@ class LocationController extends GetxController {
       );
       Utils().setBox('is_serviceable', false);
       AppSnackbar.info('not_serviceable_here'.tr);
+      if (fromYourExperts) {
+        Get.offAllNamed(Routes.DASHBOARD);
+        if (Get.isRegistered<DashboardController>()) {
+          Get.find<DashboardController>().changeTab(2);
+        }
+        Future.delayed(const Duration(milliseconds: 150), () {
+          Get.toNamed(Routes.YOUR_EXPERTS);
+        });
+        return;
+      }
       if (fromHome) {
         Get.offAllNamed(Routes.DASHBOARD);
       } else {
@@ -372,6 +385,7 @@ class LocationController extends GetxController {
         'isEditing': isEditing,
         'editAddressId': editAddressId,
         'editItem': editItem,
+        'fromYourExperts': fromYourExperts,
       },
     );
   }

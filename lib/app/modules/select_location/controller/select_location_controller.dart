@@ -8,6 +8,7 @@ import '../../../../reusability/shared/app_snackbar.dart';
 import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
+import '../../dashboard/controller/dashboard_controller.dart';
 
 class PlaceResult {
   final String title;
@@ -50,8 +51,8 @@ class SelectLocationController extends GetxController {
   final isSearching = false.obs;
 
   bool fromHome = false;
-
   bool addAddress = false;
+  bool fromYourExperts = false;
 
   bool isEditing = false;
   String? editAddressId;
@@ -67,6 +68,7 @@ class SelectLocationController extends GetxController {
     final args = Get.arguments;
     fromHome = args is Map && args['fromHome'] == true;
     addAddress = args is Map && args['addAddress'] == true;
+    fromYourExperts = args is Map && args['fromYourExperts'] == true;
     isEditing = args is Map && args['isEditing'] == true;
     forSearch = args is Map && args['forSearch'] == true;
     editAddressId = args is Map ? args['editAddressId']?.toString() : null;
@@ -159,6 +161,7 @@ class SelectLocationController extends GetxController {
           'isEditing': isEditing,
           'editAddressId': editAddressId,
           'editItem': editItem,
+          'fromYourExperts': fromYourExperts,
         },
       );
       return;
@@ -176,7 +179,15 @@ class SelectLocationController extends GetxController {
     );
     Utils().setBox('is_serviceable', false);
     AppSnackbar.info('not_serviceable_here'.tr);
-    if (fromHome) {
+    if (fromYourExperts) {
+      Get.offAllNamed(Routes.DASHBOARD);
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().changeTab(2);
+      }
+      Future.delayed(const Duration(milliseconds: 150), () {
+        Get.toNamed(Routes.YOUR_EXPERTS);
+      });
+    } else if (fromHome) {
       Get.offAllNamed(Routes.DASHBOARD);
     } else {
       Get.offAllNamed(Routes.REGISTER_SUCCESS);
@@ -198,6 +209,7 @@ class SelectLocationController extends GetxController {
         'isEditing': isEditing,
         'editAddressId': editAddressId,
         'editItem': editItem,
+        'fromYourExperts': fromYourExperts,
       },
     );
   }
@@ -216,6 +228,7 @@ class SelectLocationController extends GetxController {
         'isEditing': isEditing,
         'editAddressId': editAddressId,
         'editItem': editItem,
+        'fromYourExperts': fromYourExperts,
       },
     );
   }

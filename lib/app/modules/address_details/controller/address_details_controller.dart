@@ -20,6 +20,7 @@ class AddressDetailsController extends GetxController {
   double lng = 0;
   bool fromHome = false;
   bool addAddress = false;
+  bool fromYourExperts = false;
   bool isEditing = false;
   String? editAddressId;
   Map<String, dynamic>? editItem;
@@ -43,6 +44,7 @@ class AddressDetailsController extends GetxController {
       lng = (args['lng'] as num?)?.toDouble() ?? 0;
       fromHome = args['fromHome'] == true;
       addAddress = args['addAddress'] == true;
+      fromYourExperts = args['fromYourExperts'] == true;
       isEditing = args['isEditing'] == true;
       editAddressId = args['editAddressId']?.toString();
       if (args['editItem'] is Map) {
@@ -110,6 +112,7 @@ class AddressDetailsController extends GetxController {
           'addAddress': addAddress,
           'isEditing': isEditing,
           'openSavedAddressSheet': true,
+          'fromYourExperts': fromYourExperts,
         },
       );
       return;
@@ -133,6 +136,7 @@ class AddressDetailsController extends GetxController {
         'addAddress': addAddress,
         'isEditing': isEditing,
         'openSavedAddressSheet': fromHome || addAddress,
+        'fromYourExperts': fromYourExperts,
       },
     );
   }

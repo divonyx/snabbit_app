@@ -60,6 +60,8 @@ import '../modules/booking_failed/binding/booking_failed_binding.dart';
 import '../modules/booking_failed/view/booking_failed_view.dart';
 import '../modules/no_internet/binding/no_internet_binding.dart';
 import '../modules/no_internet/view/no_internet_view.dart';
+import '../modules/your_experts/binding/your_experts_binding.dart';
+import '../modules/your_experts/view/your_experts_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -225,6 +227,11 @@ class AppPages {
       name: _Paths.NO_INTERNET,
       page: () => const NoInternetView(),
       binding: NoInternetBinding(),
+    ),
+    GetPage(
+      name: _Paths.YOUR_EXPERTS,
+      page: () => const YourExpertsView(),
+      binding: YourExpertsBinding(),
     ),
   ];
 }

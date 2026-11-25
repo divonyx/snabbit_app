@@ -1,30 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
+import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
-import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
 
 class ReferAndEarnController extends GetxController {
   static const referralLink =
       'https://snabbit.onelink.me/9VLH/xndqece9?deep_link_value=MzVaMTY1XzI';
 
-  final searchController = TextEditingController();
-
-  final isLoadingContacts = false.obs;
-  final permissionDenied = false.obs;
-  final _all = <Contact>[].obs;
-  final query = ''.obs;
-
-  List<Contact> get contacts {
-    final q = query.value.trim().toLowerCase();
-    if (q.isEmpty) return _all;
-    return _all.where((c) {
-      final phone = c.phones.isEmpty ? '' : c.phones.first.number;
-      return c.displayName.toLowerCase().contains(q) || phone.contains(q);
-    }).toList();
-  }
+  final isCopied = false.obs;
+  Timer? _copyTimer;
 
   String get shareMessage =>
       '''Hey 👋
@@ -45,55 +31,59 @@ If you've got any questions, just ping me 😊''';
     Get.toNamed(Routes.GIFT_HISTORY);
   }
 
-  void onSearch(String v) => query.value = v;
+  void copyLink() {
+    Clipboard.setData(const ClipboardData(text: referralLink));
+    _copyTimer?.cancel();
+    isCopied.value = true;
+    _copyTimer = Timer(const Duration(seconds: 2), () {
+      isCopied.value = false;
+    });
+  }
 
-  Future<void> loadContacts() async {
-    if (isLoadingContacts.value) return;
-    isLoadingContacts.value = true;
+  Future<void> shareToWhatsApp() async {
+    final text = Uri.encodeComponent(shareMessage);
+    final waUri = Uri.parse('whatsapp://send?text=$text');
+    final webUri = Uri.parse('https://api.whatsapp.com/send?text=$text');
+    final shortUri = Uri.parse('https://wa.me/?text=$text');
+
     try {
-      final granted = await FlutterContacts.requestPermission(readonly: true);
-      permissionDenied.value = !granted;
-      if (!granted) {
-        _all.clear();
-        return;
+      final launched = await launchUrl(
+        waUri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched) {
+        final webLaunched = await launchUrl(
+          webUri,
+          mode: LaunchMode.externalApplication,
+        );
+        if (!webLaunched) {
+          final shortLaunched = await launchUrl(
+            shortUri,
+            mode: LaunchMode.externalApplication,
+          );
+          if (!shortLaunched) {
+            AppSnackbar.error('whatsapp_not_found'.tr);
+          }
+        }
       }
-      final list = await FlutterContacts.getContacts(withProperties: true);
-      _all.assignAll(list.where((c) => c.phones.isNotEmpty).toList());
     } catch (_) {
-      permissionDenied.value = true;
-    } finally {
-      isLoadingContacts.value = false;
-    }
-  }
-
-  void resetSearch() {
-    searchController.clear();
-    query.value = '';
-  }
-
-  /// Opens WhatsApp chat of the contact with the referral message prefilled.
-  Future<void> sendViaWhatsApp(Contact contact) async {
-    if (contact.phones.isEmpty) return;
-    var digits = contact.phones.first.number.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.startsWith('0')) digits = digits.substring(1);
-    if (digits.length == 10) {
-      final cc = Utils().getCountryCode().replaceAll(RegExp(r'[^0-9]'), '');
-      digits = '${cc.isEmpty ? '91' : cc}$digits';
-    }
-    final uri = Uri.parse(
-      'https://wa.me/$digits?text=${Uri.encodeComponent(shareMessage)}',
-    );
-    try {
-      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!ok) AppSnackbar.error('whatsapp_not_found'.tr);
-    } catch (_) {
-      AppSnackbar.error('whatsapp_not_found'.tr);
+      try {
+        final webLaunched = await launchUrl(
+          webUri,
+          mode: LaunchMode.externalApplication,
+        );
+        if (!webLaunched) {
+          AppSnackbar.error('whatsapp_not_found'.tr);
+        }
+      } catch (_) {
+        AppSnackbar.error('whatsapp_not_found'.tr);
+      }
     }
   }
 
   @override
   void onClose() {
-    searchController.dispose();
+    _copyTimer?.cancel();
     super.onClose();
   }
 }

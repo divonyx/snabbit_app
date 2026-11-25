@@ -67,10 +67,40 @@ class PaymentOptionsController extends GetxController {
           : <String, dynamic>{};
       bData['status'] = 'Confirmed';
       bData['paymentMethod'] = method;
+
+      final isFirstBooking = Utils().getBookings().isEmpty;
       Utils().addBooking(bData);
+
+      if (isFirstBooking) {
+        // User gets ₹50 in wallet on their 1st booking
+        Utils().addWalletTransaction(
+          amount: 50,
+          type: 'credit',
+          title: 'Referral Welcome Bonus',
+          method: 'Referral',
+          bonus: 50,
+        );
+
+        // Referrer gets ₹200 after 1st booking
+        final claimed = Utils().getBox('claimed_invites') as List? ?? [];
+        final newClaimed = List<Map<String, dynamic>>.from(claimed);
+        newClaimed.add({
+          'name': Utils().getName().isNotEmpty ? Utils().getName() : 'Friend',
+          'amount': 200,
+          'status': 'Completed',
+          'date': 'Today',
+        });
+        Utils().setBox('claimed_invites', newClaimed);
+      }
 
       if (Get.isRegistered<MyBookingsController>()) {
         Get.find<MyBookingsController>().loadBookings();
+      }
+      if (Get.isRegistered<WalletController>()) {
+        Get.find<WalletController>().loadWallet();
+      }
+      if (Get.isRegistered<ProfileController>()) {
+        Get.find<ProfileController>().loadProfile();
       }
 
       AppSnackbar.success('booking_confirmed_success'.tr);

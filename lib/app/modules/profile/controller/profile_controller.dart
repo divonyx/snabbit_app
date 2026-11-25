@@ -68,7 +68,7 @@ class ProfileController extends GetxController {
 
   /// Opens Manage Experts screen
   void onManageExperts() {
-    Get.to(() => const FavoriteView());
+    Get.toNamed(Routes.YOUR_EXPERTS);
   }
 
   /// Opens Favorite Experts screen

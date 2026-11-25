@@ -35,6 +35,7 @@ abstract class Routes {
   static const BOOKING_CHECKOUT = _Paths.BOOKING_CHECKOUT;
   static const BOOKING_FAILED = _Paths.BOOKING_FAILED;
   static const NO_INTERNET = _Paths.NO_INTERNET;
+  static const YOUR_EXPERTS = _Paths.YOUR_EXPERTS;
 }
 
 abstract class _Paths {
@@ -72,4 +73,5 @@ abstract class _Paths {
   static const BOOKING_CHECKOUT = '/booking-checkout';
   static const BOOKING_FAILED = '/booking-failed';
   static const NO_INTERNET = '/no-internet';
+  static const YOUR_EXPERTS = '/your-experts';
 }

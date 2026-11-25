@@ -13,6 +13,7 @@ import 'instant_sheet.dart';
 import 'many_more_sheet.dart';
 import 'one_time_offer_sheet.dart';
 import 'schedule_sheet.dart';
+import '../../../routes/app_pages.dart';
 
 class ServiceableHome extends StatelessWidget {
   final HomeController controller;
@@ -2146,9 +2147,8 @@ class _NamastePartnerGraphic extends StatelessWidget {
                 width: 74,
                 height: 74,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const CustomPaint(
-                  painter: _NamastePartnerPainter(),
-                ),
+                errorBuilder: (_, __, ___) =>
+                    const CustomPaint(painter: _NamastePartnerPainter()),
               ),
             ),
           ),
@@ -2263,11 +2263,92 @@ class _Footer extends StatelessWidget {
   }
 }
 
-void showSavedAddressSheet(HomeController controller) {
+void showSavedAddressSheet(
+  HomeController controller, {
+  bool fromYourExperts = false,
+}) {
   Get.bottomSheet(
-    _SavedAddressSheet(controller: controller),
+    _SavedAddressSheet(
+      controller: controller,
+      fromYourExperts: fromYourExperts,
+    ),
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
+  );
+}
+
+void showBookHouseHelpSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (ctx) => Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        14,
+        20,
+        24 + MediaQuery.of(ctx).padding.bottom,
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 44,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE2E8F0),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              'book_house_help'.tr,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF1E1E1E),
+              ),
+            ),
+            const SizedBox(height: 18),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: 10,
+                    child: _ScheduleCard(
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        showScheduleSheet(context);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    flex: 19,
+                    child: _InstantCard(
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        showInstantSheet(context);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }
 
@@ -2370,8 +2451,24 @@ void showDeleteAddressConfirmationSheet({
 
 class _SavedAddressSheet extends StatelessWidget {
   final HomeController controller;
+  final bool fromYourExperts;
 
-  const _SavedAddressSheet({required this.controller});
+  const _SavedAddressSheet({
+    required this.controller,
+    this.fromYourExperts = false,
+  });
+
+  void _onAddAddress() {
+    Get.back();
+    Get.toNamed(
+      Routes.LOCATION,
+      arguments: {
+        'fromHome': true,
+        'addAddress': true,
+        'fromYourExperts': fromYourExperts,
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -2405,7 +2502,7 @@ class _SavedAddressSheet extends StatelessWidget {
                       ),
                     ),
                     GestureDetector(
-                      onTap: controller.onAddAddress,
+                      onTap: _onAddAddress,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,
@@ -2470,7 +2567,7 @@ class _SavedAddressSheet extends StatelessWidget {
                       const SizedBox(height: 36),
                       AppButton(
                         text: 'add_address'.tr,
-                        onPressed: controller.onAddAddress,
+                        onPressed: _onAddAddress,
                       ),
                     ],
                   ),
@@ -2485,6 +2582,7 @@ class _SavedAddressSheet extends StatelessWidget {
                       controller: controller,
                       item: items[i],
                       selected: items[i]['id'].toString() == selected,
+                      fromYourExperts: fromYourExperts,
                       onTap: () =>
                           controller.selectAddress(items[i]['id'].toString()),
                     ),
@@ -2503,12 +2601,14 @@ class _AddressTile extends StatelessWidget {
   final HomeController controller;
   final Map<String, dynamic> item;
   final bool selected;
+  final bool fromYourExperts;
   final VoidCallback onTap;
 
   const _AddressTile({
     required this.controller,
     required this.item,
     required this.selected,
+    this.fromYourExperts = false,
     required this.onTap,
   });
 
@@ -2623,7 +2723,24 @@ class _AddressTile extends StatelessWidget {
               offset: const Offset(-10, 42),
               onSelected: (value) {
                 if (value == 'edit') {
-                  controller.editAddress(item);
+                  if (fromYourExperts) {
+                    Get.back();
+                    Get.toNamed(
+                      Routes.LOCATION_MAP,
+                      arguments: {
+                        'fromHome': true,
+                        'isEditing': true,
+                        'editAddressId': item['id'],
+                        'editItem': item,
+                        'address': item['address'],
+                        'lat': item['lat'],
+                        'lng': item['lng'],
+                        'fromYourExperts': true,
+                      },
+                    );
+                  } else {
+                    controller.editAddress(item);
+                  }
                 } else if (value == 'delete') {
                   showDeleteAddressConfirmationSheet(
                     context: context,

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
+import '../../dashboard/controller/dashboard_controller.dart';
 
 class HomeSize {
   final String label;
@@ -42,11 +43,13 @@ class HomeDetailsController extends GetxController {
   final selectedPet = ''.obs;
 
   bool openSavedAddressSheet = false;
+  bool fromYourExperts = false;
 
   @override
   void onInit() {
     super.onInit();
     final args = Get.arguments;
+    fromYourExperts = args is Map && args['fromYourExperts'] == true;
     openSavedAddressSheet = args is Map &&
         (args['openSavedAddressSheet'] == true ||
             args['isEditing'] == true ||
@@ -118,8 +121,23 @@ class HomeDetailsController extends GetxController {
     _finish();
   }
 
-  void _finish() => Get.offAllNamed(
-    Routes.DASHBOARD,
-    arguments: {'openSavedAddressSheet': openSavedAddressSheet},
-  );
+  void _finish() {
+    if (fromYourExperts) {
+      Get.offAllNamed(Routes.DASHBOARD);
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().changeTab(2);
+      }
+      Future.delayed(const Duration(milliseconds: 150), () {
+        Get.toNamed(
+          Routes.YOUR_EXPERTS,
+          arguments: {'openSavedAddressSheet': openSavedAddressSheet},
+        );
+      });
+      return;
+    }
+    Get.offAllNamed(
+      Routes.DASHBOARD,
+      arguments: {'openSavedAddressSheet': openSavedAddressSheet},
+    );
+  }
 }
