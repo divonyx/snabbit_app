@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../reusability/shared/app_snackbar.dart';
+import '../../../../reusability/shared/device_notification_banner.dart';
 import '../../../../reusability/utils/service_area.dart';
 import '../../../../reusability/utils/utils.dart';
 import '../../../routes/app_pages.dart';
@@ -308,7 +309,42 @@ class HomeController extends GetxController {
     isServiceable.value = serviceable;
     showServiceable.value = serviceable;
     Utils().setBox('is_serviceable', serviceable);
-    isNotified.value = Utils().getBox('notify_address') == _notifyKey;
+    isNotified.value = Utils().isAddressNotified(address.value) ||
+        Utils().getBox('notify_address') == _notifyKey;
+
+    // Check if any registered area has now become serviceable
+    checkAndTriggerLaunchNotifications();
+  }
+
+  void checkAndTriggerLaunchNotifications() {
+    final list = Utils().getNotifiedAreas();
+    if (list.isEmpty) return;
+
+    for (final item in list) {
+      final addr = (item['address'] ?? '').toString();
+      final area = (item['area'] ?? '').toString();
+      final alreadyNotified = item['isNotified'] == true;
+
+      if (!alreadyNotified && addr.isNotEmpty && ServiceArea.isServiceable(addr)) {
+        Utils().markAreaAsNotified(addr);
+        final displayArea = area.isNotEmpty
+            ? area
+            : (addr.contains(',') ? addr.split(',').first.trim() : addr);
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          DeviceNotificationBanner.show(
+            title: 'service_launched_title'.trParams({'area': displayArea}),
+            message: 'service_launched_body'.trParams({'area': displayArea}),
+            onTap: () {
+              isServiceable.value = true;
+              showServiceable.value = true;
+              Utils().setBox('is_serviceable', true);
+            },
+          );
+        });
+        break;
+      }
+    }
   }
 
   void loadLocation() => _loadLocation();
@@ -321,8 +357,23 @@ class HomeController extends GetxController {
   void onNotify() {
     if (isNotified.value) return;
     isNotified.value = true;
+    final currentAddr = address.value;
+    final currentArea = addressTitle.value.isNotEmpty
+        ? addressTitle.value
+        : (currentAddr.isNotEmpty
+            ? currentAddr.split(',').first.trim()
+            : 'your_area'.tr);
+
     Utils().setBox('notify_address', _notifyKey);
-    // TODO: call "notify on launch" API here.
+    Utils().registerNotifiedArea(
+      address: currentAddr,
+      area: currentArea,
+    );
+
+    AppSnackbar.success(
+      'notify_registered_msg'.trParams({'area': currentArea}),
+      title: 'notify_registered_title'.tr,
+    );
   }
 
   void selectCity(int index) => selectedCity.value = index;

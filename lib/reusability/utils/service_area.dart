@@ -1,10 +1,11 @@
 import '../../app/modules/home/controller/home_controller.dart';
+import 'utils.dart';
 
 /// Decides whether Snabbit serves an address.
 ///
 /// TODO: replace with the real serviceability API (send lat/lng, get bool).
 /// Until then an address is "serviceable" when it mentions one of the live
-/// cities / areas listed in [HomeController.cities].
+/// cities / areas listed in [HomeController.cities] or dynamically launched areas.
 class ServiceArea {
   ServiceArea._();
 
@@ -31,8 +32,22 @@ class ServiceArea {
         }
       }
     }
+
+    // Check dynamically launched areas in storage
+    final launched = Utils().getLaunchedAreas();
+    for (final item in launched) {
+      if (item.trim().isNotEmpty && text.contains(item.toLowerCase().trim())) {
+        return item;
+      }
+    }
+
     return '';
   }
 
   static bool isServiceable(String address) => cityOf(address).isNotEmpty;
+
+  static void launchArea(String areaOrCity) {
+    if (areaOrCity.trim().isEmpty) return;
+    Utils().addLaunchedArea(areaOrCity.trim());
+  }
 }

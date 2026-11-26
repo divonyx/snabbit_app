@@ -11,6 +11,12 @@ class AppTextStyle {
     color: AppColors.textMuted,
   );
 
+  static TextStyle get size12MediumAppBlackText => GoogleFonts.plusJakartaSans(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    color: AppColors.appTextDark,
+  );
+
   static TextStyle get size14RegularAppBlackText => GoogleFonts.plusJakartaSans(
     fontSize: 14,
     fontWeight: FontWeight.w400,

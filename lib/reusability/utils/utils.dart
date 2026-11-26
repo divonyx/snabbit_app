@@ -423,6 +423,86 @@ class Utils {
   }
 
   // ---------------------------------------------------------------------------
+  // Notify on launch & Serviceable Area Notifications
+  // ---------------------------------------------------------------------------
+  List<Map<String, dynamic>> getNotifiedAreas() {
+    final raw = getBox('notified_launch_areas');
+    final list = <Map<String, dynamic>>[];
+    if (raw is List) {
+      for (final e in raw) {
+        if (e is Map) list.add(Map<String, dynamic>.from(e));
+      }
+    }
+    return list;
+  }
+
+  void registerNotifiedArea({
+    required String address,
+    required String area,
+  }) {
+    final list = getNotifiedAreas();
+    final addrLower = address.trim().toLowerCase();
+    final idx = list.indexWhere(
+      (e) => (e['address'] ?? '').toString().trim().toLowerCase() == addrLower,
+    );
+    final nowStr = DateTime.now().toIso8601String();
+    if (idx >= 0) {
+      list[idx]['area'] = area;
+      list[idx]['updatedAt'] = nowStr;
+    } else {
+      list.add({
+        'address': address,
+        'area': area,
+        'registeredAt': nowStr,
+        'isNotified': false,
+      });
+    }
+    setBox('notified_launch_areas', list);
+  }
+
+  bool isAddressNotified(String address) {
+    if (address.trim().isEmpty) return false;
+    final list = getNotifiedAreas();
+    final addrLower = address.trim().toLowerCase();
+    return list.any((e) =>
+        (e['address'] ?? '').toString().trim().toLowerCase() == addrLower);
+  }
+
+  void markAreaAsNotified(String address) {
+    final list = getNotifiedAreas();
+    final addrLower = address.trim().toLowerCase();
+    for (final e in list) {
+      if ((e['address'] ?? '').toString().trim().toLowerCase() == addrLower) {
+        e['isNotified'] = true;
+      }
+    }
+    setBox('notified_launch_areas', list);
+  }
+
+  List<String> getLaunchedAreas() {
+    final raw = getBox('dynamic_launched_areas');
+    final list = <String>[];
+    if (raw is List) {
+      for (final e in raw) {
+        if (e != null && e.toString().trim().isNotEmpty) {
+          list.add(e.toString().trim());
+        }
+      }
+    }
+    return list;
+  }
+
+  void addLaunchedArea(String area) {
+    final list = getLaunchedAreas();
+    final clean = area.trim();
+    if (clean.isNotEmpty &&
+        !list.any((e) => e.toLowerCase() == clean.toLowerCase())) {
+      list.add(clean);
+      setBox('dynamic_launched_areas', list);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // UI helpers
   // ---------------------------------------------------------------------------
   static void showLoadingDialog() {
