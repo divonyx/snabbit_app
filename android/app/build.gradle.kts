@@ -44,19 +44,4 @@ flutter {
     source = "../.."
 }
 
-val copyLauncherIcons = tasks.register("copyLauncherIcons") {
-    doLast {
-        val logoFile = file("${project.projectDir}/../../assets/images/logo.png")
-        if (logoFile.exists()) {
-            listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi").forEach { density ->
-                val target = file("${project.projectDir}/src/main/res/mipmap-$density/ic_launcher.png")
-                target.parentFile.mkdirs()
-                logoFile.copyTo(target, overwrite = true)
-            }
-        }
-    }
-}
 
-tasks.named("preBuild") {
-    dependsOn(copyLauncherIcons)
-}
